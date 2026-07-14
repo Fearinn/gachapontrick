@@ -20,18 +20,24 @@ declare(strict_types=1);
 
 namespace Bga\Games\GachaponTrick;
 
+use Bga\GameFramework\Components\Deck;
+use Bga\Games\GachaponTrick\components\Toys;
 use Bga\Games\GachaponTrick\States\PlayerTurn;
-use Bga\GameFramework\Components\Counters\PlayerCounter;
+
+
+define("cErrorMessage", "Unexpected error. Please open a bug report ");
 
 class Game extends \Bga\GameFramework\Table
 {
-    public static array $CARD_TYPES;
-
-    public PlayerCounter $playerEnergy;
+    public array $TOYS;
+    public Deck $toy_cards;
 
     public function __construct()
     {
+        require "_material/material.inc.php";
         parent::__construct();
+
+        $this->toy_cards = $this->bga->deckFactory->createDeck("toy");
     }
 
     public function getGameProgression()
@@ -55,13 +61,13 @@ class Game extends \Bga\GameFramework\Table
     protected function setupNewGame($players, $options = [])
     {
         $gameinfos = $this->getGameinfos();
-        $default_colors = $gameinfos['player_colors'];
+        $defaultColors = $gameinfos["player_colors"];
 
         $query_values = [];
         foreach ($players as $player_id => $player) {
             $query_values[] = vsprintf("(%s, '%s', '%s')", [
                 $player_id,
-                array_shift($default_colors),
+                array_shift($defaultColors),
                 addslashes($player["player_name"]),
             ]);
         }
@@ -76,16 +82,19 @@ class Game extends \Bga\GameFramework\Table
         $this->reattributeColorsBasedOnPreferences($players, $gameinfos["player_colors"]);
         $this->reloadPlayersBasicInfos();
 
+        $Toys = new Toys($this);
+        $Toys->setup();
+
         $this->activeNextPlayer();
         return PlayerTurn::class;
     }
 
-    public function debug_goToState(int $state = 3)
+    public function debug_goToState(int $state): void
     {
         $this->gamestate->jumpToState($state);
     }
 
-    public function debug_playOneMove()
+    public function debug_playOneMove(): void
     {
         $this->bga->debug->playUntil(fn(int $count) => $count == 1);
     }
