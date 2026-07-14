@@ -1,0 +1,28 @@
+{
+  "game_name": "Gachapon Trick",
+  "publisher": "Playte",
+  "publisher_website": "https://www.playte.com/",
+  "publisher_bgg_id": 50209,
+  "bgg_id": 430856,
+  "players": [2, 3, 4],
+  "suggest_player_number": null,
+  "not_recommend_player_number": null,
+  "estimated_duration": 30,
+  "fast_additional_time": 30,
+  "medium_additional_time": 40,
+  "slow_additional_time": 50,
+  "tie_breaker_description": "Remaining money",
+  "losers_not_ranked": false,
+  "solo_mode_ranked": false,
+  "is_coop": 0,
+  "language_dependency": false,
+  "player_colors": ["0000ff", "008000", "ff0000", "ffa500"],
+  "favorite_colors_support": true,
+  "disable_player_order_swap_on_rematch": false,
+  "game_interface_width": {
+    "min": 320,
+    "autoscale": false
+  },
+  "exception_on_warning": true,
+  "db_undo_support": true
+}

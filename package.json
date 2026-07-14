@@ -1,0 +1,23 @@
+{
+  "name": "gachapontrick",
+  "version": "1.0.0",
+  "description": "",
+  "main": "modules/js/Game.js",
+  "scripts": {
+    "build:ts": "rollup -c",
+    "build:scss": "sass --no-source-map src/Game.scss gachapontrick.css",
+    "watch:ts": "rollup -c -w",
+    "watch:scss": "sass --no-source-map --watch src/Game.scss gachapontrick.css",
+    "watch": "pnpm run /^watch:.*/",
+    "build": "pnpm run /^build:.*/"
+  },
+  "author": "Matheus Gomes",
+  "license": "MIT",
+  "devDependencies": {
+    "@rollup/plugin-typescript": "^12.3.0",
+    "rollup": "^4.53.3",
+    "sass": "^1.71.0",
+    "tslib": "^2.8.1",
+    "typescript": "^6.0.3"
+  }
+}
