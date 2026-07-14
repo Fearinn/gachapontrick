@@ -1,59 +1,262 @@
 <?php
 
-$this->TOYS = [
-    ["color" => 1, "value" => 200, "figure" => "robot"],
-    ["color" => 1, "value" => 300, "figure" => "ghost"],
-    ["color" => 1, "value" => 400, "figure" => "moto"],
-    ["color" => 1, "value" => 500, "figure" => "cat"],
-    ["color" => 1, "value" => 600, "figure" => "statue"],
-    ["color" => 1, "value" => 700, "figure" => "frog"],
-    ["color" => 1, "value" => 800, "figure" => "hipo"],
+$TOYS = [
+    1 => [
+        "colorId" => 1,
+        "value" => 200,
+        "figure" => "robot"
+    ],
+    2 => [
+        "colorId" => 1,
+        "value" => 300,
+        "figure" => "ghost"
+    ],
+    3 => [
+        "colorId" => 1,
+        "value" => 400,
+        "figure" => "moto"
+    ],
+    4 => [
+        "colorId" => 1,
+        "value" => 500,
+        "figure" => "cat"
+    ],
+    5 => [
+        "colorId" => 1,
+        "value" => 600,
+        "figure" => "statue"
+    ],
+    6 => [
+        "colorId" => 1,
+        "value" => 700,
+        "figure" => "frog"
+    ],
+    7 => [
+        "colorId" => 1,
+        "value" => 800,
+        "figure" => "hipo"
+    ],
 
-    ["color" => 2, "value" => 200, "figure" => "ghost"],
-    ["color" => 2, "value" => 300, "figure" => "moto"],
-    ["color" => 2, "value" => 400, "figure" => "cat"],
-    ["color" => 2, "value" => 500, "figure" => "statue"],
-    ["color" => 2, "value" => 600, "figure" => "frog"],
-    ["color" => 2, "value" => 700, "figure" => "hipo"],
-    ["color" => 2, "value" => 800, "figure" => "robot"],
+    8 => [
+        "colorId" => 2,
+        "value" => 200,
+        "figure" => "ghost"
+    ],
+    9 => [
+        "colorId" => 2,
+        "value" => 300,
+        "figure" => "moto"
+    ],
+    10 => [
+        "colorId" => 2,
+        "value" => 400,
+        "figure" => "cat"
+    ],
+    11 => [
+        "colorId" => 2,
+        "value" => 500,
+        "figure" => "statue"
+    ],
+    12 => [
+        "colorId" => 2,
+        "value" => 600,
+        "figure" => "frog"
+    ],
+    13 => [
+        "colorId" => 2,
+        "value" => 700,
+        "figure" => "hipo"
+    ],
+    14 => [
+        "colorId" => 2,
+        "value" => 800,
+        "figure" => "robot"
+    ],
 
-    ["color" => 3, "value" => 200, "figure" => "moto"],
-    ["color" => 3, "value" => 300, "figure" => "cat"],
-    ["color" => 3, "value" => 400, "figure" => "statue"],
-    ["color" => 3, "value" => 500, "figure" => "frog"],
-    ["color" => 3, "value" => 600, "figure" => "hipo"],
-    ["color" => 3, "value" => 700, "figure" => "robot"],
-    ["color" => 3, "value" => 800, "figure" => "ghost"],
+    15 => [
+        "colorId" => 3,
+        "value" => 200,
+        "figure" => "moto"
+    ],
+    16 => [
+        "colorId" => 3,
+        "value" => 300,
+        "figure" => "cat"
+    ],
+    17 => [
+        "colorId" => 3,
+        "value" => 400,
+        "figure" => "statue"
+    ],
+    18 => [
+        "colorId" => 3,
+        "value" => 500,
+        "figure" => "frog"
+    ],
+    19 => [
+        "colorId" => 3,
+        "value" => 600,
+        "figure" => "hipo"
+    ],
+    20 => [
+        "colorId" => 3,
+        "value" => 700,
+        "figure" => "robot"
+    ],
+    21 => [
+        "colorId" => 3,
+        "value" => 800,
+        "figure" => "ghost"
+    ],
 
-    ["color" => 4, "value" => 200, "figure" => "cat"],
-    ["color" => 4, "value" => 300, "figure" => "statue"],
-    ["color" => 4, "value" => 400, "figure" => "frog"],
-    ["color" => 4, "value" => 500, "figure" => "hipo"],
-    ["color" => 4, "value" => 600, "figure" => "robot"],
-    ["color" => 4, "value" => 700, "figure" => "ghost"],
-    ["color" => 4, "value" => 800, "figure" => "moto"],
+    22 => [
+        "colorId" => 4,
+        "value" => 200,
+        "figure" => "cat"
+    ],
+    23 => [
+        "colorId" => 4,
+        "value" => 300,
+        "figure" => "statue"
+    ],
+    24 => [
+        "colorId" => 4,
+        "value" => 400,
+        "figure" => "frog"
+    ],
+    25 => [
+        "colorId" => 4,
+        "value" => 500,
+        "figure" => "hipo"
+    ],
+    26 => [
+        "colorId" => 4,
+        "value" => 600,
+        "figure" => "robot"
+    ],
+    27 => [
+        "colorId" => 4,
+        "value" => 700,
+        "figure" => "ghost"
+    ],
+    28 => [
+        "colorId" => 4,
+        "value" => 800,
+        "figure" => "moto"
+    ],
 
-    ["color" => 5, "value" => 200, "figure" => "statue"],
-    ["color" => 5, "value" => 300, "figure" => "frog"],
-    ["color" => 5, "value" => 400, "figure" => "hipo"],
-    ["color" => 5, "value" => 500, "figure" => "robot"],
-    ["color" => 5, "value" => 600, "figure" => "ghost"],
-    ["color" => 5, "value" => 700, "figure" => "moto"],
-    ["color" => 5, "value" => 800, "figure" => "cat"],
+    29 => [
+        "colorId" => 5,
+        "value" => 200,
+        "figure" => "statue"
+    ],
+    30 => [
+        "colorId" => 5,
+        "value" => 300,
+        "figure" => "frog"
+    ],
+    31 => [
+        "colorId" => 5,
+        "value" => 400,
+        "figure" => "hipo"
+    ],
+    32 => [
+        "colorId" => 5,
+        "value" => 500,
+        "figure" => "robot"
+    ],
+    33 => [
+        "colorId" => 5,
+        "value" => 600,
+        "figure" => "ghost"
+    ],
+    34 => [
+        "colorId" => 5,
+        "value" => 700,
+        "figure" => "moto"
+    ],
+    35 => [
+        "colorId" => 5,
+        "value" => 800,
+        "figure" => "cat"
+    ],
 
-    ["color" => 6, "value" => 200, "figure" => "frog"],
-    ["color" => 6, "value" => 300, "figure" => "hipo"],
-    ["color" => 6, "value" => 400, "figure" => "robot"],
-    ["color" => 6, "value" => 500, "figure" => "ghost"],
-    ["color" => 6, "value" => 600, "figure" => "moto"],
-    ["color" => 6, "value" => 700, "figure" => "cat"],
-    ["color" => 6, "value" => 800, "figure" => "statue"],
+    36 => [
+        "colorId" => 6,
+        "value" => 200,
+        "figure" => "frog"
+    ],
+    37 => [
+        "colorId" => 6,
+        "value" => 300,
+        "figure" => "hipo"
+    ],
+    38 => [
+        "colorId" => 6,
+        "value" => 400,
+        "figure" => "robot"
+    ],
+    39 => [
+        "colorId" => 6,
+        "value" => 500,
+        "figure" => "ghost"
+    ],
+    40 => [
+        "colorId" => 6,
+        "value" => 600,
+        "figure" => "moto"
+    ],
+    41 => [
+        "colorId" => 6,
+        "value" => 700,
+        "figure" => "cat"
+    ],
+    42 => [
+        "colorId" => 6,
+        "value" => 800,
+        "figure" => "statue"
+    ],
 
-    ["color" => 7, "value" => 200, "figure" => "hipo"],
-    ["color" => 7, "value" => 300, "figure" => "robot"],
-    ["color" => 7, "value" => 400, "figure" => "ghost"],
-    ["color" => 7, "value" => 500, "figure" => "moto"],
-    ["color" => 7, "value" => 600, "figure" => "cat"],
-    ["color" => 7, "value" => 700, "figure" => "statue"],
-    ["color" => 7, "value" => 800, "figure" => "frog"],
+    43 => [
+        "colorId" => 7,
+        "value" => 200,
+        "figure" => "hipo"
+    ],
+    44 => [
+        "colorId" => 7,
+        "value" => 300,
+        "figure" => "robot"
+    ],
+    45 => [
+        "colorId" => 7,
+        "value" => 400,
+        "figure" => "ghost"
+    ],
+    46 => [
+        "colorId" => 7,
+        "value" => 500,
+        "figure" => "moto"
+    ],
+    47 => [
+        "colorId" => 7,
+        "value" => 600,
+        "figure" => "cat"
+    ],
+    48 => [
+        "colorId" => 7,
+        "value" => 700,
+        "figure" => "statue"
+    ],
+    49 => [
+        "colorId" => 7,
+        "value" => 800,
+        "figure" => "frog"
+    ],
 ];
+
+$this->TOYS = [];
+
+foreach ($TOYS as $toyId => $TOY) {
+    $TOY["id"] = $toyId;
+    $this->TOYS[$toyId] = $TOY;
+}

@@ -1,3 +1,11 @@
+.gch_toy .bga-cards_card-side {
+  border: 2px solid black;
+}
 
-
-/*# sourceMappingURL=gachapontrick.css.map */
+.gch_card {
+  background-size: cover;
+  flex-shrink: 0;
+}
+.gch_card .bga-cards_card-side {
+  background-size: cover;
+}

@@ -1,0 +1,10 @@
+@use "./toys/Toys.scss";
+
+.gch_card {
+  background-size: cover;
+  flex-shrink: 0;
+
+  .bga-cards_card-side {
+    background-size: cover;
+  }
+}

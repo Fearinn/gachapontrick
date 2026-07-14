@@ -21,6 +21,7 @@ declare(strict_types=1);
 namespace Bga\Games\GachaponTrick;
 
 use Bga\GameFramework\Components\Deck;
+use Bga\GameFramework\UserException;
 use Bga\Games\GachaponTrick\components\Toys;
 use Bga\Games\GachaponTrick\States\PlayerTurn;
 
@@ -49,13 +50,18 @@ class Game extends \Bga\GameFramework\Table
 
     protected function getAllDatas(int $currentPlayerId): array
     {
-        $result = [];
+        $Toys = new Toys($this);
 
-        $result["players"] = $this->getCollectionFromDb(
-            "SELECT `player_id` AS `id`, `player_score` AS `score` FROM `player`"
+        $gamedatas = [
+            "players" => $this->getPlayersData(),
+        ];
+
+        $gamedatas = array_merge(
+            $gamedatas,
+            $Toys->getGamedatas($currentPlayerId)
         );
 
-        return $result;
+        return $gamedatas;
     }
 
     protected function setupNewGame($players, $options = [])
@@ -87,6 +93,11 @@ class Game extends \Bga\GameFramework\Table
 
         $this->activeNextPlayer();
         return PlayerTurn::class;
+    }
+
+    private function getPlayersData(): array
+    {
+        return $this->getCollectionFromDb("SELECT `player_id` AS `id`, `player_score` AS `score` FROM `player`");
     }
 
     public function debug_goToState(int $state): void

@@ -1,0 +1,78 @@
+import { Game } from "../../Game";
+import { BgaCards } from "../../libs";
+import { Card, Cards } from "../Cards";
+import { Manager as CardManager, LineStock } from "../../../bga-cards";
+
+export class Toys extends Cards {
+  constructor(game: Game) {
+    super(game);
+  }
+
+  private build(): void {
+    const manager = new BgaCards.Manager<ToyCard>({
+      animationManager: this.game.managers.animation,
+      type: "gch_toy",
+      cardHeight: 247,
+      cardWidth: 159,
+      cardBorderRadius: "12px",
+      isCardVisible: ({ type_arg: toyId }) => {
+        return !!toyId;
+      },
+      setupDiv: ({}, element) => {
+        element.classList.add("gch_card");
+      },
+      setupFrontDiv: ({ type_arg: toyId }, element) => {
+        element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_${toyId}.jpg`)})`;
+      },
+    });
+
+    const stocks = {
+      hand: new BgaCards.LineStock(
+        manager,
+        document.getElementById("gch_hand"),
+        {
+          sort: BgaCards.sort("type_arg"),
+          autoPlace: ({ location, location_arg }) => {
+            return (
+              location === "hand" &&
+              location_arg === this.bga.players.getCurrentPlayerId()
+            );
+          },
+        },
+      ),
+    };
+
+    this.game.managers.toy = manager;
+    this.game.stocks.toy = stocks;
+  }
+
+  public async setup(): Promise<void> {
+    this.build();
+    const { managers, gamedatas } = this.game;
+    const { hand } = gamedatas;
+    managers.toy.placeCards(hand);
+  }
+}
+
+export interface ToyCard extends Card {
+  type: TOY["figure"];
+  type_arg: number;
+  location: "hand";
+}
+
+export interface TOY {
+  id: number;
+  colorId: number;
+  figure: "robot" | "ghost" | "moto" | "hipo" | "cat" | "statue" | "frog";
+}
+
+export interface ToyDatas {
+  publicToyCards: ToyCard[];
+  hand: ToyCard[];
+}
+
+export interface ToyManager extends CardManager<ToyCard> {}
+
+export interface ToyStocks {
+  hand: LineStock<ToyCard>;
+}

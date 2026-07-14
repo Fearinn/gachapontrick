@@ -30,11 +30,19 @@ class Toys extends Cards
         $this->deck->createCards($cards);
         $this->deck->shuffle("deck");
 
-        $cardNbr = $this->game->getPlayerCount() === 3 ? 12 : 10; 
+        $cardNbr = $this->game->getPlayerCount() === 3 ? 12 : 10;
         $players = $this->game->loadPlayersBasicInfos();
 
         foreach ($players as $playerId => $player) {
             $this->deck->pickCards($cardNbr, "deck", $playerId);
         }
+    }
+
+    public function getGamedatas(int $currentPlayerId): array
+    {
+        return [
+            "publicToyCards" => $this->getPublicCards(),
+            "hand" => $this->getHand($currentPlayerId),
+        ];
     }
 }
