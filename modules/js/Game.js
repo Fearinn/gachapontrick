@@ -56,16 +56,20 @@ class Game {
     }
     setup(gamedatas) {
         this.gamedatas = gamedatas;
-        this.managers = {
-            animation: new BgaAnimations.Manager({
-                animationsActive: () => this.bga.gameui.bgaAnimationsActive(),
-            }),
-        };
         this.stocks = {};
         this.bga.gameArea.getElement().insertAdjacentHTML("beforeend", `<div id="gch_gameArea" class="gch_gameArea">
         <div id="gch_main" class="gch_main"></div>
         <div id="gch_hand" class="gch_hand"></div>
       </div>`);
+        this.managers = {
+            animation: new BgaAnimations.Manager({
+                animationsActive: () => this.bga.gameui.bgaAnimationsActive(),
+            }),
+            zoom: new BgaZoom.Manager({
+                element: document.getElementById("gch_gameArea"),
+                localStorageZoomKey: "bga-zoom_gachapontrick",
+            }),
+        };
         const _Toys = new Toys(this);
         _Toys.setup();
     }

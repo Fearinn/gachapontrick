@@ -1,9 +1,10 @@
 /// <reference path="../bga-framework.d.ts" />
 import type { Manager as AnimationManager } from "../bga-animations";
+import type { Manager as ZoomManager } from "../bga-zoom";
 import { Bga, Gamedatas, Player } from "../bga-framework";
 import { CardManagers, CardStocks } from "./components/Cards";
 import { ToyDatas, Toys } from "./components/toys/Toys";
-import { BgaAnimations } from "./libs";
+import { BgaAnimations, BgaZoom } from "./libs";
 
 export class Game {
   public readonly bga: Bga<GachaPlayer, GachaGamedatas>;
@@ -17,13 +18,6 @@ export class Game {
 
   setup(gamedatas: GachaGamedatas) {
     this.gamedatas = gamedatas;
-
-    this.managers = {
-      animation: new BgaAnimations.Manager({
-        animationsActive: () => this.bga.gameui.bgaAnimationsActive(),
-      }),
-    };
-
     this.stocks = {};
 
     this.bga.gameArea.getElement().insertAdjacentHTML(
@@ -33,6 +27,16 @@ export class Game {
         <div id="gch_hand" class="gch_hand"></div>
       </div>`,
     );
+
+    this.managers = {
+      animation: new BgaAnimations.Manager({
+        animationsActive: () => this.bga.gameui.bgaAnimationsActive(),
+      }),
+      zoom: new BgaZoom.Manager({
+        element: document.getElementById("gch_gameArea"),
+        localStorageZoomKey: "bga-zoom_gachapontrick",
+      }),
+    };
 
     const _Toys = new Toys(this);
     _Toys.setup();
@@ -49,6 +53,7 @@ export interface GachaPlayer extends Player {}
 
 export interface Managers extends CardManagers {
   animation: AnimationManager;
+  zoom: ZoomManager;
 }
 
 export interface Stocks extends CardStocks {}
