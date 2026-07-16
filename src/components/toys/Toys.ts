@@ -24,6 +24,9 @@ export class Toys extends Cards {
       setupFrontDiv: ({ type_arg: toyId }, element) => {
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_${toyId}.jpg`)})`;
       },
+      setupBackDiv: ({}, element) => {
+        element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_0.jpg`)})`;
+      },
     });
 
     const stocks = {
@@ -63,7 +66,15 @@ export interface ToyCard extends Card {
 export interface TOY {
   id: number;
   colorId: number;
-  figure: "robot" | "ghost" | "moto" | "hipo" | "cat" | "statue" | "frog";
+  figure:
+    | "robot"
+    | "ghost"
+    | "moto"
+    | "hipo"
+    | "cat"
+    | "statue"
+    | "frog"
+    | "refund";
 }
 
 export interface ToyDatas {

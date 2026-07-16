@@ -21,7 +21,6 @@ declare(strict_types=1);
 namespace Bga\Games\GachaponTrick;
 
 use Bga\GameFramework\Components\Deck;
-use Bga\GameFramework\UserException;
 use Bga\Games\GachaponTrick\components\Toys;
 use Bga\Games\GachaponTrick\States\PlayerTurn;
 
@@ -30,8 +29,10 @@ define("cErrorMessage", "Unexpected error. Please open a bug report ");
 
 class Game extends \Bga\GameFramework\Table
 {
-    public array $TOYS;
-    public Deck $toy_cards;
+    public readonly array $TOYS;
+    public readonly array $REFUND;
+    public readonly array $ITEMS;
+    public readonly Deck $toy_cards;
 
     public function __construct()
     {

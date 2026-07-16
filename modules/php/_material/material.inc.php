@@ -1,6 +1,6 @@
 <?php
 
-$TOYS = [
+$this->TOYS = [
     1 => [
         "colorId" => 1,
         "value" => 200,
@@ -254,9 +254,12 @@ $TOYS = [
     ],
 ];
 
-$this->TOYS = [];
+$this->REFUND = [
+    50 => [
+        "colorId" => 0,
+        "value" => 0,
+        "figure" => "refund",
+    ]
+];
 
-foreach ($TOYS as $toyId => $TOY) {
-    $TOY["id"] = $toyId;
-    $this->TOYS[$toyId] = $TOY;
-}
+$this->ITEMS = $this->TOYS + $this->REFUND;

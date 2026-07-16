@@ -2,17 +2,20 @@
 
 namespace Bga\Games\GachaponTrick\components;
 
+use Bga\GameFramework\UserException;
 use Bga\Games\GachaponTrick\components\Cards;
 use Bga\Games\GachaponTrick\Game;
 
 class Toys extends Cards
 {
     protected readonly array $TOYS;
+    protected readonly array $REFUND;
 
     public function __construct(Game $game)
     {
         parent::__construct($game, $game->toy_cards, "toy");
         $this->TOYS = $this->game->TOYS;
+        $this->REFUND = $this->game->REFUND;
     }
 
     public function setup(): void
@@ -36,6 +39,18 @@ class Toys extends Cards
         foreach ($players as $playerId => $player) {
             $this->deck->pickCards($cardNbr, "deck", $playerId);
         }
+
+        foreach ($this->REFUND as $toyId => $REFUND) {
+            $card = [
+                "type" => $REFUND["figure"],
+                "type_arg" => $toyId,
+                "nbr" => 1,
+            ];
+
+            $this->deck->createCards([$card]);
+        }
+
+        $this->deck->shuffle("deck");
     }
 
     public function getGamedatas(int $currentPlayerId): array
