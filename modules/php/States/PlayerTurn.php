@@ -17,6 +17,8 @@ class PlayerTurn extends GameState
             $game,
             id: 10,
             type: StateType::ACTIVE_PLAYER,
+            description: clienttranslate('${actplayer} must play a card'),
+            descriptionMyTurn: clienttranslate('${you} must play a card'),
         );
     }
 

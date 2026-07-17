@@ -58,6 +58,7 @@ class Toys extends Cards
         return [
             "publicToyCards" => $this->getPublicCards(),
             "hand" => $this->getHand($currentPlayerId),
+            "deckCount" => $this->countCardsInLocation("deck"),
         ];
     }
 }

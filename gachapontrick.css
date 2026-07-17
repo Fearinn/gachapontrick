@@ -9,3 +9,29 @@
 .gch_card .bga-cards_card-side {
   background-size: cover;
 }
+
+#bga-zoom-wrapper {
+  direction: ltr;
+}
+
+.gch_gameArea {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 4px 8px;
+}
+
+.gch_main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.gch_box {
+  background-image: url("img/box.jpg");
+  background-size: cover;
+  box-shadow: 0 0 12px 2px black;
+  height: 310px;
+  width: 200px;
+}

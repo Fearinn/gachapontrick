@@ -14,6 +14,7 @@ class Toys extends Cards {
         super(game);
     }
     build() {
+        const { gamedatas } = this.game;
         const manager = new BgaCards.Manager({
             animationManager: this.game.managers.animation,
             type: "gch_toy",
@@ -29,6 +30,9 @@ class Toys extends Cards {
             setupFrontDiv: ({ type_arg: toyId }, element) => {
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_${toyId}.jpg`)})`;
             },
+            setupBackDiv: ({}, element) => {
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_0.jpg`)})`;
+            },
         });
         const stocks = {
             hand: new BgaCards.LineStock(manager, document.getElementById("gch_hand"), {
@@ -37,6 +41,14 @@ class Toys extends Cards {
                     return (location === "hand" &&
                         location_arg === this.bga.players.getCurrentPlayerId());
                 },
+            }),
+            discard: new BgaCards.DiscardDeck(manager, document.getElementById("gch_discard"), {
+                autoPlace: ({ location }) => {
+                    return location === "discard";
+                },
+            }),
+            deck: new BgaCards.Deck(manager, document.getElementById("gch_deck"), {
+                cardNumber: gamedatas.deckCount,
             }),
         };
         this.game.managers.toy = manager;
@@ -58,7 +70,11 @@ class Game {
         this.gamedatas = gamedatas;
         this.stocks = {};
         this.bga.gameArea.getElement().insertAdjacentHTML("beforeend", `<div id="gch_gameArea" class="gch_gameArea">
-        <div id="gch_main" class="gch_main"></div>
+        <div id="gch_main" class="gch_main">
+          <div id="gch_box" class="gch_box"></div>
+          <div id="gch_deck" class="gch_deck"></div>
+          <div id="gch_discard" class="gch_discard"></div>
+        </div>
         <div id="gch_hand" class="gch_hand"></div>
       </div>`);
         this.managers = {
