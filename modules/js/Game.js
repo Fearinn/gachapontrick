@@ -14,7 +14,7 @@ class Toys extends Cards {
         super(game);
     }
     build() {
-        const { gamedatas } = this.game;
+        const { players, deckCount } = this.game.gamedatas;
         const manager = new BgaCards.Manager({
             animationManager: this.game.managers.animation,
             type: "gch_toy",
@@ -48,9 +48,19 @@ class Toys extends Cards {
                 },
             }),
             deck: new BgaCards.Deck(manager, document.getElementById("gch_deck"), {
-                cardNumber: gamedatas.deckCount,
+                cardNumber: deckCount,
             }),
+            byPlayer: {},
         };
+        this.game.keysToNumbers(players).forEach((playerId) => {
+            stocks.byPlayer[playerId] = {
+                board: new BgaCards.LineStock(manager, document.getElementById(`gch_board-${playerId}`), {
+                    autoPlace: ({ location }) => {
+                        return location === "board";
+                    },
+                }),
+            };
+        });
         this.game.managers.toy = manager;
         this.game.stocks.toy = stocks;
     }
@@ -71,15 +81,21 @@ class Game {
         this.stocks = {};
         this.counters = {};
         this.bga.gameArea.getElement().insertAdjacentHTML("beforeend", `<div id="gch_gameArea" class="gch_gameArea">
-        <div id="gch_main" class="gch_main">
+        <div id="gch_hand" class="gch_hand"></div>
+        <div id="gch_boards" class="gch_boards"></div>
+        <div id="gch_decks" class="gch_decks">
           <div id="gch_box" class="gch_box"></div>
           <div id="gch_deck" class="gch_deck"></div>
           <div id="gch_discard" class="gch_discard"></div>
         </div>
-        <div id="gch_hand" class="gch_hand"></div>
       </div>`);
         const { players } = this.gamedatas;
         this.keysToNumbers(players).forEach((playerId) => {
+            const playerName = this.bga.players.getFormattedPlayerName(playerId);
+            document.getElementById("gch_boards").insertAdjacentHTML("beforeend", `<div class="gch_boardContainer">
+            <h3 class="gch_boardTitle">${playerName}</h3>
+            <div id="gch_board-${playerId}" class="gch_board"></div>
+          </div>`);
             const { money } = this.bga.players.getPlayerById(playerId);
             const panelElement = this.bga.playerPanels.getElement(playerId);
             panelElement.insertAdjacentHTML("beforeend", `<div id="gch_playerPanel-${playerId}" class="gch_playerPanel">

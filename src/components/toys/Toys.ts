@@ -3,6 +3,8 @@ import { BgaCards } from "../../libs";
 import { Card, Cards } from "../Cards";
 import {
   Manager as CardManager,
+  CardStock,
+  Deck,
   DiscardDeck,
   LineStock,
 } from "../../../bga-cards";
@@ -13,7 +15,7 @@ export class Toys extends Cards {
   }
 
   private build(): void {
-    const { gamedatas } = this.game;
+    const { players, deckCount } = this.game.gamedatas;
 
     const manager = new BgaCards.Manager<ToyCard>({
       animationManager: this.game.managers.animation,
@@ -35,7 +37,7 @@ export class Toys extends Cards {
       },
     });
 
-    const stocks = {
+    const stocks: ToyStocks = {
       hand: new BgaCards.LineStock(
         manager,
         document.getElementById("gch_hand"),
@@ -59,9 +61,24 @@ export class Toys extends Cards {
         },
       ),
       deck: new BgaCards.Deck(manager, document.getElementById("gch_deck"), {
-        cardNumber: gamedatas.deckCount,
+        cardNumber: deckCount,
       }),
+      byPlayer: {},
     };
+
+    this.game.keysToNumbers(players).forEach((playerId) => {
+      stocks.byPlayer[playerId] = {
+        board: new BgaCards.LineStock(
+          manager,
+          document.getElementById(`gch_board-${playerId}`),
+          {
+            autoPlace: ({ location }) => {
+              return location === "board";
+            },
+          },
+        ),
+      };
+    });
 
     this.game.managers.toy = manager;
     this.game.stocks.toy = stocks;
@@ -78,7 +95,7 @@ export class Toys extends Cards {
 export interface ToyCard extends Card {
   type: TOY["figure"];
   type_arg: number;
-  location: "hand" | "discard";
+  location: "hand" | "discard" | "board";
 }
 
 export interface TOY {
@@ -106,4 +123,10 @@ export interface ToyManager extends CardManager<ToyCard> {}
 export interface ToyStocks {
   hand: LineStock<ToyCard>;
   discard: DiscardDeck<ToyCard>;
+  deck: Deck<ToyCard>;
+  byPlayer: {
+    [playerId: number]: {
+      board: LineStock<ToyCard>;
+    };
+  };
 }

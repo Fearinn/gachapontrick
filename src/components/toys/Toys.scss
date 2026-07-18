@@ -1,5 +1,37 @@
+.gch_gameArea {
+  --toyHeight: 247px;
+  --toyWidth: 159px;
+}
+
 .gch_toy {
   .bga-cards_card-side {
     border: 2px solid black;
   }
+}
+
+.gch_boards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gch_boardContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: #ffffff80;
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.gch_boardTitle {
+  margin: 0;
+  text-align: center;
+}
+
+.gch_board {
+  min-height: var(--toyHeight);
+  min-width: var(--toyWidth);
 }
