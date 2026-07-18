@@ -57,7 +57,7 @@ class Cards
         return $card;
     }
 
-    public function getCards(array $cardIds, ?bool $includeKeys = false): array
+    public function getCards(array $cardIds): array
     {
         if (!$cardIds) {
             return [];
@@ -66,13 +66,9 @@ class Cards
         $cardIds = implode(",", $cardIds);
         $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_id IN ($cardIds)";
 
-        if ($includeKeys) {
-            $cards = $this->game->getCollectionFromDB($sql);
-        } else {
-            $cards = $this->game->getObjectListFromDB($sql);
-        }
-
+        $cards = $this->game->getObjectListFromDB($sql);
         $this->castCards($cards);
+
         return $cards;
     }
 
@@ -150,15 +146,16 @@ class Cards
     public function getCardsInLocation(
         string $location,
         ?int $locationArg = 0,
-        ?bool $includeKeys = false
     ): array {
         $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_location='{$location}'";
+        
         if ($locationArg) {
             $sql .= " AND card_location_arg={$locationArg}";
         }
 
-        $cards = $includeKeys ? $this->game->getCollectionFromDB($sql) : $this->game->getObjectListFromDB($sql);
+        $cards = $this->game->getObjectListFromDB($sql);
         $this->castCards($cards);
+
         return $cards;
     }
 
@@ -168,7 +165,7 @@ class Cards
         ?int $fromLocationArg = null,
         ?int $toLocationArg = 0
     ): array {
-        $cards = $this->getCardsInLocation($fromLocation, $fromLocationArg, true);
+        $cards = $this->getCardsInLocation($fromLocation, $fromLocationArg);
 
         if (!$cards) {
             return [];
@@ -178,19 +175,20 @@ class Cards
         return $this->moveCards($cardIds, $toLocation, $toLocationArg);
     }
 
-    public function getPublicCards(bool $includeKeys = false, array $locations = ["board", "discard"]): array
+    public function getPublicCards(array $locations = ["board", "discard"]): array
     {
         $locations = implode("', '", $locations);
         $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE `card_location` IN ('{$locations}')";
 
-        $cards = $includeKeys ? $this->game->getCollectionFromDB($sql) : $this->game->getObjectListFromDB($sql);
+        $cards = $this->game->getObjectListFromDB($sql);
         $this->castCards($cards);
+
         return $cards;
     }
 
-    public function getHand(int $playerId, ?bool $includeKeys = false): array
+    public function getHand(int $playerId): array
     {
-        return $this->getCardsInLocation("hand", $playerId, $includeKeys);
+        return $this->getCardsInLocation("hand", $playerId);
     }
 
     public function countCardsInHand(int $playerId): int

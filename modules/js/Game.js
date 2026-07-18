@@ -21,6 +21,9 @@ class Toys extends Cards {
             cardHeight: 247,
             cardWidth: 159,
             cardBorderRadius: "12px",
+            selectableCardStyle: {
+                outlineSize: 0,
+            },
             isCardVisible: ({ type_arg: toyId }) => {
                 return !!toyId;
             },
@@ -36,6 +39,7 @@ class Toys extends Cards {
         });
         const stocks = {
             hand: new BgaCards.LineStock(manager, document.getElementById("gch_hand"), {
+                gap: "12px",
                 sort: BgaCards.sort("type_arg"),
                 autoPlace: ({ location, location_arg }) => {
                     return (location === "hand" &&
@@ -69,6 +73,52 @@ class Toys extends Cards {
         const { managers, gamedatas } = this.game;
         const { hand } = gamedatas;
         managers.toy.placeCards(hand);
+    }
+}
+
+class State {
+    constructor(game) {
+        this.game = game;
+        this.bga = this.game.bga;
+    }
+    onEnteringState(args, isCurrentPlayerActive) { }
+    onPlayerActivationChange(args, isCurrentPlayerActive) { }
+    onLeavingState(args, isCurrentPlayerActive) { }
+    restoreButtons(args) { }
+}
+
+class PlayerTurn extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        if (!this.game.stocks.toy) {
+            console.error("Toy stocks missing");
+            return;
+        }
+        const { playableCards } = args;
+        const { hand } = this.game.stocks.toy;
+        hand.setSelectionMode("single", playableCards);
+        hand.onSelectionChange = (selection, card) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0 || !card) {
+                this.restoreButtons(args);
+                return;
+            }
+            this.bga.statusBar.addActionButton(_("confirm"), () => {
+                this.bga.actions.performAction("actPlayCard", { cardId: card.id });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
     }
 }
 
@@ -123,12 +173,21 @@ class Game {
         };
         const _Toys = new Toys(this);
         _Toys.setup();
+        this.registerStates();
         this.setupNotifications();
     }
     setupNotifications() {
         this.bga.notifications.setupPromiseNotifications({
             handlers: this.bga.states.getStateClasses(),
         });
+    }
+    registerStates() {
+        const states = {
+            PlayerTurn: new PlayerTurn(this),
+        };
+        for (const stateName in states) {
+            this.bga.states.register(stateName, states[stateName]);
+        }
     }
     keysToNumbers(object) {
         return Object.keys(object).map((key) => {

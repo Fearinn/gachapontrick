@@ -41,6 +41,8 @@ class Game extends \Bga\GameFramework\Table
         require "_material/material.inc.php";
         parent::__construct();
 
+        $this->bga->notify->alwaysMergePrivate();
+
         $this->toyCards = $this->bga->deckFactory->createDeck("toy");
         $this->moneyCounter = $this->bga->counterFactory->createPlayerCounter("money", strict: true);
     }

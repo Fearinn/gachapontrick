@@ -6,7 +6,8 @@
     "strict": false,
     "lib": ["dom", "esnext"],
     "sourceMap": false,
-    "rootDir": "."
+    "rootDir": ".",
+    "strictNullChecks": false
   },
   "include": [
     "*.d.ts",

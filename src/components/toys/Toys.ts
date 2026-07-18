@@ -23,6 +23,9 @@ export class Toys extends Cards {
       cardHeight: 247,
       cardWidth: 159,
       cardBorderRadius: "12px",
+      selectableCardStyle: {
+        outlineSize: 0,
+      },
       isCardVisible: ({ type_arg: toyId }) => {
         return !!toyId;
       },
@@ -42,6 +45,7 @@ export class Toys extends Cards {
         manager,
         document.getElementById("gch_hand"),
         {
+          gap: "12px",
           sort: BgaCards.sort("type_arg"),
           autoPlace: ({ location, location_arg }) => {
             return (

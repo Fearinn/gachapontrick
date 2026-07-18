@@ -53,6 +53,45 @@ class Toys extends Cards
         $this->deck->shuffle("deck");
     }
 
+    public function getPlayableCards(int $playerId): array
+    {
+        $hand = $this->getHand($playerId);
+        $playedSuits = $this->getPlayedSuits();
+
+        $cards = array_filter($hand, function ($card) use ($playedSuits) {
+            $toyId = (int) $card["type_arg"];
+            $TOY = $this->TOYS[$toyId];
+
+            if (!$playedSuits) {
+                return true;
+            }
+
+            $colorId = (int) $TOY["colorId"];
+            return in_array($colorId, $playedSuits);
+        });
+
+        if (!$cards) {
+            return $hand;
+        }
+
+        return array_values($cards);
+    }
+
+    private function getPlayedSuits(): array
+    {
+        $board = $this->getCardsInLocation("board");
+
+        $suits = array_map(function ($card) {
+            $toyId = (int) $card["type_arg"];
+            $TOY = $this->TOYS[$toyId];
+
+            $colorId = (int) $TOY["colorId"];
+            return $colorId;
+        }, $board);
+
+        return $suits;
+    }
+
     public function getGamedatas(int $currentPlayerId): array
     {
         return [

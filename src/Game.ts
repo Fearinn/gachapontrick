@@ -4,6 +4,7 @@ import type { Manager as ZoomManager } from "../bga-zoom";
 import { CardManagers, CardStocks } from "./components/Cards";
 import { ToyDatas, Toys } from "./components/toys/Toys";
 import { BgaAnimations, BgaZoom } from "./libs";
+import { PlayerTurn } from "./States/PlayerTurn";
 
 export class Game {
   public readonly bga: Bga<GachaPlayer, GachaGamedatas>;
@@ -87,6 +88,7 @@ export class Game {
     const _Toys = new Toys(this);
     _Toys.setup();
 
+    this.registerStates();
     this.setupNotifications();
   }
 
@@ -94,6 +96,16 @@ export class Game {
     this.bga.notifications.setupPromiseNotifications({
       handlers: this.bga.states.getStateClasses(),
     });
+  }
+
+  private registerStates(): void {
+    const states = {
+      PlayerTurn: new PlayerTurn(this),
+    };
+
+    for (const stateName in states) {
+      this.bga.states.register(stateName, states[stateName]);
+    }
   }
 
   public keysToNumbers(object: Record<string, any>): number[] {
