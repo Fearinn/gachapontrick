@@ -1,4 +1,3 @@
-import { Bga } from "../../bga-framework";
 import type { GachaGamedatas, GachaPlayer } from "../Game";
 import { Game } from "../Game";
 import { ToyManager, ToyStocks } from "./toys/Toys";

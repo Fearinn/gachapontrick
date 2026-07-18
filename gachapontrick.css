@@ -1,3 +1,4 @@
+@charset "UTF-8";
 .gch_toy .bga-cards_card-side {
   border: 2px solid black;
 }
@@ -34,4 +35,19 @@
   box-shadow: 0 0 12px 2px black;
   height: 310px;
   width: 200px;
+}
+
+.gch_playerPanel {
+  padding: 4px 4px 0 4px;
+}
+
+.gch_moneyCounter {
+  display: flex;
+}
+.gch_moneyCounter span {
+  font-weight: bold;
+}
+.gch_moneyCounter span::before {
+  content: "¥";
+  font-weight: normal;
 }

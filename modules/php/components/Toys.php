@@ -13,7 +13,7 @@ class Toys extends Cards
 
     public function __construct(Game $game)
     {
-        parent::__construct($game, $game->toy_cards, "toy");
+        parent::__construct($game, $game->toyCards, "toy");
         $this->TOYS = $this->game->TOYS;
         $this->REFUND = $this->game->REFUND;
     }

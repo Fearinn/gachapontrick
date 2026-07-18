@@ -69,6 +69,7 @@ class Game {
     setup(gamedatas) {
         this.gamedatas = gamedatas;
         this.stocks = {};
+        this.counters = {};
         this.bga.gameArea.getElement().insertAdjacentHTML("beforeend", `<div id="gch_gameArea" class="gch_gameArea">
         <div id="gch_main" class="gch_main">
           <div id="gch_box" class="gch_box"></div>
@@ -77,6 +78,24 @@ class Game {
         </div>
         <div id="gch_hand" class="gch_hand"></div>
       </div>`);
+        const { players } = this.gamedatas;
+        this.keysToNumbers(players).forEach((playerId) => {
+            const { money } = this.bga.players.getPlayerById(playerId);
+            const panelElement = this.bga.playerPanels.getElement(playerId);
+            panelElement.insertAdjacentHTML("beforeend", `<div id="gch_playerPanel-${playerId}" class="gch_playerPanel">
+          <div id="gch_moneyCounter-${playerId}" class="gch_moneyCounter">
+            <span id="gch_moneyCount-${playerId}" class="gch_moneyCount"></span>
+          </div>
+        </div>`);
+            this.bga.gameui.addTooltip(`gch_moneyCounter-${playerId}`, _("money"), "");
+            const moneyCounter = new ebg.counter();
+            moneyCounter.create(`gch_moneyCount-${playerId}`, {
+                value: money,
+                playerCounter: "money",
+                playerId,
+            });
+            this.counters[playerId] = { money: moneyCounter };
+        });
         this.managers = {
             animation: new BgaAnimations.Manager({
                 animationsActive: () => this.bga.gameui.bgaAnimationsActive(),
@@ -88,9 +107,17 @@ class Game {
         };
         const _Toys = new Toys(this);
         _Toys.setup();
+        this.setupNotifications();
     }
     setupNotifications() {
-        this.bga.notifications.setupPromiseNotifications({});
+        this.bga.notifications.setupPromiseNotifications({
+            handlers: this.bga.states.getStateClasses(),
+        });
+    }
+    keysToNumbers(object) {
+        return Object.keys(object).map((key) => {
+            return Number(key);
+        });
     }
 }
 

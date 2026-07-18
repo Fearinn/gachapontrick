@@ -20,6 +20,7 @@ declare(strict_types=1);
 
 namespace Bga\Games\GachaponTrick;
 
+use Bga\GameFramework\Components\Counters\PlayerCounter;
 use Bga\GameFramework\Components\Deck;
 use Bga\Games\GachaponTrick\components\Toys;
 use Bga\Games\GachaponTrick\States\PlayerTurn;
@@ -32,14 +33,16 @@ class Game extends \Bga\GameFramework\Table
     public readonly array $TOYS;
     public readonly array $REFUND;
     public readonly array $ITEMS;
-    public readonly Deck $toy_cards;
+    public readonly Deck $toyCards;
+    public readonly PlayerCounter $moneyCounter;
 
     public function __construct()
     {
         require "_material/material.inc.php";
         parent::__construct();
 
-        $this->toy_cards = $this->bga->deckFactory->createDeck("toy");
+        $this->toyCards = $this->bga->deckFactory->createDeck("toy");
+        $this->moneyCounter = $this->bga->counterFactory->createPlayerCounter("money", strict: true);
     }
 
     public function getGameProgression()
@@ -56,6 +59,8 @@ class Game extends \Bga\GameFramework\Table
         $gamedatas = [
             "players" => $this->getPlayersData(),
         ];
+
+        $this->moneyCounter->fillResult($gamedatas, "money");
 
         $gamedatas = array_merge(
             $gamedatas,
@@ -88,6 +93,9 @@ class Game extends \Bga\GameFramework\Table
 
         $this->reattributeColorsBasedOnPreferences($players, $gameinfos["player_colors"]);
         $this->reloadPlayersBasicInfos();
+
+        $playerCount = $this->getPlayerCount();
+        $this->moneyCounter->initDb(array_keys($players), $playerCount === 2 ? 8000 : 5000);
 
         $Toys = new Toys($this);
         $Toys->setup();

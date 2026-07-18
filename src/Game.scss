@@ -25,3 +25,20 @@
   height: 310px;
   width: 200px;
 }
+
+.gch_playerPanel {
+  padding: 4px 4px 0 4px;
+}
+
+.gch_moneyCounter {
+  display: flex;
+
+  span {
+    font-weight: bold;
+
+    &::before {
+      content: "\00A5";
+      font-weight: normal;
+    }
+  }
+}
