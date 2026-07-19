@@ -137,11 +137,13 @@ class Game {
         this.counters = {};
         this.bga.gameArea.getElement().insertAdjacentHTML("beforeend", `<div id="gch_gameArea" class="gch_gameArea">
         <div id="gch_hand" class="gch_hand"></div>
-        <div id="gch_boards" class="gch_boards"></div>
-        <div id="gch_decks" class="gch_decks">
-          <div id="gch_box" class="gch_box"></div>
-          <div id="gch_deck" class="gch_deck"></div>
-          <div id="gch_discard" class="gch_discard"></div>
+        <div id="gch_main" class="gch_main">
+          <div id="gch_boards" class="gch_boards"></div>
+          <div id="gch_decks" class="gch_decks">
+            <div id="gch_box" class="gch_box"></div>
+            <div id="gch_deck" class="gch_deck"></div>
+            <div id="gch_discard" class="gch_discard"></div>
+          </div>
         </div>
       </div>`);
         const { players } = this.gamedatas;

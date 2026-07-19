@@ -13,7 +13,6 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  flex-wrap: wrap;
 }
 
 .gch_boardContainer {
@@ -54,11 +53,19 @@
   padding: 4px 8px;
 }
 
-.gch_decks {
+.gch_main {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 24px;
+  flex-wrap: wrap;
+}
+
+.gch_decks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
 }
 
 .gch_box {
