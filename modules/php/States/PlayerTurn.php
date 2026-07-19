@@ -70,6 +70,13 @@ class PlayerTurn extends GameState
             ],
         );
 
+        if (
+            $this->Toys->countCardsInLocation("board")
+            === $this->game->getPlayerCount()
+        ) {
+            return ResolveTrick::class;
+        }
+
         $this->game->activeNextPlayer();
         return PlayerTurn::class;
     }

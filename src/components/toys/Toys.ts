@@ -84,8 +84,8 @@ export class Toys extends Cards {
       };
     });
 
-    this.game.managers.toy = manager;
-    this.game.stocks.toy = stocks;
+    this.game.managers.toys = manager;
+    this.game.stocks.toys = stocks;
   }
 
   public async setup(): Promise<void> {
@@ -94,8 +94,8 @@ export class Toys extends Cards {
     const { managers, gamedatas } = this.game;
     const { hand, publicToyCards } = gamedatas;
 
-    managers.toy.placeCards(hand);
-    managers.toy.placeCards(publicToyCards);
+    managers.toys.placeCards(hand);
+    managers.toys.placeCards(publicToyCards);
   }
 }
 
@@ -107,7 +107,7 @@ export interface ToyCard extends Card {
 
 export interface TOY {
   id: number;
-  colorId: number;
+  suit: number;
   figure:
     | "robot"
     | "ghost"

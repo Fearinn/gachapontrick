@@ -66,8 +66,8 @@ class Toys extends Cards
                 return true;
             }
 
-            $colorId = (int) $TOY["colorId"];
-            return in_array($colorId, $playedSuits);
+            $suit = (int) $TOY["suit"];
+            return in_array($suit, $playedSuits);
         });
 
         if (!$cards) {
@@ -77,7 +77,7 @@ class Toys extends Cards
         return array_values($cards);
     }
 
-    private function getPlayedSuits(): array
+    public function getPlayedSuits(): array
     {
         $board = $this->getCardsInLocation("board");
 
@@ -85,8 +85,8 @@ class Toys extends Cards
             $toyId = (int) $card["type_arg"];
             $TOY = $this->TOYS[$toyId];
 
-            $colorId = (int) $TOY["colorId"];
-            return $colorId;
+            $suit = (int) $TOY["suit"];
+            return $suit;
         }, $board);
 
         return $suits;

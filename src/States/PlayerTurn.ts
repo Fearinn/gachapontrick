@@ -14,14 +14,14 @@ export class PlayerTurn extends State {
       return;
     }
 
-    if (!this.game.stocks.toy) {
+    if (!this.game.stocks.toys) {
       console.error("Toy stocks missing");
       return;
     }
 
     const { playableCards } = args;
 
-    const { hand } = this.game.stocks.toy;
+    const { hand } = this.game.stocks.toys;
     hand.setSelectionMode("single", playableCards);
 
     hand.onSelectionChange = (selection, card) => {
@@ -48,7 +48,7 @@ export class PlayerTurn extends State {
 
   public async notif_playCard(notif: { card: ToyCard }): Promise<void> {
     const { card } = notif;
-    await this.game.managers.toy.placeCard(card);
+    await this.game.managers.toys.placeCard(card);
   }
 }
 

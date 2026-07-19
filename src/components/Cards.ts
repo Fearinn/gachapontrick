@@ -21,9 +21,9 @@ export interface Card {
 }
 
 export interface CardManagers {
-  toy?: ToyManager;
+  toys?: ToyManager;
 }
 
 export interface CardStocks {
-  toy?: ToyStocks;
+  toys?: ToyStocks;
 }

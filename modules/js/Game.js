@@ -65,15 +65,15 @@ class Toys extends Cards {
                 }),
             };
         });
-        this.game.managers.toy = manager;
-        this.game.stocks.toy = stocks;
+        this.game.managers.toys = manager;
+        this.game.stocks.toys = stocks;
     }
     async setup() {
         this.build();
         const { managers, gamedatas } = this.game;
         const { hand, publicToyCards } = gamedatas;
-        managers.toy.placeCards(hand);
-        managers.toy.placeCards(publicToyCards);
+        managers.toys.placeCards(hand);
+        managers.toys.placeCards(publicToyCards);
     }
 }
 
@@ -84,8 +84,27 @@ class State {
     }
     onEnteringState(args, isCurrentPlayerActive) { }
     onPlayerActivationChange(args, isCurrentPlayerActive) { }
-    onLeavingState(args, isCurrentPlayerActive) { }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.disableAllStocks();
+    }
     restoreButtons(args) { }
+    disableAllStocks() {
+        Object.keys(this.game.stocks).forEach((component) => {
+            const stocks = this.game.stocks[component];
+            Object.keys(stocks).forEach((key) => {
+                if (key === "byPlayer") {
+                    return;
+                }
+                stocks[key].setSelectionMode("none");
+            });
+            this.game.keysToNumbers(stocks.byPlayer).forEach((playerId) => {
+                const playerStocks = stocks.byPlayer[playerId];
+                Object.keys(playerStocks).forEach((key) => {
+                    playerStocks[key].setSelectionMode("none");
+                });
+            });
+        });
+    }
 }
 
 class PlayerTurn extends State {
@@ -97,12 +116,12 @@ class PlayerTurn extends State {
         if (!this.bga.players.isCurrentPlayerActive()) {
             return;
         }
-        if (!this.game.stocks.toy) {
+        if (!this.game.stocks.toys) {
             console.error("Toy stocks missing");
             return;
         }
         const { playableCards } = args;
-        const { hand } = this.game.stocks.toy;
+        const { hand } = this.game.stocks.toys;
         hand.setSelectionMode("single", playableCards);
         hand.onSelectionChange = (selection, card) => {
             this.bga.statusBar.removeActionButtons();
@@ -123,7 +142,7 @@ class PlayerTurn extends State {
     }
     async notif_playCard(notif) {
         const { card } = notif;
-        await this.game.managers.toy.placeCard(card);
+        await this.game.managers.toys.placeCard(card);
     }
 }
 
