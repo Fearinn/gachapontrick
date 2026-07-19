@@ -219,7 +219,7 @@ class Cards
         return array_values($cards);
     }
 
-    public function validateHand(int $playerId, int $cardId): void
+    public function validateInHand(int $playerId, int $cardId): void
     {
         $card = $this->getCard($cardId);
 

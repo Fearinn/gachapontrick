@@ -41,10 +41,32 @@ class Game extends \Bga\GameFramework\Table
         require "_material/material.inc.php";
         parent::__construct();
 
-        $this->bga->notify->alwaysMergePrivate();
-
         $this->toyCards = $this->bga->deckFactory->createDeck("toy");
         $this->moneyCounter = $this->bga->counterFactory->createPlayerCounter("money", strict: true);
+
+        $this->notify->addDecorator(function (string $message, array $args): array {
+            if (isset($args["playerId"])) {
+                $playerId = (int) $args["playerId"];
+                $args["player_name"] = $this->getPlayerNameById($playerId);
+                $args["player_id"] = $playerId;
+
+                if (!isset($args["preserve"])) {
+                    $args["preserve"] = [];
+                }
+
+                $args["preserve"][] = "playerId";
+            }
+
+            if (isset($args["playerId2"])) {
+                $playerId = (int) $args["playerId2"];
+                $args["player_name2"] = $this->getPlayerNameById($playerId);
+                $args["player_id2"] = $playerId;
+            }
+
+            return $args;
+        });
+
+        $this->bga->notify->alwaysMergePrivate();
     }
 
     public function getGameProgression()

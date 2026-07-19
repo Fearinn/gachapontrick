@@ -7,6 +7,9 @@ namespace Bga\Games\GachaponTrick\States;
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
+use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
+use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\GachaponTrick\components\Toys;
 use Bga\Games\GachaponTrick\Game;
 
@@ -41,20 +44,42 @@ class PlayerTurn extends GameState
         ];
     }
 
+    #[PossibleAction]
     public function actPlayCard(
         #[IntParam(min: 1, max: 49)] int $cardId,
-        int $activePlayerId
+        int $activePlayerId,
+        array $args
     ): string {
-        $this->Toys->validateHand($activePlayerId, $cardId);
+        $this->Toys->validateInHand($activePlayerId, $cardId);
+
+        $playableCards = $args["_private"][$activePlayerId]["playableCards"];
+        $cardIds = array_column($playableCards, "id");
+
+        if (!in_array($cardId, $cardIds)) {
+            throw new VisibleSystemException(cErrorMessage . "(code 2)");
+        }
+
+        $card = $this->Toys->moveCard($cardId, "board", $activePlayerId);
+
+        $this->bga->notify->all(
+            "playCard",
+            clienttranslate('${player_name} plays a card'),
+            [
+                "playerId" => $activePlayerId,
+                "card" => $card,
+            ],
+        );
+
+        $this->game->activeNextPlayer();
         return PlayerTurn::class;
     }
 
     public function zombie(int $playerId, array $args): string
     {
-        $playableCards = $args["playableCards"];
+        $playableCards = $args["_private"][$playerId]["playableCards"];
         $cardIds = array_column($playableCards, "id");
 
         $cardId = $this->getRandomZombieChoice($cardIds);
-        return $this->actPlayCard($cardId, $playerId);
+        return $this->actPlayCard($cardId, $playerId, $args);
     }
 }

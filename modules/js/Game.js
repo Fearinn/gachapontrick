@@ -59,8 +59,8 @@ class Toys extends Cards {
         this.game.keysToNumbers(players).forEach((playerId) => {
             stocks.byPlayer[playerId] = {
                 board: new BgaCards.LineStock(manager, document.getElementById(`gch_board-${playerId}`), {
-                    autoPlace: ({ location }) => {
-                        return location === "board";
+                    autoPlace: ({ location, location_arg }) => {
+                        return location === "board" && location_arg === playerId;
                     },
                 }),
             };
@@ -71,8 +71,9 @@ class Toys extends Cards {
     async setup() {
         this.build();
         const { managers, gamedatas } = this.game;
-        const { hand } = gamedatas;
+        const { hand, publicToyCards } = gamedatas;
         managers.toy.placeCards(hand);
+        managers.toy.placeCards(publicToyCards);
     }
 }
 
@@ -119,6 +120,10 @@ class PlayerTurn extends State {
     }
     restoreButtons(args) {
         super.restoreButtons(args);
+    }
+    async notif_playCard(notif) {
+        const { card } = notif;
+        await this.game.managers.toy.placeCard(card);
     }
 }
 

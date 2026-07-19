@@ -20,7 +20,7 @@ export class PlayerTurn extends State {
     }
 
     const { playableCards } = args;
-    
+
     const { hand } = this.game.stocks.toy;
     hand.setSelectionMode("single", playableCards);
 
@@ -44,6 +44,11 @@ export class PlayerTurn extends State {
 
   protected restoreButtons(args: Args): void {
     super.restoreButtons(args);
+  }
+
+  public async notif_playCard(notif: { card: ToyCard }): Promise<void> {
+    const { card } = notif;
+    await this.game.managers.toy.placeCard(card);
   }
 }
 

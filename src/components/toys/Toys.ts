@@ -76,8 +76,8 @@ export class Toys extends Cards {
           manager,
           document.getElementById(`gch_board-${playerId}`),
           {
-            autoPlace: ({ location }) => {
-              return location === "board";
+            autoPlace: ({ location, location_arg }) => {
+              return location === "board" && location_arg === playerId;
             },
           },
         ),
@@ -90,9 +90,12 @@ export class Toys extends Cards {
 
   public async setup(): Promise<void> {
     this.build();
+
     const { managers, gamedatas } = this.game;
-    const { hand } = gamedatas;
+    const { hand, publicToyCards } = gamedatas;
+
     managers.toy.placeCards(hand);
+    managers.toy.placeCards(publicToyCards);
   }
 }
 
