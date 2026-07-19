@@ -83,13 +83,25 @@ class Toys extends Cards
 
         $suits = array_map(function ($card) {
             $toyId = (int) $card["type_arg"];
-            $TOY = $this->TOYS[$toyId];
-
-            $suit = (int) $TOY["suit"];
+            $suit = (int) $this->TOYS[$toyId]["suit"];
             return $suit;
         }, $board);
 
         return $suits;
+    }
+
+    public function getBuyableCards(int $playerId): array
+    {
+        $board = $this->getCardsInLocation("board");
+        $money = $this->game->moneyCounter->get($playerId);
+
+        $cards = array_filter($board, function ($card) use ($money) {
+            $toyId = (int) $card["type_arg"];
+            $value = (int) $this->TOYS[$toyId]["value"];
+            return $value <= $money;
+        });
+
+        return array_values($cards);
     }
 
     public function getGamedatas(int $currentPlayerId): array

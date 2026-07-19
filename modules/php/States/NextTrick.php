@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bga\Games\GachaponTrick\States;
+
+use Bga\GameFramework\StateType;
+use Bga\GameFramework\States\GameState;
+use Bga\Games\GachaponTrick\components\Toys;
+use Bga\Games\GachaponTrick\Game;
+
+class NextTrick extends GameState
+{
+    protected readonly Toys $Toys;
+    protected readonly array $TOYS;
+
+    function __construct(
+        protected Game $game,
+    ) {
+        parent::__construct(
+            $game,
+            id: 13,
+            type: StateType::GAME,
+            description: clienttranslate('Ending trick...'),
+        );
+
+        $this->Toys = new Toys($this->game);
+        $this->TOYS = $this->game->TOYS;
+    }
+
+    public function onEnteringState(): string
+    {
+        return PlayerTurn::class;
+    }
+}
