@@ -1,0 +1,57 @@
+import { ToyCard } from "../components/toys/Toys";
+import { Game } from "../Game";
+import { State } from "./State";
+
+export class BuyCards extends State {
+  constructor(game: Game) {
+    super(game);
+  }
+
+  protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
+    super.onEnteringState(args, isCurrentPlayerActive);
+
+    if (!this.bga.players.isCurrentPlayerActive()) {
+      return;
+    }
+
+    const { buyableCards } = args;
+    const { byPlayer } = this.game.stocks.toys;
+
+    this.game.keysToNumbers(byPlayer).forEach((playerId) => {
+      const { board } = byPlayer[playerId];
+      board.setSelectionMode("single", buyableCards);
+
+      board.onSelectionChange = (selection, card) => {
+        this.bga.statusBar.removeActionButtons();
+
+        if (selection.length === 0) {
+          this.restoreButtons(args);
+          return;
+        }
+
+        this.game.unselectAllStocks([board]);
+
+        this.bga.statusBar.addActionButton(_("confirm"), () => {
+          this.bga.actions.performAction("actBuyCard", { cardId: card.id });
+        });
+      };
+    });
+  }
+
+  protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
+    super.onLeavingState(args, isCurrentPlayerActive);
+  }
+
+  protected restoreButtons(args: Args): void {
+    super.restoreButtons(args);
+  }
+
+  public async notif_buyCard(notif: { card: ToyCard }): Promise<void> {
+    const { card } = notif;
+    await this.game.managers.toys.placeCard(card);
+  }
+}
+
+interface Args {
+  buyableCards: ToyCard[];
+}

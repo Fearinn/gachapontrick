@@ -1,4 +1,4 @@
-import { ToyCard, ToyStocks } from "../components/toys/Toys";
+import { ToyCard } from "../components/toys/Toys";
 import { Game } from "../Game";
 import { State } from "./State";
 
@@ -14,11 +14,6 @@ export class PlayerTurn extends State {
       return;
     }
 
-    if (!this.game.stocks.toys) {
-      console.error("Toy stocks missing");
-      return;
-    }
-
     const { playableCards } = args;
 
     const { hand } = this.game.stocks.toys;
@@ -27,7 +22,7 @@ export class PlayerTurn extends State {
     hand.onSelectionChange = (selection, card) => {
       this.bga.statusBar.removeActionButtons();
 
-      if (selection.length === 0 || !card) {
+      if (selection.length === 0) {
         this.restoreButtons(args);
         return;
       }

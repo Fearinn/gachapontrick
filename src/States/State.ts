@@ -19,30 +19,8 @@ export class State<T = Record<string, any>> {
   ): void {}
 
   protected onLeavingState(args: T, isCurrentPlayerActive: boolean): void {
-    this.disableAllStocks();
+    this.game.disableAllStocks();
   }
 
   protected restoreButtons(args: T): void {}
-
-  protected disableAllStocks(): void {
-    Object.keys(this.game.stocks).forEach((component) => {
-      const stocks = this.game.stocks[component];
-
-      Object.keys(stocks).forEach((key) => {
-        if (key === "byPlayer") {
-          return;
-        }
-
-        (stocks[key] as CardStock<ToyCard>).setSelectionMode("none");
-      });
-
-      this.game.keysToNumbers(stocks.byPlayer).forEach((playerId) => {
-        const playerStocks = stocks.byPlayer[playerId];
-
-        Object.keys(playerStocks).forEach((key) => {
-          (playerStocks[key] as CardStock<ToyCard>).setSelectionMode("none");
-        });
-      });
-    });
-  }
 }

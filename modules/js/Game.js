@@ -63,6 +63,11 @@ class Toys extends Cards {
                         return location === "board" && location_arg === playerId;
                     },
                 }),
+                collection: new BgaCards.LineStock(manager, document.getElementById(`gch_collection-${playerId}`), {
+                    autoPlace: ({ location, location_arg }) => {
+                        return location === "collection" && location_arg === playerId;
+                    },
+                }),
             };
         });
         this.game.managers.toys = manager;
@@ -85,25 +90,47 @@ class State {
     onEnteringState(args, isCurrentPlayerActive) { }
     onPlayerActivationChange(args, isCurrentPlayerActive) { }
     onLeavingState(args, isCurrentPlayerActive) {
-        this.disableAllStocks();
+        this.game.disableAllStocks();
     }
     restoreButtons(args) { }
-    disableAllStocks() {
-        Object.keys(this.game.stocks).forEach((component) => {
-            const stocks = this.game.stocks[component];
-            Object.keys(stocks).forEach((key) => {
-                if (key === "byPlayer") {
+}
+
+class BuyCards extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        if (!this.bga.players.isCurrentPlayerActive()) {
+            return;
+        }
+        const { buyableCards } = args;
+        const { byPlayer } = this.game.stocks.toys;
+        this.game.keysToNumbers(byPlayer).forEach((playerId) => {
+            const { board } = byPlayer[playerId];
+            board.setSelectionMode("single", buyableCards);
+            board.onSelectionChange = (selection, card) => {
+                this.bga.statusBar.removeActionButtons();
+                if (selection.length === 0) {
+                    this.restoreButtons(args);
                     return;
                 }
-                stocks[key].setSelectionMode("none");
-            });
-            this.game.keysToNumbers(stocks.byPlayer).forEach((playerId) => {
-                const playerStocks = stocks.byPlayer[playerId];
-                Object.keys(playerStocks).forEach((key) => {
-                    playerStocks[key].setSelectionMode("none");
+                this.game.unselectAllStocks([board]);
+                this.bga.statusBar.addActionButton(_("confirm"), () => {
+                    this.bga.actions.performAction("actBuyCard", { cardId: card.id });
                 });
-            });
+            };
         });
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+    }
+    async notif_buyCard(notif) {
+        const { card } = notif;
+        await this.game.managers.toys.placeCard(card);
     }
 }
 
@@ -116,16 +143,12 @@ class PlayerTurn extends State {
         if (!this.bga.players.isCurrentPlayerActive()) {
             return;
         }
-        if (!this.game.stocks.toys) {
-            console.error("Toy stocks missing");
-            return;
-        }
         const { playableCards } = args;
         const { hand } = this.game.stocks.toys;
         hand.setSelectionMode("single", playableCards);
         hand.onSelectionChange = (selection, card) => {
             this.bga.statusBar.removeActionButtons();
-            if (selection.length === 0 || !card) {
+            if (selection.length === 0) {
                 this.restoreButtons(args);
                 return;
             }
@@ -164,6 +187,7 @@ class Game {
             <div id="gch_discard" class="gch_discard"></div>
           </div>
         </div>
+        <div id="gch_collections" class="gch_collections"></div>
       </div>`);
         const { players } = this.gamedatas;
         this.keysToNumbers(players).forEach((playerId) => {
@@ -172,6 +196,10 @@ class Game {
             <h3 class="gch_boardTitle">${playerName}</h3>
             <div id="gch_board-${playerId}" class="gch_board"></div>
           </div>`);
+            document.getElementById("gch_collections").insertAdjacentHTML("beforeend", `<div class="gch_collectionContainer">
+          <h3 class="gch_collectionTitle">${playerName}</h3>
+          <div id="gch_collection-${playerId}" class="gch_collection"></div>
+        </div>`);
             const { money } = this.bga.players.getPlayerById(playerId);
             const panelElement = this.bga.playerPanels.getElement(playerId);
             panelElement.insertAdjacentHTML("beforeend", `<div id="gch_playerPanel-${playerId}" class="gch_playerPanel">
@@ -210,6 +238,7 @@ class Game {
     registerStates() {
         const states = {
             PlayerTurn: new PlayerTurn(this),
+            BuyCards: new BuyCards(this),
         };
         for (const stateName in states) {
             this.bga.states.register(stateName, states[stateName]);
@@ -218,6 +247,50 @@ class Game {
     keysToNumbers(object) {
         return Object.keys(object).map((key) => {
             return Number(key);
+        });
+    }
+    disableAllStocks() {
+        Object.keys(this.stocks).forEach((component) => {
+            const stocks = this.stocks[component];
+            Object.keys(stocks).forEach((key) => {
+                if (key === "byPlayer") {
+                    return;
+                }
+                const stock = stocks[key];
+                stock.setSelectionMode("none");
+            });
+            this.keysToNumbers(stocks.byPlayer).forEach((playerId) => {
+                const playerStocks = stocks.byPlayer[playerId];
+                Object.keys(playerStocks).forEach((key) => {
+                    const stock = playerStocks[key];
+                    stock.setSelectionMode("none");
+                });
+            });
+        });
+    }
+    unselectAllStocks(excludedStocks) {
+        Object.keys(this.stocks).forEach((component) => {
+            const stocks = this.stocks[component];
+            Object.keys(stocks).forEach((key) => {
+                if (key === "byPlayer") {
+                    return;
+                }
+                const stock = stocks[key];
+                if (excludedStocks.includes(stock)) {
+                    return;
+                }
+                stock.unselectAll();
+            });
+            this.keysToNumbers(stocks.byPlayer).forEach((playerId) => {
+                const playerStocks = stocks.byPlayer[playerId];
+                Object.keys(playerStocks).forEach((key) => {
+                    const stock = playerStocks[key];
+                    if (excludedStocks.includes(stock)) {
+                        return;
+                    }
+                    stock.unselectAll();
+                });
+            });
         });
     }
 }

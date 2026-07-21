@@ -1,9 +1,11 @@
 /// <reference path="../bga-framework.d.ts" />
 import type { Manager as AnimationManager } from "../bga-animations";
+import { CardStock } from "../bga-cards";
 import type { Manager as ZoomManager } from "../bga-zoom";
-import { CardManagers, CardStocks } from "./components/Cards";
+import { Card, CardManagers, CardStocks } from "./components/Cards";
 import { ToyDatas, Toys } from "./components/toys/Toys";
 import { BgaAnimations, BgaZoom } from "./libs";
+import { BuyCards } from "./States/BuyCards";
 import { PlayerTurn } from "./States/PlayerTurn";
 
 export class Game {
@@ -34,6 +36,7 @@ export class Game {
             <div id="gch_discard" class="gch_discard"></div>
           </div>
         </div>
+        <div id="gch_collections" class="gch_collections"></div>
       </div>`,
     );
 
@@ -41,12 +44,21 @@ export class Game {
 
     this.keysToNumbers(players).forEach((playerId) => {
       const playerName = this.bga.players.getFormattedPlayerName(playerId);
+
       document.getElementById("gch_boards").insertAdjacentHTML(
         "beforeend",
         `<div class="gch_boardContainer">
             <h3 class="gch_boardTitle">${playerName}</h3>
             <div id="gch_board-${playerId}" class="gch_board"></div>
           </div>`,
+      );
+
+      document.getElementById("gch_collections").insertAdjacentHTML(
+        "beforeend",
+        `<div class="gch_collectionContainer">
+          <h3 class="gch_collectionTitle">${playerName}</h3>
+          <div id="gch_collection-${playerId}" class="gch_collection"></div>
+        </div>`,
       );
 
       const { money } = this.bga.players.getPlayerById(playerId);
@@ -103,6 +115,7 @@ export class Game {
   private registerStates(): void {
     const states = {
       PlayerTurn: new PlayerTurn(this),
+      BuyCards: new BuyCards(this),
     };
 
     for (const stateName in states) {
@@ -113,6 +126,64 @@ export class Game {
   public keysToNumbers(object: Record<string, any>): number[] {
     return Object.keys(object).map((key) => {
       return Number(key);
+    });
+  }
+
+  public disableAllStocks(): void {
+    Object.keys(this.stocks).forEach((component) => {
+      const stocks = this.stocks[component];
+
+      Object.keys(stocks).forEach((key) => {
+        if (key === "byPlayer") {
+          return;
+        }
+
+        const stock: CardStock<Card> = stocks[key];
+        stock.setSelectionMode("none");
+      });
+
+      this.keysToNumbers(stocks.byPlayer).forEach((playerId) => {
+        const playerStocks = stocks.byPlayer[playerId];
+
+        Object.keys(playerStocks).forEach((key) => {
+          const stock: CardStock<Card> = playerStocks[key];
+          stock.setSelectionMode("none");
+        });
+      });
+    });
+  }
+
+  public unselectAllStocks(excludedStocks?: CardStock<Card>[]): void {
+    Object.keys(this.stocks).forEach((component) => {
+      const stocks = this.stocks[component];
+
+      Object.keys(stocks).forEach((key) => {
+        if (key === "byPlayer") {
+          return;
+        }
+
+        const stock: CardStock<Card> = stocks[key];
+
+        if (excludedStocks.includes(stock)) {
+          return;
+        }
+
+        stock.unselectAll();
+      });
+
+      this.keysToNumbers(stocks.byPlayer).forEach((playerId) => {
+        const playerStocks = stocks.byPlayer[playerId];
+
+        Object.keys(playerStocks).forEach((key) => {
+          const stock: CardStock<Card> = playerStocks[key];
+
+          if (excludedStocks.includes(stock)) {
+            return;
+          }
+
+          stock.unselectAll();
+        });
+      });
     });
   }
 }

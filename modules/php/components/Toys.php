@@ -53,14 +53,19 @@ class Toys extends Cards
         $this->deck->shuffle("deck");
     }
 
+    public function getMaterial(array $card): array
+    {
+        $toyId = (int) $card["type_arg"];
+        return $this->TOYS[$toyId];
+    }
+
     public function getPlayableCards(int $playerId): array
     {
         $hand = $this->getHand($playerId);
         $playedSuits = $this->getPlayedSuits();
 
         $cards = array_filter($hand, function ($card) use ($playedSuits) {
-            $toyId = (int) $card["type_arg"];
-            $TOY = $this->TOYS[$toyId];
+            $TOY = $this->getMaterial($card);
 
             if (!$playedSuits) {
                 return true;
@@ -82,8 +87,8 @@ class Toys extends Cards
         $board = $this->getCardsInLocation("board");
 
         $suits = array_map(function ($card) {
-            $toyId = (int) $card["type_arg"];
-            $suit = (int) $this->TOYS[$toyId]["suit"];
+            $TOY = $this->getMaterial($card);
+            $suit = (int) $TOY["suit"];
             return $suit;
         }, $board);
 
@@ -96,8 +101,8 @@ class Toys extends Cards
         $money = $this->game->moneyCounter->get($playerId);
 
         $cards = array_filter($board, function ($card) use ($money) {
-            $toyId = (int) $card["type_arg"];
-            $value = (int) $this->TOYS[$toyId]["value"];
+            $TOY = $this->getMaterial($card);
+            $value = (int) $TOY["value"];
             return $value <= $money;
         });
 

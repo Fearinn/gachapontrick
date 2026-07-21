@@ -81,6 +81,15 @@ export class Toys extends Cards {
             },
           },
         ),
+        collection: new BgaCards.LineStock(
+          manager,
+          document.getElementById(`gch_collection-${playerId}`),
+          {
+            autoPlace: ({ location, location_arg }) => {
+              return location === "collection" && location_arg === playerId;
+            },
+          },
+        ),
       };
     });
 
@@ -102,7 +111,7 @@ export class Toys extends Cards {
 export interface ToyCard extends Card {
   type: TOY["figure"];
   type_arg: number;
-  location: "hand" | "discard" | "board";
+  location: "hand" | "discard" | "board" | "collection";
 }
 
 export interface TOY {
@@ -134,6 +143,7 @@ export interface ToyStocks {
   byPlayer: {
     [playerId: number]: {
       board: LineStock<ToyCard>;
+      collection: LineStock<ToyCard>;
     };
   };
 }

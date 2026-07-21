@@ -1,3 +1,9 @@
+h3,
+h4 {
+  margin: 0;
+  text-align: center;
+}
+
 .gch_gameArea {
   --toyHeight: 247px;
   --toyWidth: 159px;
@@ -25,12 +31,28 @@
   padding: 8px;
 }
 
-.gch_boardTitle {
-  margin: 0;
-  text-align: center;
-}
-
 .gch_board {
   min-height: var(--toyHeight);
   min-width: var(--toyWidth);
+}
+
+.gch_collections {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.gch_collectionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: #ffffff80;
+  border-radius: 12px;
+  padding: 8px;
+  width: 100%;
+}
+
+.gch_collection {
+  min-height: var(--toyHeight);
 }
