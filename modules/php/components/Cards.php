@@ -148,7 +148,7 @@ class Cards
         ?int $locationArg = 0,
     ): array {
         $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_location='{$location}'";
-        
+
         if ($locationArg) {
             $sql .= " AND card_location_arg={$locationArg}";
         }
@@ -175,7 +175,7 @@ class Cards
         return $this->moveCards($cardIds, $toLocation, $toLocationArg);
     }
 
-    public function getPublicCards(array $locations = ["board", "discard"]): array
+    public function getPublicCards(array $locations = ["board", "collections", "discard"]): array
     {
         $locations = implode("', '", $locations);
         $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE `card_location` IN ('{$locations}')";

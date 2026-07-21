@@ -64,9 +64,11 @@ class Toys extends Cards {
                     },
                 }),
                 collection: new BgaCards.LineStock(manager, document.getElementById(`gch_collection-${playerId}`), {
+                    center: false,
                     autoPlace: ({ location, location_arg }) => {
                         return location === "collection" && location_arg === playerId;
                     },
+                    sort: BgaCards.sort("type_arg"),
                 }),
             };
         });

@@ -1,9 +1,3 @@
-h3,
-h4 {
-  margin: 0;
-  text-align: center;
-}
-
 .gch_gameArea {
   --toyHeight: 247px;
   --toyWidth: 159px;
@@ -38,9 +32,12 @@ h4 {
 
 .gch_collections {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 8px;
+  width: 100%;
+  max-width: calc(var(--toyWidth) * 12);
 }
 
 .gch_collectionContainer {
