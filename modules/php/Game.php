@@ -25,7 +25,6 @@ use Bga\GameFramework\Components\Deck;
 use Bga\Games\GachaponTrick\components\Toys;
 use Bga\Games\GachaponTrick\States\PlayerTurn;
 
-
 define("cErrorMessage", "Unexpected error. Please open a bug report ");
 
 class Game extends \Bga\GameFramework\Table

@@ -7,6 +7,7 @@ import { ToyDatas, Toys } from "./components/toys/Toys";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { BuyCards } from "./States/BuyCards";
 import { PlayerTurn } from "./States/PlayerTurn";
+import { State } from "./States/State";
 
 export class Game {
   public readonly bga: Bga<GachaPlayer, GachaGamedatas>;
@@ -43,6 +44,7 @@ export class Game {
     const { players } = this.gamedatas;
 
     this.keysToNumbers(players).forEach((playerId) => {
+      const isCurrentPlayer = playerId === this.bga.players.getActivePlayerId();
       const playerName = this.bga.players.getFormattedPlayerName(playerId);
 
       document.getElementById("gch_boards").insertAdjacentHTML(
@@ -54,7 +56,7 @@ export class Game {
       );
 
       document.getElementById("gch_collections").insertAdjacentHTML(
-        "beforeend",
+        isCurrentPlayer ? "afterbegin" : "beforeend",
         `<div class="gch_collectionContainer">
           <h3 class="gch_collectionTitle">${playerName}</h3>
           <div id="gch_collection-${playerId}" class="gch_collection"></div>
@@ -108,7 +110,7 @@ export class Game {
 
   private setupNotifications() {
     this.bga.notifications.setupPromiseNotifications({
-      handlers: this.bga.states.getStateClasses(),
+      handlers: [new State(this), ...this.bga.states.getStateClasses()],
     });
   }
 

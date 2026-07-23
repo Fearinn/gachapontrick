@@ -23,7 +23,7 @@ class BuyCards extends GameState
             $game,
             id: 12,
             type: StateType::ACTIVE_PLAYER,
-            description: clienttranslate('${player_name} must buy a card'),
+            description: clienttranslate('${actplayer} must buy a card'),
             descriptionMyTurn: clienttranslate('${you} must buy a card'),
         );
 

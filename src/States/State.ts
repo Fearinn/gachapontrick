@@ -23,4 +23,11 @@ export class State<T = Record<string, any>> {
   }
 
   protected restoreButtons(args: T): void {}
+
+  public async notif_nextTrick(notif: { cards: ToyCard[] }): Promise<void> {
+    const { cards } = notif;
+    const { discard } = this.game.stocks.toys;
+
+    await discard.addCards(cards, null, true);
+  }
 }

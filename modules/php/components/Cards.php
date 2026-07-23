@@ -155,7 +155,7 @@ class Cards
 
         $cards = $this->game->getObjectListFromDB($sql);
         $this->castCards($cards);
-
+                
         return $cards;
     }
 
@@ -171,11 +171,11 @@ class Cards
             return [];
         }
 
-        $cardIds = array_keys($cards);
+        $cardIds = array_column($cards, "id");
         return $this->moveCards($cardIds, $toLocation, $toLocationArg);
     }
 
-    public function getPublicCards(array $locations = ["board", "collections", "discard"]): array
+    public function getPublicCards(array $locations = ["board", "discard"]): array
     {
         $locations = implode("', '", $locations);
         $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE `card_location` IN ('{$locations}')";

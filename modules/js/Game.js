@@ -95,6 +95,11 @@ class State {
         this.game.disableAllStocks();
     }
     restoreButtons(args) { }
+    async notif_nextTrick(notif) {
+        const { cards } = notif;
+        const { discard } = this.game.stocks.toys;
+        await discard.addCards(cards, null, true);
+    }
 }
 
 class BuyCards extends State {
@@ -193,12 +198,13 @@ class Game {
       </div>`);
         const { players } = this.gamedatas;
         this.keysToNumbers(players).forEach((playerId) => {
+            const isCurrentPlayer = playerId === this.bga.players.getActivePlayerId();
             const playerName = this.bga.players.getFormattedPlayerName(playerId);
             document.getElementById("gch_boards").insertAdjacentHTML("beforeend", `<div class="gch_boardContainer">
             <h3 class="gch_boardTitle">${playerName}</h3>
             <div id="gch_board-${playerId}" class="gch_board"></div>
           </div>`);
-            document.getElementById("gch_collections").insertAdjacentHTML("beforeend", `<div class="gch_collectionContainer">
+            document.getElementById("gch_collections").insertAdjacentHTML(isCurrentPlayer ? "afterbegin" : "beforeend", `<div class="gch_collectionContainer">
           <h3 class="gch_collectionTitle">${playerName}</h3>
           <div id="gch_collection-${playerId}" class="gch_collection"></div>
         </div>`);
@@ -234,7 +240,7 @@ class Game {
     }
     setupNotifications() {
         this.bga.notifications.setupPromiseNotifications({
-            handlers: this.bga.states.getStateClasses(),
+            handlers: [new State(this), ...this.bga.states.getStateClasses()],
         });
     }
     registerStates() {

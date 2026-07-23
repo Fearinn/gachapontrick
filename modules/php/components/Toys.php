@@ -2,9 +2,9 @@
 
 namespace Bga\Games\GachaponTrick\components;
 
-use Bga\GameFramework\UserException;
 use Bga\Games\GachaponTrick\components\Cards;
 use Bga\Games\GachaponTrick\Game;
+use Override;
 
 class Toys extends Cards
 {
@@ -107,6 +107,12 @@ class Toys extends Cards
         });
 
         return array_values($cards);
+    }
+
+    #[Override]
+    public function getPublicCards(array $locations = ["board", "discard", "collection"]): array
+    {
+        return parent::getPublicCards($locations);
     }
 
     public function getGamedatas(int $currentPlayerId): array
