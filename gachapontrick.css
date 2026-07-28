@@ -109,10 +109,7 @@ h4 {
 .gch_moneyCounter {
   display: flex;
 }
-.gch_moneyCounter span {
-  font-weight: bold;
-}
 .gch_moneyCounter span::before {
   content: "¥";
-  font-weight: normal;
+  font-weight: bold;
 }

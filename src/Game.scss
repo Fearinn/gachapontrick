@@ -49,11 +49,9 @@ h4 {
   display: flex;
 
   span {
-    font-weight: bold;
-
     &::before {
       content: "\00A5";
-      font-weight: normal;
+      font-weight: bold;
     }
   }
 }

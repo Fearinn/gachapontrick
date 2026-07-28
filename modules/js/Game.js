@@ -108,11 +108,17 @@ class BuyCards extends State {
     }
     onEnteringState(args, isCurrentPlayerActive) {
         super.onEnteringState(args, isCurrentPlayerActive);
-        if (!this.bga.players.isCurrentPlayerActive()) {
+        const { buyableCards, canDrawCard, mustBuy } = args;
+        if (!mustBuy) {
+            this.bga.statusBar.setTitle(isCurrentPlayerActive
+                ? _("${you} may buy more cards")
+                : _("${actplayer} may buy more cards"));
+        }
+        if (!isCurrentPlayerActive) {
             return;
         }
-        const { buyableCards } = args;
-        const { byPlayer } = this.game.stocks.toys;
+        this.restoreButtons(args);
+        const { byPlayer, deck } = this.game.stocks.toys;
         this.game.keysToNumbers(byPlayer).forEach((playerId) => {
             const { board } = byPlayer[playerId];
             board.setSelectionMode("single", buyableCards);
@@ -128,12 +134,32 @@ class BuyCards extends State {
                 });
             };
         });
+        if (canDrawCard) {
+            deck.setSelectionMode("single");
+            deck.onSelectionChange = (selection) => {
+                this.bga.statusBar.removeActionButtons();
+                if (selection.length === 0) {
+                    this.restoreButtons(args);
+                    return;
+                }
+                this.game.unselectAllStocks([deck]);
+                this.bga.statusBar.addActionButton(_("confirm"), () => {
+                    this.bga.actions.performAction("actDrawCard");
+                });
+            };
+        }
     }
     onLeavingState(args, isCurrentPlayerActive) {
         super.onLeavingState(args, isCurrentPlayerActive);
     }
     restoreButtons(args) {
         super.restoreButtons(args);
+        const { mustBuy } = args;
+        if (!mustBuy) {
+            this.bga.statusBar.addActionButton(_("finish"), () => {
+                this.bga.actions.performAction("actFinish");
+            }, { color: "secondary" });
+        }
     }
     async notif_buyCard(notif) {
         const { card } = notif;
@@ -147,7 +173,7 @@ class PlayerTurn extends State {
     }
     onEnteringState(args, isCurrentPlayerActive) {
         super.onEnteringState(args, isCurrentPlayerActive);
-        if (!this.bga.players.isCurrentPlayerActive()) {
+        if (!isCurrentPlayerActive) {
             return;
         }
         const { playableCards } = args;

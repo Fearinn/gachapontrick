@@ -23,19 +23,34 @@ class BuyCards extends GameState
             $game,
             id: 12,
             type: StateType::ACTIVE_PLAYER,
-            description: clienttranslate('${actplayer} must buy a card'),
-            descriptionMyTurn: clienttranslate('${you} must buy a card'),
+            description: clienttranslate('${actplayer} must buy a card from the trick'),
+            descriptionMyTurn: clienttranslate('${you} must buy a card from the trick'),
         );
 
         $this->Toys = new Toys($this->game);
     }
 
+    public function onEnteringState(int $activePlayerId, array $args)
+    {
+        if ($args["_no_notify"]) {
+            $this->actFinish($activePlayerId, $args);
+            return NextTrick::class;
+        }
+    }
+
     public function getArgs(int $activePlayerId): array
     {
+        $mustBuy = $this->game->getPlayerCount()
+            === $this->Toys->countCardsInLocation("board");
+
         $buyableCards = $this->Toys->getBuyableCards($activePlayerId);
+        $canDrawCard = !$mustBuy && $this->game->moneyCounter->get($activePlayerId) >= 500;
 
         return [
+            "mustBuy" => $mustBuy,
             "buyableCards" => $buyableCards,
+            "canDrawCard" => $canDrawCard,
+            "_no_notify" => !$buyableCards && !$canDrawCard,
         ];
     }
 
@@ -64,6 +79,42 @@ class BuyCards extends GameState
             [
                 "playerId" => $activePlayerId,
                 "card" => $card,
+            ]
+        );
+
+        return BuyCards::class;
+    }
+
+    #[PossibleAction]
+    public function actDrawCard(int $activePlayerId, array $args): string
+    {
+        $this->game->moneyCounter->inc($activePlayerId, -500);
+        $card = $this->Toys->pickCardForLocation("deck", "collection", $activePlayerId);
+
+        $this->bga->notify->all(
+            "drawCard",
+            clienttranslate('${player_name} buys the top card of the pile'),
+            [
+                "playerId" => $activePlayerId,
+                "card" => $card,
+            ]
+        );
+
+        return $this->actFinish($activePlayerId, $args);
+    }
+
+    #[PossibleAction]
+    public function actFinish(int $activePlayerId, array $args): string
+    {
+        if ($args["mustBuy"]) {
+            throw new VisibleSystemException(cErrorMessage . "code 1");
+        }
+
+        $this->bga->notify->all(
+            "message",
+            clienttranslate('${player_name} finishes buying cards'),
+            [
+                "playerId" => $activePlayerId
             ]
         );
 

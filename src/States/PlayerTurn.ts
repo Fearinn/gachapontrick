@@ -10,7 +10,7 @@ export class PlayerTurn extends State {
   protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
     super.onEnteringState(args, isCurrentPlayerActive);
 
-    if (!this.bga.players.isCurrentPlayerActive()) {
+    if (!isCurrentPlayerActive) {
       return;
     }
 
