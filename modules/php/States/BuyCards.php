@@ -53,7 +53,7 @@ class BuyCards extends GameState
         }
 
         $card = $this->Toys->moveCard($cardId, "collection", $activePlayerId);
-        $TOY = $this->Toys->getMaterial($card);
+        $TOY = $this->Toys->getTOY($card);
 
         $value = (int) $TOY["value"];
         $this->game->moneyCounter->inc($activePlayerId, -$value);

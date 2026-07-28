@@ -66,28 +66,32 @@ class ResolveTrick extends GameState
         $mostPlayedSuits = $this->getMostPlayedSuits();
         $board = $this->Toys->getCardsInLocation("board");
 
-        $validCards = array_filter($board, function ($card) use ($mostPlayedSuits) {
-            $toyId = (int) $card["type_arg"];
-            $suit = (int) $this->TOYS[$toyId]["suit"];
-            return in_array($suit, $mostPlayedSuits);
-        });
+        $suitCards = array_filter(
+            $board,
+            function ($card) use ($mostPlayedSuits) {
+                $TOY = $this->Toys->getTOY($card);
+                $suit = (int) $TOY["suit"];
+                return in_array($suit, $mostPlayedSuits);
+            }
+        );
 
-        $values = array_map(function ($card) {
-            $toyId = (int) $card["type_arg"];
-            $value = (int) $this->TOYS[$toyId]["value"];
-            return $value;
-        }, $validCards);
+        $winnerId = null;
+        $maxValue = 0;
 
-        $maxValue = max($values);
+        foreach ($suitCards as $card) {
+            $playerId = (int) $card["location_arg"];
 
-        $validCards = array_filter($validCards, function ($card) use ($maxValue) {
-            $toyId = (int) $card["type_arg"];
-            $value = (int) $this->TOYS[$toyId]["value"];
-            return $value === $maxValue;
-        });
+            $TOY = $this->Toys->getTOY($card);
+            $value = (int) $TOY["value"];
 
-        $winnerCard = end($validCards);
-        $winnerId = (int) $winnerCard["location_arg"];
+            if (
+                $value >= $maxValue &&
+                $this->Toys->getBuyableCards($playerId)
+            ) {
+                $winnerId = $playerId;
+                $maxValue = $value;
+            }
+        }
 
         return $winnerId;
     }
