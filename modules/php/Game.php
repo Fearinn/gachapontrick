@@ -23,6 +23,7 @@ namespace Bga\Games\GachaponTrick;
 use Bga\GameFramework\Components\Counters\PlayerCounter;
 use Bga\GameFramework\Components\Deck;
 use Bga\Games\GachaponTrick\components\Toys;
+use Bga\Games\GachaponTrick\States\NextRound;
 use Bga\Games\GachaponTrick\States\PlayerTurn;
 
 define("cErrorMessage", "Unexpected error. Please open a bug report ");
@@ -140,5 +141,11 @@ class Game extends \Bga\GameFramework\Table
     public function debug_playOneMove(): void
     {
         $this->bga->debug->playUntil(fn(int $count) => $count == 1);
+    }
+
+    public function debug_score(int $playerId): void {
+        $NextRound = new NextRound($this);
+        $NextRound->scoreMoney($playerId);
+        $NextRound->scoreToys($playerId);
     }
 }
