@@ -3,7 +3,6 @@ import { BgaCards } from "../../libs";
 import { Card, Cards } from "../Cards";
 import {
   Manager as CardManager,
-  CardStock,
   Deck,
   DiscardDeck,
   LineStock,
@@ -25,6 +24,7 @@ export class Toys extends Cards {
       cardBorderRadius: "12px",
       selectableCardStyle: {
         outlineSize: 0,
+        outlineColor: "darkorchid",
       },
       isCardVisible: ({ type_arg: toyId }) => {
         return !!toyId;
@@ -65,6 +65,7 @@ export class Toys extends Cards {
         },
       ),
       deck: new BgaCards.Deck(manager, document.getElementById("gch_deck"), {
+        selectableCardStyle: { outlineSize: 4 },
         cardNumber: deckCount,
       }),
       byPlayer: {},
@@ -76,6 +77,9 @@ export class Toys extends Cards {
           manager,
           document.getElementById(`gch_board-${playerId}`),
           {
+            selectableCardStyle: {
+              outlineSize: 4,
+            },
             autoPlace: ({ location, location_arg }) => {
               return location === "board" && location_arg === playerId;
             },

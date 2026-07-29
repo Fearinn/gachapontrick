@@ -23,6 +23,7 @@ class Toys extends Cards {
             cardBorderRadius: "12px",
             selectableCardStyle: {
                 outlineSize: 0,
+                outlineColor: "darkorchid",
             },
             isCardVisible: ({ type_arg: toyId }) => {
                 return !!toyId;
@@ -52,6 +53,7 @@ class Toys extends Cards {
                 },
             }),
             deck: new BgaCards.Deck(manager, document.getElementById("gch_deck"), {
+                selectableCardStyle: { outlineSize: 4 },
                 cardNumber: deckCount,
             }),
             byPlayer: {},
@@ -59,6 +61,9 @@ class Toys extends Cards {
         this.game.keysToNumbers(players).forEach((playerId) => {
             stocks.byPlayer[playerId] = {
                 board: new BgaCards.LineStock(manager, document.getElementById(`gch_board-${playerId}`), {
+                    selectableCardStyle: {
+                        outlineSize: 4,
+                    },
                     autoPlace: ({ location, location_arg }) => {
                         return location === "board" && location_arg === playerId;
                     },
@@ -129,7 +134,7 @@ class BuyCards extends State {
                     return;
                 }
                 this.game.unselectAllStocks([board]);
-                this.bga.statusBar.addActionButton(_("confirm"), () => {
+                this.bga.statusBar.addActionButton(_("buy"), () => {
                     this.bga.actions.performAction("actBuyCard", { cardId: card.id });
                 });
             };
@@ -143,7 +148,7 @@ class BuyCards extends State {
                     return;
                 }
                 this.game.unselectAllStocks([deck]);
-                this.bga.statusBar.addActionButton(_("confirm"), () => {
+                this.bga.statusBar.addActionButton(_("buy and pass"), () => {
                     this.bga.actions.performAction("actDrawCard");
                 });
             };
@@ -156,7 +161,7 @@ class BuyCards extends State {
         super.restoreButtons(args);
         const { mustBuy } = args;
         if (!mustBuy) {
-            this.bga.statusBar.addActionButton(_("finish"), () => {
+            this.bga.statusBar.addActionButton(_("pass"), () => {
                 this.bga.actions.performAction("actFinish");
             }, { color: "secondary" });
         }
@@ -164,6 +169,12 @@ class BuyCards extends State {
     async notif_buyCard(notif) {
         const { card } = notif;
         await this.game.managers.toys.placeCard(card);
+    }
+    async notif_drawCard(notif) {
+        const { playerId, card } = notif;
+        const { byPlayer, deck } = this.game.stocks.toys;
+        const { collection } = byPlayer[playerId];
+        await collection.addCard(card, { fromStock: deck });
     }
 }
 
@@ -313,7 +324,7 @@ class Game {
                 if (excludedStocks.includes(stock)) {
                     return;
                 }
-                stock.unselectAll();
+                stock.unselectAll(true);
             });
             this.keysToNumbers(stocks.byPlayer).forEach((playerId) => {
                 const playerStocks = stocks.byPlayer[playerId];
@@ -322,7 +333,7 @@ class Game {
                     if (excludedStocks.includes(stock)) {
                         return;
                     }
-                    stock.unselectAll();
+                    stock.unselectAll(true);
                 });
             });
         });

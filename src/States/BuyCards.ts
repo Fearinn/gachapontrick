@@ -40,7 +40,7 @@ export class BuyCards extends State {
 
         this.game.unselectAllStocks([board]);
 
-        this.bga.statusBar.addActionButton(_("confirm"), () => {
+        this.bga.statusBar.addActionButton(_("buy"), () => {
           this.bga.actions.performAction("actBuyCard", { cardId: card.id });
         });
       };
@@ -58,7 +58,7 @@ export class BuyCards extends State {
 
         this.game.unselectAllStocks([deck]);
 
-        this.bga.statusBar.addActionButton(_("confirm"), () => {
+        this.bga.statusBar.addActionButton(_("buy and pass"), () => {
           this.bga.actions.performAction("actDrawCard");
         });
       };
@@ -75,7 +75,7 @@ export class BuyCards extends State {
 
     if (!mustBuy) {
       this.bga.statusBar.addActionButton(
-        _("finish"),
+        _("pass"),
         () => {
           this.bga.actions.performAction("actFinish");
         },
@@ -87,6 +87,17 @@ export class BuyCards extends State {
   public async notif_buyCard(notif: { card: ToyCard }): Promise<void> {
     const { card } = notif;
     await this.game.managers.toys.placeCard(card);
+  }
+
+  public async notif_drawCard(notif: {
+    playerId: number;
+    card: ToyCard;
+  }): Promise<void> {
+    const { playerId, card } = notif;
+    const { byPlayer, deck } = this.game.stocks.toys;
+
+    const { collection } = byPlayer[playerId];
+    await collection.addCard(card, { fromStock: deck });
   }
 }
 

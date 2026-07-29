@@ -170,7 +170,7 @@ export class Game {
           return;
         }
 
-        stock.unselectAll();
+        stock.unselectAll(true);
       });
 
       this.keysToNumbers(stocks.byPlayer).forEach((playerId) => {
@@ -183,7 +183,7 @@ export class Game {
             return;
           }
 
-          stock.unselectAll();
+          stock.unselectAll(true);
         });
       });
     });
