@@ -62,16 +62,17 @@ class PlayerTurn extends GameState
 
         $this->bga->notify->all(
             "playCard",
-            clienttranslate('${player_name} plays a card'),
+            clienttranslate('${player_name} plays a card ${cardIcon}'),
             [
                 "playerId" => $activePlayerId,
                 "card" => $card,
+                "cardIcon" => "",
             ],
         );
 
         if (
-            $this->Toys->countCardsInLocation("board")
-            === $this->game->getPlayerCount()
+            $this->Toys->countCardsInLocation("board") ===
+            $this->game->getPlayerCount()
         ) {
             return ResolveTrick::class;
         }

@@ -1,4 +1,4 @@
-.gch_gameArea {
+:root {
   --toyHeight: 247px;
   --toyWidth: 159px;
 }
@@ -7,6 +7,14 @@
   .bga-cards_card-side {
     border: 2px solid black;
   }
+}
+
+.gch_toyIcon {
+  border: 1px solid black;
+  border-radius: 6px;
+  height: calc(var(--toyHeight) * 0.5);
+  width: calc(var(--toyWidth) * 0.5);
+  margin: 4px auto 0 auto;
 }
 
 .gch_boards {

@@ -73,7 +73,7 @@ class Toys extends Cards {
                     autoPlace: ({ location, location_arg }) => {
                         return location === "collection" && location_arg === playerId;
                     },
-                    sort: BgaCards.sort("type_arg"),
+                    sort: BgaCards.sort("type"),
                 }),
             };
         });
@@ -337,6 +337,21 @@ class Game {
                 });
             });
         });
+    }
+    bgaFormatText(log, args) {
+        try {
+            Object.keys(args).forEach((key) => {
+                if (key === "cardIcon" && args.card) {
+                    const { type_arg: toyId } = args.card;
+                    const backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_${toyId}.jpg`)})`;
+                    args.cardIcon = `<div class="gch_toyIcon gch_cardIcon gch_card" style="background-image: ${backgroundImage};"></div>`;
+                }
+            });
+        }
+        catch (error) {
+            console.error(error);
+        }
+        return { log, args };
     }
 }
 

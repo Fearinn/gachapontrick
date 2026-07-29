@@ -3,7 +3,7 @@ import type { Manager as AnimationManager } from "../bga-animations";
 import { CardStock } from "../bga-cards";
 import type { Manager as ZoomManager } from "../bga-zoom";
 import { Card, CardManagers, CardStocks } from "./components/Cards";
-import { ToyDatas, Toys } from "./components/toys/Toys";
+import { ToyCard, ToyDatas, Toys } from "./components/toys/Toys";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { BuyCards } from "./States/BuyCards";
 import { PlayerTurn } from "./States/PlayerTurn";
@@ -187,6 +187,25 @@ export class Game {
         });
       });
     });
+  }
+
+  public bgaFormatText(
+    log: string,
+    args: Record<string, any>,
+  ): { log: string; args: Record<string, any> } {
+    try {
+      Object.keys(args).forEach((key) => {
+        if (key === "cardIcon" && args.card) {
+          const { type_arg: toyId } = args.card as ToyCard;
+          const backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_${toyId}.jpg`)})`;
+          args.cardIcon = `<div class="gch_toyIcon gch_cardIcon gch_card" style="background-image: ${backgroundImage};"></div>`;
+        }
+      });
+    } catch (error) {
+      console.error(error);
+    }
+
+    return { log, args };
   }
 }
 
