@@ -109,7 +109,7 @@ class BuyCards extends GameState
     public function actFinish(int $activePlayerId, array $args): string
     {
         if ($args["mustBuy"]) {
-            throw new VisibleSystemException(cErrorMessage . "code 1");
+            throw new VisibleSystemException(cErrorMessage . "code 5");
         }
 
         $this->bga->notify->all(

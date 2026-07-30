@@ -29,6 +29,13 @@ class NextRound extends GameState
 
     public function onEnteringState(): string
     {
+        $refundPlayerId = $this->Toys->getRefundPlayer();
+
+        if ($refundPlayerId) {
+            $this->gamestate->changeActivePlayer($refundPlayerId);
+            return RefundCard::class;
+        }
+
         $players = $this->game->loadPlayersBasicInfos();
 
         foreach ($players as $playerId => $player) {
@@ -76,6 +83,10 @@ class NextRound extends GameState
 
         foreach ($cards as $card) {
             $type = (string) $card["type"];
+
+            if ($type === "refund") {
+                continue;
+            }
 
             if (!isset($sets[$type])) {
                 $sets[$type] = 0;

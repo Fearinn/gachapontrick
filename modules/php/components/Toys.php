@@ -109,6 +109,14 @@ class Toys extends Cards
         return array_values($cards);
     }
 
+    public function getRefundPlayer(): ?int
+    {
+        $playerId = (int) $this->game->getUniqueValueFromDB("SELECT `card_location_arg`
+        FROM {$this->dbTable} WHERE `card_type`='refund' AND `card_location`='collection'");
+
+        return $playerId;
+    }
+
     #[Override]
     public function getPublicCards(array $locations = ["board", "discard", "collection"]): array
     {

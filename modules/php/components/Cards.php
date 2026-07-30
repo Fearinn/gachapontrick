@@ -224,7 +224,7 @@ class Cards
         $card = $this->getCard($cardId);
 
         if ($card["location"] !== "hand" || $card["location_arg"] !== $playerId) {
-            throw new VisibleSystemException(cErrorMessage . "(code 2)");
+            throw new VisibleSystemException(cErrorMessage . "(code 1)");
         }
     }
 }
