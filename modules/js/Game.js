@@ -213,6 +213,54 @@ class PlayerTurn extends State {
     }
 }
 
+class RefundCard extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        const playerId = this.bga.players.getCurrentPlayerId();
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.restoreButtons(args);
+        const { byPlayer } = this.game.stocks.toys;
+        const { collection } = byPlayer[playerId];
+        collection.setSelectionMode("single", collection.getCards().filter(({ type }) => {
+            return type !== "refund";
+        }));
+        collection.onSelectionChange = (selection, { id: cardId }) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            this.bga.statusBar.addActionButton(_("refund"), () => {
+                this.bga.actions.performAction("actRefundCard", { cardId });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+        this.bga.statusBar.addActionButton(_("skip"), () => {
+            this.bga.actions.performAction("actSkip");
+        }, { color: "alert" });
+    }
+    async notif_refundCard(notif) {
+        const { card } = notif;
+        const { discard } = this.game.stocks.toys;
+        await discard.addCard(card);
+    }
+    async notif_discardRefund(notif) {
+        const { card } = notif;
+        const { discard } = this.game.stocks.toys;
+        await discard.addCard(card);
+    }
+}
+
 class Game {
     constructor(bga) {
         this.bga = bga;
@@ -284,6 +332,7 @@ class Game {
         const states = {
             PlayerTurn: new PlayerTurn(this),
             BuyCards: new BuyCards(this),
+            RefundCard: new RefundCard(this),
         };
         for (const stateName in states) {
             this.bga.states.register(stateName, states[stateName]);

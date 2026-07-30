@@ -117,6 +117,22 @@ class Toys extends Cards
         return $playerId;
     }
 
+    public function discardRefund(): void
+    {
+        $cardId = (int) $this->game->getUniqueValueFromDB("SELECT `card_id`
+        FROM {$this->dbTable} WHERE `card_type`='refund' AND `card_location`='collection'");
+
+        $card = $this->moveCard($cardId, "discard");
+
+        $this->bga->notify->all(
+            "discardRefund",
+            "",
+            [
+                "card" => $card,
+            ]
+        );
+    }
+
     #[Override]
     public function getPublicCards(array $locations = ["board", "discard", "collection"]): array
     {

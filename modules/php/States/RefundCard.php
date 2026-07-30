@@ -35,11 +35,10 @@ class RefundCard extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 49)] int $cardId,
     ): string {
-        if ($this->Toys->validateInHand($activePlayerId, $cardId)) {
-            throw new VisibleSystemException(cErrorMessage . "(code 4)");
-        }
+        $this->Toys->validateInLocation($cardId, "collection", $activePlayerId);
 
         $card = $this->Toys->moveCard($cardId, "discard");
+        $this->Toys->discardRefund();
 
         $this->bga->notify->all(
             "refundCard",
@@ -61,11 +60,13 @@ class RefundCard extends GameState
     #[PossibleAction]
     public function actSkip(int $activePlayerId): string
     {
+        $this->Toys->discardRefund();
+
         $this->bga->notify->all(
             "message",
             clienttranslate('${player_name} does not use the Refund card'),
             [
-                "playerId" => $activePlayerId
+                "playerId" => $activePlayerId,
             ]
         );
 

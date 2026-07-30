@@ -219,12 +219,17 @@ class Cards
         return array_values($cards);
     }
 
-    public function validateInHand(int $playerId, int $cardId): void
+    public function validateInLocation(int $cardId, string $location, int $locationArg): void
     {
         $card = $this->getCard($cardId);
 
-        if ($card["location"] !== "hand" || $card["location_arg"] !== $playerId) {
+        if ($card["location"] !== $location || $card["location_arg"] !== $locationArg) {
             throw new VisibleSystemException(cErrorMessage . "(code 1)");
         }
+    }
+
+    public function validateInHand(int $playerId, int $cardId): void
+    {
+        $this->validateInLocation($cardId, "hand", $playerId);
     }
 }
