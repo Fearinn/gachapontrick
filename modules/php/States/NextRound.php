@@ -37,14 +37,14 @@ class NextRound extends GameState
         }
 
         $players = $this->game->loadPlayersBasicInfos();
+        $scores = [];
 
         foreach ($players as $playerId => $player) {
-            $this->scoreToys($playerId);
-            $this->scoreMoney($playerId);
+            $scores[$playerId] = $this->scoreToys($playerId) +  $this->scoreMoney($playerId);
         }
 
         $this->Toys->reshuffleCards();
-        $this->defineNewLeader();
+        $this->defineNewLeader($scores);
 
         $this->bga->notify->all(
             "message",
@@ -54,7 +54,7 @@ class NextRound extends GameState
         return PlayerTurn::class;
     }
 
-    public function scoreToys(int $playerId): void
+    public function scoreToys(int $playerId): int
     {
         $cards = $this->Toys->getCardsInLocation("collection", $playerId);
 
@@ -93,9 +93,11 @@ class NextRound extends GameState
             $points,
             new NotificationMessage('${player_name} scores ${absInc} points from Toy Sets'),
         );
+
+        return $points;
     }
 
-    public function scoreMoney(int $playerId): void
+    public function scoreMoney(int $playerId): int
     {
         $money = $this->game->moneyCounter->get($playerId);
         $points = (int) floor($money / 200);
@@ -105,25 +107,24 @@ class NextRound extends GameState
             $points,
             new NotificationMessage('${player_name} scores ${absInc} points from his remaining money'),
         );
+
+        return $points;
     }
 
-    public function defineNewLeader(): void
+    public function defineNewLeader(array $scores): void
     {
-        $players = $this->game->loadPlayersBasicInfos();
-
-        $maxMoney = $this->game->moneyCounter->getMax();
+        $maxScore = max($scores);
         $leaders = [];
 
-        foreach ($players as $playerId => $player) {
-            $money = $this->game->moneyCounter->get($playerId);
-
-            if ($money === $maxMoney) {
+        foreach ($scores as $playerId => $score) {
+            if ($score === $maxScore) {
                 $leaders[] = $playerId;
             }
         }
 
         shuffle($leaders);
         $playerId = reset($leaders);
+
         $this->gamestate->changeActivePlayer($playerId);
     }
 }
