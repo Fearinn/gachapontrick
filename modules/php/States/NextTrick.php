@@ -32,7 +32,7 @@ class NextTrick extends GameState
     {
         $cards = $this->Toys->moveAllCardsInLocation("board", "discard");
 
-        if ($this->Toys->countCardsInLocation("hand") === 0) {
+        if ($this->Toys->countCardsInLocation("hand") > 0) {
             return NextRound::class;
         }
 

@@ -27,6 +27,7 @@ use Bga\Games\GachaponTrick\States\NextRound;
 use Bga\Games\GachaponTrick\States\PlayerTurn;
 
 define("cErrorMessage", "Unexpected error. Please open a bug report ");
+define("gRound", "gRound");
 
 class Game extends \Bga\GameFramework\Table
 {

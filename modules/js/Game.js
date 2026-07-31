@@ -105,6 +105,24 @@ class State {
         const { discard } = this.game.stocks.toys;
         await discard.addCards(cards, null, true);
     }
+    async notif_reshuffleCards(notif) {
+        const { cards } = notif;
+        const { deck } = this.game.stocks.toys;
+        const promises = [];
+        cards.forEach((card) => {
+            promises.push(this.game.managers.toys.removeCard(card, {
+                slideTo: document.getElementById("gch_deck"),
+            }));
+        });
+        await Promise.all(promises);
+        await deck.shuffle();
+        await this.bga.gameui.wait(1000);
+    }
+    async notif_newHand(notif) {
+        const { cards } = notif;
+        const { hand, deck } = this.game.stocks.toys;
+        await hand.addCards(cards, { fromStock: deck });
+    }
 }
 
 class BuyCards extends State {

@@ -133,6 +133,46 @@ class Toys extends Cards
         );
     }
 
+    public function reshuffleCards(): void
+    {
+        $players = $this->game->loadPlayersBasicInfos();
+
+        $cards = array_merge(
+            $this->moveAllCardsInLocation("collection", "deck"),
+            $this->moveAllCardsInLocation("discard", "deck"),
+            $this->moveAllCardsInLocation("hand", "deck"),
+            $this->moveAllCardsInLocation("board", "deck"),
+        );
+
+        $this->bga->notify->all(
+            "reshuffleCards",
+            "",
+            [
+                "cards" => $cards
+            ]
+        );
+
+        $this->deck->shuffle("deck");
+
+        foreach ($players as $playerId => $player) {
+            $cards = $this->pickCardsForLocation(
+                count($players) === 3 ? 12 : 10,
+                "deck",
+                "hand",
+                $playerId
+            );
+
+            $this->bga->notify->player(
+                $playerId,
+                "newHand",
+                "",
+                [
+                    "cards" => $cards,
+                ]
+            );
+        }
+    }
+
     #[Override]
     public function getPublicCards(array $locations = ["board", "discard", "collection"]): array
     {

@@ -21,7 +21,7 @@ class NextRound extends GameState
             $game,
             id: 14,
             type: StateType::GAME,
-            description: clienttranslate('Scoring points...'),
+            description: clienttranslate('Ending the round...'),
         );
 
         $this->Toys = new Toys($this->game);
@@ -43,26 +43,13 @@ class NextRound extends GameState
             $this->scoreMoney($playerId);
         }
 
-        $maxMoney = $this->game->moneyCounter->getMax();
-        $leaders = [];
-
-        foreach ($players as $playerId => $player) {
-            $money = $this->game->moneyCounter->get($playerId);
-
-            if ($money === $maxMoney) {
-                $leaders[] = $playerId;
-            }
-        }
-
-        shuffle($leaders);
-        $playerId = reset($leaders);
-        $this->gamestate->changeActivePlayer($playerId);
+        $this->Toys->reshuffleCards();
+        $this->defineNewLeader();
 
         $this->bga->notify->all(
-            "nextRound",
+            "message",
             clienttranslate('A new round starts'),
         );
-
 
         return PlayerTurn::class;
     }
@@ -118,5 +105,25 @@ class NextRound extends GameState
             $points,
             new NotificationMessage('${player_name} scores ${absInc} points from his remaining money'),
         );
+    }
+
+    public function defineNewLeader(): void
+    {
+        $players = $this->game->loadPlayersBasicInfos();
+
+        $maxMoney = $this->game->moneyCounter->getMax();
+        $leaders = [];
+
+        foreach ($players as $playerId => $player) {
+            $money = $this->game->moneyCounter->get($playerId);
+
+            if ($money === $maxMoney) {
+                $leaders[] = $playerId;
+            }
+        }
+
+        shuffle($leaders);
+        $playerId = reset($leaders);
+        $this->gamestate->changeActivePlayer($playerId);
     }
 }
