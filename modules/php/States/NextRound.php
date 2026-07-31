@@ -40,7 +40,7 @@ class NextRound extends GameState
         $scores = [];
 
         foreach ($players as $playerId => $player) {
-            $scores[$playerId] = $this->scoreToys($playerId) +  $this->scoreMoney($playerId);
+            $scores[$playerId] = $this->scoreToys($playerId) + $this->scoreMoney($playerId);
         }
 
         $this->Toys->reshuffleCards();
@@ -91,7 +91,15 @@ class NextRound extends GameState
         $this->game->playerScore->inc(
             $playerId,
             $points,
-            new NotificationMessage('${player_name} scores ${absInc} points from Toy Sets'),
+        );
+
+        $this->bga->notify->all(
+            "scoreToys",
+            clienttranslate('${player_name} scores ${points} point(s) from Toy Sets'),
+            [
+                "playerId" => $playerId,
+                "points" => $points,
+            ]
         );
 
         return $points;
@@ -105,7 +113,15 @@ class NextRound extends GameState
         $this->game->playerScore->inc(
             $playerId,
             $points,
-            new NotificationMessage('${player_name} scores ${absInc} points from his remaining money'),
+        );
+
+        $this->bga->notify->all(
+            "scoreMoney",
+            clienttranslate('${player_name} scores ${points} point(s) from his remaining money'),
+            [
+                "playerId" => $playerId,
+                "points" => $points,
+            ]
         );
 
         return $points;
@@ -124,6 +140,14 @@ class NextRound extends GameState
 
         shuffle($leaders);
         $playerId = reset($leaders);
+
+        $this->bga->notify->all(
+            "message",
+            clienttranslate('${player_name} leads the next round'),
+            [
+                "playerId" => $playerId,
+            ]
+        );
 
         $this->gamestate->changeActivePlayer($playerId);
     }

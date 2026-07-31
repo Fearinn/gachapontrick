@@ -58,4 +58,12 @@ export class State<T = Record<string, any>> {
 
     await hand.addCards(cards, { fromStock: deck });
   }
+
+  public async notif_scoreToys(notif: { points: number }): Promise<void> {
+    await this.bga.gameui.wait(1000);
+  }
+
+  public async notif_scoreMoney(notif: { points: number }): Promise<void> {
+    await this.bga.gameui.wait(1000);
+  }
 }

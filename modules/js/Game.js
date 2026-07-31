@@ -123,6 +123,12 @@ class State {
         const { hand, deck } = this.game.stocks.toys;
         await hand.addCards(cards, { fromStock: deck });
     }
+    async notif_scoreToys(notif) {
+        await this.bga.gameui.wait(1000);
+    }
+    async notif_scoreMoney(notif) {
+        await this.bga.gameui.wait(1000);
+    }
 }
 
 class BuyCards extends State {
