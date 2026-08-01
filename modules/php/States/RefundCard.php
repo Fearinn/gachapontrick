@@ -37,8 +37,8 @@ class RefundCard extends GameState
     ): string {
         $this->Toys->validateInLocation($cardId, "collection", $activePlayerId);
 
-        $card = $this->Toys->moveCard($cardId, "discard");
         $this->Toys->discardRefund();
+        $card = $this->Toys->moveCard($cardId, "discard");
 
         $this->bga->notify->all(
             "refundCard",

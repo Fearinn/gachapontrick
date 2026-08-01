@@ -70,6 +70,15 @@ export class RefundCard extends State {
 
     await discard.addCard(card);
   }
+
+  public async notif_reshuffleRefund(notif: { card: ToyCard }): Promise<void> {
+    const { card } = notif;
+    const { discard } = this.game.stocks.toys;
+
+    await discard.removeCard(card, {
+      slideTo: document.getElementById("gch_deck"),
+    });
+  }
 }
 
 interface Args {}

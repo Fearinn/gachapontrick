@@ -117,7 +117,7 @@ export class Toys extends Cards {
 export interface ToyCard extends Card {
   type: TOY["figure"];
   type_arg: number;
-  location: "hand" | "discard" | "board" | "collection";
+  location: "deck" | "hand" | "discard" | "board" | "collection" | "refund";
 }
 
 export interface TOY {

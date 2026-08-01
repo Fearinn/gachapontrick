@@ -117,18 +117,23 @@ class Toys extends Cards
         return $playerId;
     }
 
+    public function moveRefund(string $toLocation): array
+    {
+        $cardId = (int) $this->game->getUniqueValueFromDB("SELECT `card_id`FROM {$this->dbTable} 
+        WHERE `card_type`='refund'");
+
+        return $this->moveCard($cardId, $toLocation);
+    }
+
     public function discardRefund(): void
     {
-        $cardId = (int) $this->game->getUniqueValueFromDB("SELECT `card_id`
-        FROM {$this->dbTable} WHERE `card_type`='refund' AND `card_location`='collection'");
-
-        $card = $this->moveCard($cardId, "discard");
+        $refundCard = $this->moveRefund("discard");
 
         $this->bga->notify->all(
             "discardRefund",
             "",
             [
-                "card" => $card,
+                "card" => $refundCard,
             ]
         );
     }
@@ -136,6 +141,16 @@ class Toys extends Cards
     public function reshuffleCards(): void
     {
         $players = $this->game->loadPlayersBasicInfos();
+
+        $refundCard = $this->moveRefund("refund");
+
+        $this->bga->notify->all(
+            "reshuffleRefund",
+            "",
+            [
+                "card" => $refundCard,
+            ]
+        );
 
         $cards = array_merge(
             $this->moveAllCardsInLocation("collection", "deck"),
@@ -171,6 +186,9 @@ class Toys extends Cards
                 ]
             );
         }
+
+        $this->moveRefund("deck");
+        $this->deck->shuffle("deck");
     }
 
     #[Override]

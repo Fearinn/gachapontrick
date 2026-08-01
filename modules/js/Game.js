@@ -283,6 +283,13 @@ class RefundCard extends State {
         const { discard } = this.game.stocks.toys;
         await discard.addCard(card);
     }
+    async notif_reshuffleRefund(notif) {
+        const { card } = notif;
+        const { discard } = this.game.stocks.toys;
+        await discard.removeCard(card, {
+            slideTo: document.getElementById("gch_deck"),
+        });
+    }
 }
 
 class Game {
