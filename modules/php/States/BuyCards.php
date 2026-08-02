@@ -64,7 +64,7 @@ class BuyCards extends GameState
         $cardIds = array_column($buyableCards, "id");
 
         if (!in_array($cardId, $cardIds)) {
-            throw new VisibleSystemException(cErrorMessage . "(code 3)");
+            throw new VisibleSystemException(ErrorMessage . "(code 3)");
         }
 
         $card = $this->Toys->moveCard($cardId, "collection", $activePlayerId);
@@ -109,7 +109,7 @@ class BuyCards extends GameState
     public function actFinish(int $activePlayerId, array $args): string
     {
         if ($args["mustBuy"]) {
-            throw new VisibleSystemException(cErrorMessage . "code 5");
+            throw new VisibleSystemException(ErrorMessage . "code 5");
         }
 
         $this->bga->notify->all(

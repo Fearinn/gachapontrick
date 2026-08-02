@@ -55,7 +55,7 @@ class PlayerTurn extends GameState
         $cardIds = array_column($playableCards, "id");
 
         if (!in_array($cardId, $cardIds)) {
-            throw new VisibleSystemException(cErrorMessage . "(code 2)");
+            throw new VisibleSystemException(ErrorMessage . "(code 2)");
         }
 
         $card = $this->Toys->moveCard($cardId, "board", $activePlayerId);

@@ -21,13 +21,13 @@ declare(strict_types=1);
 namespace Bga\Games\GachaponTrick;
 
 use Bga\GameFramework\Components\Counters\PlayerCounter;
+use Bga\GameFramework\Components\Counters\TableCounter;
 use Bga\GameFramework\Components\Deck;
 use Bga\Games\GachaponTrick\components\Toys;
 use Bga\Games\GachaponTrick\States\NextRound;
 use Bga\Games\GachaponTrick\States\PlayerTurn;
 
-define("cErrorMessage", "Unexpected error. Please open a bug report ");
-define("gRound", "gRound");
+define("ErrorMessage", "Unexpected error. Please open a bug report ");
 
 class Game extends \Bga\GameFramework\Table
 {
@@ -36,6 +36,7 @@ class Game extends \Bga\GameFramework\Table
     public readonly array $ITEMS;
     public readonly Deck $toyCards;
     public readonly PlayerCounter $moneyCounter;
+    public readonly TableCounter $roundCounter;
 
     public function __construct()
     {
@@ -44,6 +45,7 @@ class Game extends \Bga\GameFramework\Table
 
         $this->toyCards = $this->bga->deckFactory->createDeck("toy");
         $this->moneyCounter = $this->bga->counterFactory->createPlayerCounter("money", strict: true);
+        $this->roundCounter = $this->bga->counterFactory->createTableCounter("round", min: 1, max: 3);
 
         $this->notify->addDecorator(function (string $message, array $args): array {
             if (isset($args["playerId"])) {
@@ -86,6 +88,7 @@ class Game extends \Bga\GameFramework\Table
         ];
 
         $this->moneyCounter->fillResult($gamedatas, "money");
+        $this->roundCounter->fillResult($gamedatas, "round");
 
         $gamedatas = array_merge(
             $gamedatas,
@@ -119,8 +122,8 @@ class Game extends \Bga\GameFramework\Table
         $this->reattributeColorsBasedOnPreferences($players, $gameinfos["player_colors"]);
         $this->reloadPlayersBasicInfos();
 
-        $playerCount = $this->getPlayerCount();
-        $this->moneyCounter->initDb(array_keys($players), $playerCount === 2 ? 8000 : 5000);
+        $this->moneyCounter->initDb(array_keys($players), count($players) === 2 ? 8000 : 5000);
+        $this->roundCounter->initDb(1);
 
         $Toys = new Toys($this);
         $Toys->setup();
@@ -144,7 +147,8 @@ class Game extends \Bga\GameFramework\Table
         $this->bga->debug->playUntil(fn(int $count) => $count == 1);
     }
 
-    public function debug_score(int $playerId): void {
+    public function debug_score(int $playerId): void
+    {
         $NextRound = new NextRound($this);
         $NextRound->scoreMoney($playerId);
         $NextRound->scoreToys($playerId);

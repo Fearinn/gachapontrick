@@ -24,11 +24,15 @@ export class Game {
   public setup(gamedatas: GachaGamedatas) {
     this.gamedatas = gamedatas;
     this.stocks = {};
-    this.counters = {};
 
     this.bga.gameArea.getElement().insertAdjacentHTML(
       "beforeend",
       `<div id="gch_gameArea" class="gch_gameArea">
+        <div id="gch_roundCounterWrap" class="gch_roundCounterWrap">
+          ${this.bga.gameui.format_string(_("Round ${round}/3"), {
+            round: `<span id="gch_roundCounter"></span>`,
+          })}
+        </div>
         <div id="gch_hand" class="gch_hand"></div>
         <div id="gch_main" class="gch_main">
           <div id="gch_boards" class="gch_boards"></div>
@@ -42,7 +46,17 @@ export class Game {
       </div>`,
     );
 
-    const { players } = this.gamedatas;
+    const { players, round } = this.gamedatas;
+
+    const roundCounter = new ebg.counter();
+    roundCounter.create("gch_roundCounter", {
+      value: round,
+      tableCounter: "round",
+    });
+
+    this.counters = {
+      round: roundCounter,
+    };
 
     this.keysToNumbers(players).forEach((playerId) => {
       const isCurrentPlayer = playerId === this.bga.players.getActivePlayerId();
@@ -70,20 +84,20 @@ export class Game {
       panelElement.insertAdjacentHTML(
         "beforeend",
         `<div id="gch_playerPanel-${playerId}" class="gch_playerPanel">
-          <div id="gch_moneyCounter-${playerId}" class="gch_moneyCounter">
-            <span id="gch_moneyCount-${playerId}" class="gch_moneyCount"></span>
+          <div id="gch_moneyCounterWrap-${playerId}" class="gch_moneyCounterWrap">
+            <span id="gch_moneyCounter-${playerId}" class="gch_moneyCounter"></span>
           </div>
         </div>`,
       );
 
       this.bga.gameui.addTooltip(
-        `gch_moneyCounter-${playerId}`,
+        `gch_moneyCounterWrap-${playerId}`,
         _("money"),
         "",
       );
 
       const moneyCounter = new ebg.counter();
-      moneyCounter.create(`gch_moneyCount-${playerId}`, {
+      moneyCounter.create(`gch_moneyCounter-${playerId}`, {
         value: money,
         playerCounter: "money",
         playerId,
@@ -211,7 +225,9 @@ export class Game {
   }
 }
 
-export interface GachaGamedatas extends Gamedatas<GachaPlayer>, ToyDatas {}
+export interface GachaGamedatas extends Gamedatas<GachaPlayer>, ToyDatas {
+  round: 1 | 2 | 3;
+}
 
 export interface GachaPlayer extends Player {
   money: number;
@@ -223,6 +239,7 @@ export interface Managers extends CardManagers {
 }
 
 export interface Counters {
+  round: Counter;
   [playerId: number]: {
     money: Counter;
   };

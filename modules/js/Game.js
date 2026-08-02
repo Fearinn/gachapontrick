@@ -299,8 +299,12 @@ class Game {
     setup(gamedatas) {
         this.gamedatas = gamedatas;
         this.stocks = {};
-        this.counters = {};
         this.bga.gameArea.getElement().insertAdjacentHTML("beforeend", `<div id="gch_gameArea" class="gch_gameArea">
+        <div id="gch_roundCounterWrap" class="gch_roundCounterWrap">
+          ${this.bga.gameui.format_string(_("Round ${round}/3"), {
+            round: `<span id="gch_roundCounter"></span>`,
+        })}
+        </div>
         <div id="gch_hand" class="gch_hand"></div>
         <div id="gch_main" class="gch_main">
           <div id="gch_boards" class="gch_boards"></div>
@@ -312,7 +316,15 @@ class Game {
         </div>
         <div id="gch_collections" class="gch_collections"></div>
       </div>`);
-        const { players } = this.gamedatas;
+        const { players, round } = this.gamedatas;
+        const roundCounter = new ebg.counter();
+        roundCounter.create("gch_roundCounter", {
+            value: round,
+            tableCounter: "round",
+        });
+        this.counters = {
+            round: roundCounter,
+        };
         this.keysToNumbers(players).forEach((playerId) => {
             const isCurrentPlayer = playerId === this.bga.players.getActivePlayerId();
             const playerName = this.bga.players.getFormattedPlayerName(playerId);
@@ -327,13 +339,13 @@ class Game {
             const { money } = this.bga.players.getPlayerById(playerId);
             const panelElement = this.bga.playerPanels.getElement(playerId);
             panelElement.insertAdjacentHTML("beforeend", `<div id="gch_playerPanel-${playerId}" class="gch_playerPanel">
-          <div id="gch_moneyCounter-${playerId}" class="gch_moneyCounter">
-            <span id="gch_moneyCount-${playerId}" class="gch_moneyCount"></span>
+          <div id="gch_moneyCounterWrap-${playerId}" class="gch_moneyCounterWrap">
+            <span id="gch_moneyCounter-${playerId}" class="gch_moneyCounter"></span>
           </div>
         </div>`);
-            this.bga.gameui.addTooltip(`gch_moneyCounter-${playerId}`, _("money"), "");
+            this.bga.gameui.addTooltip(`gch_moneyCounterWrap-${playerId}`, _("money"), "");
             const moneyCounter = new ebg.counter();
-            moneyCounter.create(`gch_moneyCount-${playerId}`, {
+            moneyCounter.create(`gch_moneyCounter-${playerId}`, {
                 value: money,
                 playerCounter: "money",
                 playerId,

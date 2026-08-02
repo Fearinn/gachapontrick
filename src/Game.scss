@@ -45,7 +45,13 @@ h4 {
   padding: 4px 4px 0 4px;
 }
 
-.gch_moneyCounter {
+.gch_roundCounterWrap {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: -20px;
+}
+
+.gch_moneyCounterWrap {
   display: flex;
 
   span {

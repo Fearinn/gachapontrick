@@ -224,7 +224,7 @@ class Cards
         $card = $this->getCard($cardId);
 
         if ($card["location"] !== $location || $card["location_arg"] !== $locationArg) {
-            throw new VisibleSystemException(cErrorMessage . "(code 1)");
+            throw new VisibleSystemException(ErrorMessage . "(code 1)");
         }
     }
 
