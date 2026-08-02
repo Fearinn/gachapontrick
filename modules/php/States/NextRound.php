@@ -59,11 +59,17 @@ class NextRound extends GameState
         $cards = $this->Toys->getCardsInLocation("collection", $playerId);
 
         if (count($cards) === 0) {
+            $points = 5;
+
             $this->game->playerScore->inc(
                 $playerId,
-                5,
-                new NotificationMessage('${player_name} resists the temptation of gachapon and scores 5 bonus points')
+                $points,
+                new NotificationMessage(
+                    clienttranslate('${player_name} resists the temptation of gachapon and scores ${absInc} bonus point(s)'),
+                )
             );
+
+            return $points;
         }
 
         $sets = [];
