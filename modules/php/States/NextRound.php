@@ -46,9 +46,9 @@ class NextRound extends GameState
         $this->Toys->reshuffleCards();
         $this->defineNewLeader($scores);
 
-        $this->bga->notify->all(
-            "message",
-            clienttranslate('A new round starts'),
+        $this->game->roundCounter->inc(
+            1,
+            new NotificationMessage(clienttranslate('A new round (${value}/3) starts'))
         );
 
         return PlayerTurn::class;
