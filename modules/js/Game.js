@@ -316,6 +316,9 @@ class Game {
         </div>
         <div id="gch_collections" class="gch_collections"></div>
       </div>`);
+        this.bga.gameui.addTooltip("gch_box", _("gachapon machine"), "");
+        this.bga.gameui.addTooltip("gch_deck", _("draw pile"), "");
+        this.bga.gameui.addTooltip("gch_discard", _("discard pile"), "");
         const { players, round } = this.gamedatas;
         const roundCounter = new ebg.counter();
         roundCounter.create("gch_roundCounter", {
