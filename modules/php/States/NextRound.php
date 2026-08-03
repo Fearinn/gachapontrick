@@ -46,6 +46,10 @@ class NextRound extends GameState
         $this->Toys->reshuffleCards();
         $this->defineNewLeader($scores);
 
+        if ($this->game->roundCounter->get() === 3) {
+            return EndScore::class;
+        }
+
         $this->game->roundCounter->inc(
             1,
             new NotificationMessage(clienttranslate('A new round (${value}/3) starts'))
