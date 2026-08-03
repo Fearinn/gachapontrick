@@ -31,7 +31,10 @@ class NextRound extends GameState
     {
         $refundPlayerId = $this->Toys->getRefundPlayer();
 
-        if ($refundPlayerId) {
+        if (
+            $refundPlayerId &&
+            $this->Toys->countCardsInLocation("collection", $refundPlayerId) > 1
+        ) {
             $this->gamestate->changeActivePlayer($refundPlayerId);
             return RefundCard::class;
         }
@@ -61,8 +64,9 @@ class NextRound extends GameState
     public function scoreToys(int $playerId): int
     {
         $cards = $this->Toys->getCardsInLocation("collection", $playerId);
+        $initialMoney = $this->game->getPlayerCount() === 2  ? 8000 : 5000;
 
-        if (count($cards) === 0) {
+        if ($this->game->moneyCounter->get($playerId) === $initialMoney) {
             $points = 5;
 
             $this->game->playerScore->inc(
