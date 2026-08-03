@@ -33,11 +33,17 @@ class Toys extends Cards
         $this->deck->createCards($cards);
         $this->deck->shuffle("deck");
 
-        $cardNbr = $this->game->getPlayerCount() === 3 ? 12 : 10;
         $players = $this->game->loadPlayersBasicInfos();
+        $playerCount = count($players);
+        $cardNbr = $playerCount === 3 ? 12 : 10;
 
         foreach ($players as $playerId => $player) {
-            $this->deck->pickCards($cardNbr, "deck", $playerId);
+            $this->pickCardsForLocation($cardNbr, "deck", "hand", $playerId);
+
+            if ($playerCount === 2) {
+                $this->pickCardsForLocation(10, "deck", "personalDeck_{$playerId}", $playerId);
+                $this->deck->shuffle("personalDeck_{$playerId}");
+            }
         }
 
         foreach ($this->REFUND as $toyId => $REFUND) {
@@ -141,7 +147,6 @@ class Toys extends Cards
     public function reshuffleCards(): void
     {
         $players = $this->game->loadPlayersBasicInfos();
-
         $refundCard = $this->moveRefund("refund");
 
         $this->bga->notify->all(

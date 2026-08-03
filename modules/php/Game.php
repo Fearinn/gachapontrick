@@ -85,6 +85,7 @@ class Game extends \Bga\GameFramework\Table
 
         $gamedatas = [
             "players" => $this->getPlayersData(),
+            "playerCount" => $this->getPlayerCount(),
         ];
 
         $this->moneyCounter->fillResult($gamedatas, "money");
