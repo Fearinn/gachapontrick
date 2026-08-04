@@ -24,6 +24,13 @@ class EndScore extends \Bga\GameFramework\States\GameState
 
     public function onEnteringState()
     {
+        $players = $this->game->loadPlayersBasicInfos();
+
+        foreach ($players as $playerId => $player) {
+            $money = $this->game->moneyCounter->get($playerId);
+            $this->game->playerScoreAux->set($playerId, $money);
+        }
+
         return ST_END_GAME;
     }
 }
