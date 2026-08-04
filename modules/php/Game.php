@@ -38,6 +38,7 @@ class Game extends \Bga\GameFramework\Table
     public readonly Deck $toyCards;
     public readonly PlayerCounter $moneyCounter;
     public readonly TableCounter $roundCounter;
+    public readonly TableCounter $trickCounter;
 
     public function __construct()
     {
@@ -47,6 +48,7 @@ class Game extends \Bga\GameFramework\Table
         $this->toyCards = $this->bga->deckFactory->createDeck("toy");
         $this->moneyCounter = $this->bga->counterFactory->createPlayerCounter("money", strict: true);
         $this->roundCounter = $this->bga->counterFactory->createTableCounter("round", min: 1, max: 3);
+        $this->trickCounter = $this->bga->counterFactory->createTableCounter("trick", min: 1, max: 36);
 
         $this->notify->addDecorator(function (string $message, array $args): array {
             if (isset($args["playerId"])) {
@@ -75,7 +77,11 @@ class Game extends \Bga\GameFramework\Table
 
     public function getGameProgression()
     {
-        return 0;
+        $trick = $this->trickCounter->get();
+        $maxTricks = ($this->getPlayerCount() === 3 ? 12 : 10) * 3;
+
+        $progression = 99 / $maxTricks * ($trick - 1);
+        return floor($progression);
     }
 
     public function upgradeTableDb($from_version) {}
@@ -126,7 +132,7 @@ class Game extends \Bga\GameFramework\Table
 
         $this->moneyCounter->initDb(array_keys($players), count($players) === 2 ? 8000 : 5000);
         $this->roundCounter->initDb(1);
-
+        $this->trickCounter->initDb(1);
 
         $Toys = new Toys($this);
         $Toys->setup();

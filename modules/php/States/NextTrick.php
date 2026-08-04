@@ -22,6 +22,7 @@ class NextTrick extends GameState
             id: 13,
             type: StateType::GAME,
             description: clienttranslate('Ending trick...'),
+            updateGameProgression: true,
         );
 
         $this->Toys = new Toys($this->game);
