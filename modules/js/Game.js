@@ -301,7 +301,7 @@ class Game {
         this.gamedatas = gamedatas;
         this.stocks = {};
         this.bga.gameArea.getElement().insertAdjacentHTML("beforeend", `<div id="gch_gameArea" class="gch_gameArea">
-        <div id="gch_roundCounterWrap" class="gch_roundCounterWrap">
+        <div id="gch_roundWrap" class="gch_roundWrap">
           ${this.bga.gameui.format_string(_("Round ${round}/3"), {
             round: `<span id="gch_roundCounter"></span>`,
         })}
@@ -320,7 +320,7 @@ class Game {
         this.bga.gameui.addTooltip("gch_box", _("gachapon machine"), "");
         this.bga.gameui.addTooltip("gch_deck", _("draw pile"), "");
         this.bga.gameui.addTooltip("gch_discard", _("discard pile"), "");
-        const { players, round } = this.gamedatas;
+        const { players, round, playerCount, personalDeckCounts } = this.gamedatas;
         const roundCounter = new ebg.counter();
         roundCounter.create("gch_roundCounter", {
             value: round,
@@ -342,19 +342,36 @@ class Game {
         </div>`);
             const { money } = this.bga.players.getPlayerById(playerId);
             const panelElement = this.bga.playerPanels.getElement(playerId);
-            panelElement.insertAdjacentHTML("beforeend", `<div id="gch_playerPanel-${playerId}" class="gch_playerPanel">
-          <div id="gch_moneyCounterWrap-${playerId}" class="gch_moneyCounterWrap">
+            panelElement.insertAdjacentHTML("beforeend", `<div id="gch_customPanel-${playerId}" class="gch_customPanel">
+          <div id="gch_moneyWrap-${playerId}" class="gch_moneyWrap">
             <span id="gch_moneyCounter-${playerId}" class="gch_moneyCounter"></span>
           </div>
         </div>`);
-            this.bga.gameui.addTooltip(`gch_moneyCounterWrap-${playerId}`, _("money"), "");
+            this.bga.gameui.addTooltip(`gch_moneyWrap-${playerId}`, _("money"), "");
             const moneyCounter = new ebg.counter();
             moneyCounter.create(`gch_moneyCounter-${playerId}`, {
                 value: money,
                 playerCounter: "money",
                 playerId,
             });
-            this.counters[playerId] = { money: moneyCounter };
+            let personalDeckCounter = null;
+            if (playerCount === 2) {
+                document
+                    .getElementById(`gch_customPanel-${playerId}`)
+                    .insertAdjacentHTML("beforeend", `<div id="gch_personalDeckWrap-${playerId}" class="gch_personalDeckWrap">
+            <i id="gch_personalDeckIcon-${playerId}" class="gch_card"></i>
+            <span id="gch_personalDeckCounter-${playerId}"></span>
+            </div>`);
+                personalDeckCounter = new ebg.counter();
+                personalDeckCounter.create(`gch_personalDeckCounter-${playerId}`, {
+                    value: personalDeckCounts[playerId],
+                    playerId,
+                });
+            }
+            this.counters[playerId] = {
+                money: moneyCounter,
+                personalDeck: personalDeckCounter,
+            };
         });
         this.managers = {
             animation: new BgaAnimations.Manager({

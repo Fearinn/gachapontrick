@@ -196,6 +196,18 @@ class Toys extends Cards
         $this->deck->shuffle("deck");
     }
 
+    private function getPersonalDeckCounts(): array
+    {
+        $counts = [];
+        $players = $this->game->loadPlayersBasicInfos();
+
+        foreach ($players as $playerId => $player) {
+            $counts[$playerId] = $this->countCardsInLocation("personalDeck_{$playerId}");
+        }
+
+        return $counts;
+    }
+
     #[Override]
     public function getPublicCards(array $locations = ["board", "discard", "collection"]): array
     {
@@ -208,6 +220,7 @@ class Toys extends Cards
             "publicToyCards" => $this->getPublicCards(),
             "hand" => $this->getHand($currentPlayerId),
             "deckCount" => $this->countCardsInLocation("deck"),
+            "personalDeckCounts" => $this->getPersonalDeckCounts(),
         ];
     }
 }

@@ -139,6 +139,7 @@ export interface ToyDatas {
   publicToyCards: ToyCard[];
   hand: ToyCard[];
   deckCount: number;
+  personalDeckCounts: Record<number, number>;
 }
 
 export interface ToyManager extends CardManager<ToyCard> {}
