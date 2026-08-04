@@ -61,6 +61,7 @@ class Toys extends Cards {
         this.game.keysToNumbers(players).forEach((playerId) => {
             stocks.byPlayer[playerId] = {
                 board: new BgaCards.LineStock(manager, document.getElementById(`gch_board-${playerId}`), {
+                    gap: "16px",
                     selectableCardStyle: {
                         outlineSize: 4,
                     },

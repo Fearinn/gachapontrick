@@ -124,10 +124,7 @@ class NextRound extends GameState
         $money = $this->game->moneyCounter->get($playerId);
         $points = (int) floor($money / 200);
 
-        $this->game->playerScore->inc(
-            $playerId,
-            $points,
-        );
+        $this->game->playerScore->inc($playerId, $points);
 
         $this->bga->notify->all(
             "scoreMoney",
@@ -143,17 +140,24 @@ class NextRound extends GameState
 
     public function defineNewLeader(array $scores): void
     {
-        $maxScore = max($scores);
-        $leaders = [];
+        if ($this->game->getPlayerCount() === 2) {
+            $prevPlayerId = $this->bga->globals->get(gRoundLeader);
+            $playerId = $this->game->getPlayerAfter($prevPlayerId);
+        } else {
+            $maxScore = max($scores);
+            $leaders = [];
 
-        foreach ($scores as $playerId => $score) {
-            if ($score === $maxScore) {
-                $leaders[] = $playerId;
+            foreach ($scores as $playerId => $score) {
+                if ($score === $maxScore) {
+                    $leaders[] = $playerId;
+                }
             }
+
+            shuffle($leaders);
+            $playerId = reset($leaders);
         }
 
-        shuffle($leaders);
-        $playerId = reset($leaders);
+        $this->bga->globals->set(gRoundLeader, $playerId);
 
         $this->bga->notify->all(
             "message",

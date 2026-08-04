@@ -70,10 +70,10 @@ class PlayerTurn extends GameState
             ],
         );
 
-        if (
-            $this->Toys->countCardsInLocation("board") ===
-            $this->game->getPlayerCount()
-        ) {
+        $playerCount = $this->game->getPlayerCount();
+        $maxCards = $playerCount === 2 ? 4 : $playerCount;
+
+        if ($this->Toys->countCardsInLocation("board") === $maxCards) {
             return ResolveTrick::class;
         }
 

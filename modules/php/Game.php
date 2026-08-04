@@ -28,6 +28,7 @@ use Bga\Games\GachaponTrick\States\NextRound;
 use Bga\Games\GachaponTrick\States\PlayerTurn;
 
 define("ErrorMessage", "Unexpected error. Please open a bug report ");
+define("gRoundLeader", "gRoundLeader");
 
 class Game extends \Bga\GameFramework\Table
 {
@@ -105,9 +106,9 @@ class Game extends \Bga\GameFramework\Table
         $defaultColors = $gameinfos["player_colors"];
 
         $query_values = [];
-        foreach ($players as $player_id => $player) {
+        foreach ($players as $playerId => $player) {
             $query_values[] = vsprintf("(%s, '%s', '%s')", [
-                $player_id,
+                $playerId,
                 array_shift($defaultColors),
                 addslashes($player["player_name"]),
             ]);
@@ -126,10 +127,13 @@ class Game extends \Bga\GameFramework\Table
         $this->moneyCounter->initDb(array_keys($players), count($players) === 2 ? 8000 : 5000);
         $this->roundCounter->initDb(1);
 
+
         $Toys = new Toys($this);
         $Toys->setup();
 
-        $this->activeNextPlayer();
+        $playerId = $this->activeNextPlayer();
+        $this->globals->set(gRoundLeader, $playerId);
+
         return PlayerTurn::class;
     }
 

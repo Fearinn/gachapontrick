@@ -40,8 +40,10 @@ class BuyCards extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $mustBuy = $this->game->getPlayerCount()
-            === $this->Toys->countCardsInLocation("board");
+        $playerCount = $this->game->getPlayerCount();
+        
+        $maxCards = $playerCount === 2 ? 4 : $playerCount;
+        $mustBuy = $this->Toys->countCardsInLocation("board") === $maxCards;
 
         $buyableCards = $this->Toys->getBuyableCards($activePlayerId);
         $canDrawCard = !$mustBuy && $this->game->moneyCounter->get($activePlayerId) >= 500;

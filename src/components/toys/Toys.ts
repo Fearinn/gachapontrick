@@ -77,6 +77,7 @@ export class Toys extends Cards {
           manager,
           document.getElementById(`gch_board-${playerId}`),
           {
+            gap: "16px",
             selectableCardStyle: {
               outlineSize: 4,
             },
