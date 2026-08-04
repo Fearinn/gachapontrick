@@ -30,6 +30,12 @@ class NextTrick extends GameState
 
     public function onEnteringState(): string
     {
+        $players = $this->game->loadPlayersBasicInfos();
+
+        foreach ($players as $playerId => $player) {
+            $this->game->giveExtraTime($playerId);
+        }
+
         $cards = $this->Toys->moveAllCardsInLocation("board", "discard");
 
         if ($this->Toys->countCardsInLocation("hand") === 0) {
