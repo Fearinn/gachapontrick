@@ -51,6 +51,33 @@ class NextTrick extends GameState
             return NextRound::class;
         }
 
+        foreach ($players as $playerId => $player) {
+            $cards = $this->Toys->pickCardsForLocation(
+                2,
+                "personalDeck_{$playerId}",
+                "hand",
+                $playerId
+            );
+
+            if (count($cards) === 0) {
+                continue;
+            }
+
+            $this->bga->notify->all(
+                "drawPersonal",
+                clienttranslate('${player_name} draw ${nbr} card(s) from his personal pile'),
+                [
+                    "playerId" => $playerId,
+                    "nbr" => count($cards),
+                    "_private" => [
+                        $playerId => [
+                            "cards" => $cards,
+                        ]
+                    ]
+                ]
+            );
+        }
+
         $this->bga->notify->all(
             "message",
             clienttranslate('A new trick starts'),

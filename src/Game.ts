@@ -74,6 +74,12 @@ export class Game {
           </div>`,
       );
 
+      if (playerCount === 2) {
+        document
+          .getElementById(`gch_board-${playerId}`)
+          .classList.add("gch_board-expanded");
+      }
+
       document.getElementById("gch_collections").insertAdjacentHTML(
         isCurrentPlayer ? "afterbegin" : "beforeend",
         `<div class="gch_collectionContainer">
@@ -116,6 +122,12 @@ export class Game {
             <span id="gch_personalDeckCounter-${playerId}"></span>
             </div>`,
           );
+
+        this.bga.gameui.addTooltip(
+          `gch_personalDeckWrap-${playerId}`,
+          _("personal pile"),
+          "",
+        );
 
         personalDeckCounter = new ebg.counter();
         personalDeckCounter.create(`gch_personalDeckCounter-${playerId}`, {

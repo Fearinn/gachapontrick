@@ -36,6 +36,10 @@
 .gch_board {
   min-height: var(--toyHeight);
   min-width: var(--toyWidth);
+
+  &-expanded {
+    min-width: calc(var(--toyWidth) * 2.05);
+  }
 }
 
 .gch_collections {

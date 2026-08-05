@@ -61,6 +61,7 @@ class Toys extends Cards {
         this.game.keysToNumbers(players).forEach((playerId) => {
             stocks.byPlayer[playerId] = {
                 board: new BgaCards.LineStock(manager, document.getElementById(`gch_board-${playerId}`), {
+                    center: false,
                     gap: "16px",
                     selectableCardStyle: {
                         outlineSize: 4,
@@ -105,6 +106,18 @@ class State {
         const { cards } = notif;
         const { discard } = this.game.stocks.toys;
         await discard.addCards(cards, null, true);
+    }
+    async notif_drawPersonal(notif) {
+        const { playerId, nbr, cards } = notif;
+        const personalDeckCounter = this.game.counters[playerId].personalDeck;
+        personalDeckCounter.incValue(-nbr);
+        if (this.bga.players.getCurrentPlayerId() !== playerId) {
+            return;
+        }
+        const { hand } = this.game.stocks.toys;
+        await hand.addCards(cards, {
+            fromElement: this.bga.playerPanels.getElement(playerId),
+        });
     }
     async notif_reshuffleCards(notif) {
         const { cards } = notif;
@@ -336,6 +349,11 @@ class Game {
             <h3 class="gch_boardTitle">${playerName}</h3>
             <div id="gch_board-${playerId}" class="gch_board"></div>
           </div>`);
+            if (playerCount === 2) {
+                document
+                    .getElementById(`gch_board-${playerId}`)
+                    .classList.add("gch_board-expanded");
+            }
             document.getElementById("gch_collections").insertAdjacentHTML(isCurrentPlayer ? "afterbegin" : "beforeend", `<div class="gch_collectionContainer">
           <h3 class="gch_collectionTitle">${playerName}</h3>
           <div id="gch_collection-${playerId}" class="gch_collection"></div>
@@ -362,6 +380,7 @@ class Game {
             <i id="gch_personalDeckIcon-${playerId}" class="gch_card"></i>
             <span id="gch_personalDeckCounter-${playerId}"></span>
             </div>`);
+                this.bga.gameui.addTooltip(`gch_personalDeckWrap-${playerId}`, _("personal pile"), "");
                 personalDeckCounter = new ebg.counter();
                 personalDeckCounter.create(`gch_personalDeckCounter-${playerId}`, {
                     value: personalDeckCounts[playerId],

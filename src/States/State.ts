@@ -31,6 +31,26 @@ export class State<T = Record<string, any>> {
     await discard.addCards(cards, null, true);
   }
 
+  public async notif_drawPersonal(notif: {
+    playerId: number;
+    nbr: number;
+    cards: ToyCard[];
+  }): Promise<void> {
+    const { playerId, nbr, cards } = notif;
+
+    const personalDeckCounter = this.game.counters[playerId].personalDeck;
+    personalDeckCounter.incValue(-nbr);
+
+    if (this.bga.players.getCurrentPlayerId() !== playerId) {
+      return;
+    }
+
+    const { hand } = this.game.stocks.toys;
+    await hand.addCards(cards, {
+      fromElement: this.bga.playerPanels.getElement(playerId),
+    });
+  }
+
   public async notif_reshuffleCards(notif: {
     cards: ToyCard[];
   }): Promise<void> {
