@@ -39,16 +39,21 @@ class NextTrick extends GameState
 
         $cards = $this->Toys->moveAllCardsInLocation("board", "discard");
 
+        $this->bga->notify->all(
+            "nextTrick",
+            "",
+            [
+                "cards" => $cards,
+            ]
+        );
+
         if ($this->Toys->countCardsInLocation("hand") === 0) {
             return NextRound::class;
         }
 
         $this->bga->notify->all(
-            "nextTrick",
+            "message",
             clienttranslate('A new trick starts'),
-            [
-                "cards" => $cards,
-            ]
         );
 
         return PlayerTurn::class;
