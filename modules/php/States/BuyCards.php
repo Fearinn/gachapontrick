@@ -41,7 +41,7 @@ class BuyCards extends GameState
     public function getArgs(int $activePlayerId): array
     {
         $playerCount = $this->game->getPlayerCount();
-        
+
         $maxCards = $playerCount === 2 ? 4 : $playerCount;
         $mustBuy = $this->Toys->countCardsInLocation("board") === $maxCards;
 
@@ -71,9 +71,10 @@ class BuyCards extends GameState
 
         $card = $this->Toys->moveCard($cardId, "collection", $activePlayerId);
         $TOY = $this->Toys->getTOY($card);
-
         $value = (int) $TOY["value"];
+
         $this->game->moneyCounter->inc($activePlayerId, -$value);
+        $this->bga->playerStats->inc(sMoneySpent, $value, $activePlayerId);
 
         $this->bga->notify->all(
             "buyCard",
@@ -91,7 +92,10 @@ class BuyCards extends GameState
     #[PossibleAction]
     public function actDrawCard(int $activePlayerId, array $args): string
     {
-        $this->game->moneyCounter->inc($activePlayerId, -500);
+        $value = 500;
+        $this->game->moneyCounter->inc($activePlayerId, -$value);
+        $this->bga->playerStats->inc(sMoneySpent, $value, $activePlayerId);
+
         $card = $this->Toys->pickCardForLocation("deck", "collection", $activePlayerId);
 
         $this->bga->notify->all(

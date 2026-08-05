@@ -29,6 +29,9 @@ use Bga\Games\GachaponTrick\States\PlayerTurn;
 
 define("ErrorMessage", "Unexpected error. Please open a bug report ");
 define("gRoundLeader", "gRoundLeader");
+define("sTricksWon", "sTricksWon");
+define("sMoneySpent", "sMoneySpent");
+define("sEliminations", "sEliminations");
 
 class Game extends \Bga\GameFramework\Table
 {
@@ -133,6 +136,8 @@ class Game extends \Bga\GameFramework\Table
         $this->moneyCounter->initDb(array_keys($players), count($players) === 2 ? 8000 : 5000);
         $this->roundCounter->initDb(1);
         $this->trickCounter->initDb(1);
+
+        $this->bga->playerStats->init([sTricksWon, sMoneySpent, sEliminations], 0);
 
         $Toys = new Toys($this);
         $Toys->setup();
