@@ -101,7 +101,6 @@ export class Game {
       );
 
       this.bga.gameui.addTooltip(`gch_moneyWrap-${playerId}`, _("money"), "");
-
       const moneyCounter = new ebg.counter();
 
       moneyCounter.create(`gch_moneyCounter-${playerId}`, {
@@ -116,7 +115,7 @@ export class Game {
         document
           .getElementById(`gch_customPanel-${playerId}`)
           .insertAdjacentHTML(
-            "beforeend",
+            "afterbegin",
             `<div id="gch_personalDeckWrap-${playerId}" class="gch_personalDeckWrap">
             <i id="gch_personalDeckIcon-${playerId}" class="gch_card"></i>
             <span id="gch_personalDeckCounter-${playerId}"></span>

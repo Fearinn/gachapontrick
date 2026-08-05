@@ -376,7 +376,7 @@ class Game {
             if (playerCount === 2) {
                 document
                     .getElementById(`gch_customPanel-${playerId}`)
-                    .insertAdjacentHTML("beforeend", `<div id="gch_personalDeckWrap-${playerId}" class="gch_personalDeckWrap">
+                    .insertAdjacentHTML("afterbegin", `<div id="gch_personalDeckWrap-${playerId}" class="gch_personalDeckWrap">
             <i id="gch_personalDeckIcon-${playerId}" class="gch_card"></i>
             <span id="gch_personalDeckCounter-${playerId}"></span>
             </div>`);
