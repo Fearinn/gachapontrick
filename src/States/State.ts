@@ -86,12 +86,14 @@ export class State<T = Record<string, any>> {
     const { playerId, cards } = notif;
     const { discard } = this.game.stocks.toys;
 
+    this.bga.gameui.disablePlayerPanel(playerId);
+
     await discard.addCards(cards, {
       fromElement:
         playerId === this.bga.players.getCurrentPlayerId()
           ? this.bga.playerPanels.getElement(playerId)
           : null,
-    });
+    }, true);
   }
 
   public async notif_scoreToys(notif: { points: number }): Promise<void> {

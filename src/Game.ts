@@ -66,6 +66,11 @@ export class Game {
     this.keysToNumbers(players).forEach((playerId) => {
       const isCurrentPlayer = playerId === this.bga.players.getActivePlayerId();
       const playerName = this.bga.players.getFormattedPlayerName(playerId);
+      const { eliminatedFromRound } = this.bga.players.getPlayerById(playerId);
+
+      if (eliminatedFromRound) {
+        this.bga.gameui.disablePlayerPanel(playerId);
+      }
 
       document.getElementById("gch_boards").insertAdjacentHTML(
         "beforeend",
@@ -269,6 +274,7 @@ export interface GachaGamedatas extends Gamedatas<GachaPlayer>, ToyDatas {
 
 export interface GachaPlayer extends Player {
   money: number;
+  eliminatedFromRound: number;
 }
 
 export interface Managers extends CardManagers {

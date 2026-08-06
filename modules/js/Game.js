@@ -140,11 +140,12 @@ class State {
     async notif_eliminateFromRound(notif) {
         const { playerId, cards } = notif;
         const { discard } = this.game.stocks.toys;
+        this.bga.gameui.disablePlayerPanel(playerId);
         await discard.addCards(cards, {
             fromElement: playerId === this.bga.players.getCurrentPlayerId()
                 ? this.bga.playerPanels.getElement(playerId)
                 : null,
-        });
+        }, true);
     }
     async notif_scoreToys(notif) {
         await this.bga.gameui.wait(1000);
@@ -401,6 +402,10 @@ class Game {
         this.keysToNumbers(players).forEach((playerId) => {
             const isCurrentPlayer = playerId === this.bga.players.getActivePlayerId();
             const playerName = this.bga.players.getFormattedPlayerName(playerId);
+            const { eliminatedFromRound } = this.bga.players.getPlayerById(playerId);
+            if (eliminatedFromRound) {
+                this.bga.gameui.disablePlayerPanel(playerId);
+            }
             document.getElementById("gch_boards").insertAdjacentHTML("beforeend", `<div class="gch_boardContainer">
             <h3 class="gch_boardTitle">${playerName}</h3>
             <div id="gch_board-${playerId}" class="gch_board"></div>
