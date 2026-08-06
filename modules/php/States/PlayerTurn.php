@@ -79,9 +79,10 @@ class PlayerTurn extends GameState
             ],
         );
 
-        $tricksPerRound = $this->game->getTricksPerRound();
+        $playerCount = $this->game->getPlayerCount();
+        $cardsPerTrick = $playerCount === 2 ? 4 : $playerCount;
 
-        if ($this->game->trickCounter->get() % $tricksPerRound === 0) {
+        if ($this->Toys->countCardsInLocation("board") === $cardsPerTrick) {
             return ResolveTrick::class;
         }
 

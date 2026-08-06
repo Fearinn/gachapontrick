@@ -47,7 +47,10 @@ class NextTrick extends GameState
             ]
         );
 
-        if ($this->Toys->countCardsInLocation("hand") === 0) {
+        if (
+            $this->game->trickCounter->get() %
+            $this->game->getTricksPerRound() === 0
+        ) {
             return NextRound::class;
         }
 
