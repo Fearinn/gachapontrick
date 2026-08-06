@@ -315,6 +315,53 @@ class RefundCard extends State {
     }
 }
 
+class BuyFromHand extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        super.onEnteringState(args, isCurrentPlayerActive);
+        const { buyableCards, canDrawCard } = args;
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.restoreButtons(args);
+        const { hand, deck } = this.game.stocks.toys;
+        hand.setSelectionMode("single", buyableCards);
+        hand.onSelectionChange = (selection, card) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            this.game.unselectAllStocks([hand]);
+            this.bga.statusBar.addActionButton(_("buy"), () => {
+                this.bga.actions.performAction("actBuyCard", { cardId: card.id });
+            });
+        };
+        if (canDrawCard) {
+            deck.setSelectionMode("single");
+            deck.onSelectionChange = (selection) => {
+                this.bga.statusBar.removeActionButtons();
+                if (selection.length === 0) {
+                    this.restoreButtons(args);
+                    return;
+                }
+                this.game.unselectAllStocks([deck]);
+                this.bga.statusBar.addActionButton(_("buy and pass"), () => {
+                    this.bga.actions.performAction("actDrawCard");
+                });
+            };
+        }
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        super.onLeavingState(args, isCurrentPlayerActive);
+    }
+    restoreButtons(args) {
+        super.restoreButtons(args);
+    }
+}
+
 class Game {
     constructor(bga) {
         this.bga = bga;
@@ -425,6 +472,7 @@ class Game {
             PlayerTurn: new PlayerTurn(this),
             BuyCards: new BuyCards(this),
             RefundCard: new RefundCard(this),
+            BuyFromHand: new BuyFromHand(this),
         };
         for (const stateName in states) {
             this.bga.states.register(stateName, states[stateName]);

@@ -58,9 +58,9 @@ class BuyCards extends GameState
 
     #[PossibleAction]
     public function actBuyCard(
-        #[IntParam(min: 1, max: 49)] int $cardId,
         int $activePlayerId,
         array $args,
+        #[IntParam(min: 1, max: 49)] int $cardId,
     ): string {
         $buyableCards = $args["buyableCards"];
         $cardIds = array_column($buyableCards, "id");
@@ -135,6 +135,6 @@ class BuyCards extends GameState
         $cardIds = array_column($buyableCards, "id");
 
         $cardId = $this->getRandomZombieChoice($cardIds);
-        return $this->actBuyCard($cardId, $playerId, $args);
+        return $this->actBuyCard($playerId, $args, $cardId);
     }
 }

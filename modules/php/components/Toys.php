@@ -101,12 +101,14 @@ class Toys extends Cards
         return $suits;
     }
 
-    public function getBuyableCards(int $playerId): array
-    {
-        $board = $this->getCardsInLocation("board");
+    public function getBuyableCards(
+        int $playerId,
+        string $location = "board",
+    ): array {
+        $cards = $this->getCardsInLocation($location, $location === "hand" ? $playerId : null);
         $money = $this->game->moneyCounter->get($playerId);
 
-        $cards = array_filter($board, function ($card) use ($money) {
+        $cards = array_filter($cards, function ($card) use ($money) {
             $TOY = $this->getTOY($card);
             $value = (int) $TOY["value"];
             return $value <= $money;

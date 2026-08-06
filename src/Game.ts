@@ -8,6 +8,7 @@ import { BgaAnimations, BgaZoom } from "./libs";
 import { BuyCards } from "./States/BuyCards";
 import { PlayerTurn } from "./States/PlayerTurn";
 import { RefundCard } from "./States/RefundCard";
+import { BuyFromHand } from "./States/BuyFromHand";
 import { State } from "./States/State";
 
 export class Game {
@@ -169,6 +170,7 @@ export class Game {
       PlayerTurn: new PlayerTurn(this),
       BuyCards: new BuyCards(this),
       RefundCard: new RefundCard(this),
+      BuyFromHand: new BuyFromHand(this),
     };
 
     for (const stateName in states) {

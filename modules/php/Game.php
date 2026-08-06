@@ -186,6 +186,16 @@ class Game extends \Bga\GameFramework\Table
         return !!$this->getUniqueValueFromDB("SELECT `eliminatedFromRound` FROM `player` WHERE `player_id`={$playerId}");
     }
 
+    public function isOnlyAlive(int $playerId): bool
+    {
+        $players = $this->loadPlayersBasicInfos();
+        unset($players[$playerId]);
+
+        return array_all($players, function ($player, $pId) {
+            return $this->isEliminatedFromRound($pId);
+        });
+    }
+
     public function debug_goToState(int $state): void
     {
         $this->gamestate->jumpToState($state);

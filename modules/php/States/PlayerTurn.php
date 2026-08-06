@@ -33,6 +33,10 @@ class PlayerTurn extends GameState
     public function onEnteringState(array $args)
     {
         if ($args["_no_notify"]) {
+            if ($args["isOnlyAlive"]) {
+                return BuyFromHand::class;
+            }
+
             $this->game->activeNextPlayer();
             return PlayerTurn::class;
         }
@@ -40,11 +44,15 @@ class PlayerTurn extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
+        $isEliminatedFromRound = $this->game->isEliminatedFromRound($activePlayerId);
+        $isOnlyAlive = $this->game->isOnlyAlive($activePlayerId);
+
+        $_no_notify = $isOnlyAlive || $isEliminatedFromRound;
         $playableCards = $this->Toys->getPlayableCards($activePlayerId);
-        $eliminatedFromRound = $this->game->isEliminatedFromRound($activePlayerId);
 
         return [
-            "_no_notify" => $eliminatedFromRound,
+            "isOnlyAlive" => $isOnlyAlive,
+            "_no_notify" => $_no_notify,
             "_private" => [
                 $activePlayerId => [
                     "playableCards" => $playableCards,
@@ -59,8 +67,6 @@ class PlayerTurn extends GameState
         int $activePlayerId,
         array $args
     ): string {
-        $this->Toys->validateInHand($activePlayerId, $cardId);
-
         $playableCards = $args["_private"][$activePlayerId]["playableCards"];
         $cardIds = array_column($playableCards, "id");
 
