@@ -165,7 +165,7 @@ class Game extends \Bga\GameFramework\Table
         $this->DbQuery("UPDATE `player` SET `eliminatedFromRound`={$eliminated} WHERE `player_id`={$playerId}");
 
         $Toys = new Toys($this);
-        $cards = $Toys->moveAllCardsInLocation("hand", "discard");
+        $cards = $Toys->moveAllCardsInLocation("hand", "discard", $playerId);
 
         if ($eliminated) {
             $this->bga->notify->all(

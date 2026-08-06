@@ -33,6 +33,7 @@ class PlayerTurn extends GameState
     public function onEnteringState(array $args)
     {
         if ($args["_no_notify"]) {
+            $this->game->activeNextPlayer();
             return PlayerTurn::class;
         }
     }
