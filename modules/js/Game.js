@@ -137,6 +137,15 @@ class State {
         const { hand, deck } = this.game.stocks.toys;
         await hand.addCards(cards, { fromStock: deck });
     }
+    async notif_eliminateFromRound(notif) {
+        const { playerId, cards } = notif;
+        const { discard } = this.game.stocks.toys;
+        await discard.addCards(cards, {
+            fromElement: playerId === this.bga.players.getCurrentPlayerId()
+                ? this.bga.playerPanels.getElement(playerId)
+                : null,
+        });
+    }
     async notif_scoreToys(notif) {
         await this.bga.gameui.wait(1000);
     }

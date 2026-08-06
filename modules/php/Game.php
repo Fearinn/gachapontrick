@@ -81,7 +81,7 @@ class Game extends \Bga\GameFramework\Table
     public function getGameProgression()
     {
         $trick = $this->trickCounter->get();
-        $maxTricks = ($this->getPlayerCount() === 3 ? 12 : 10) * 3;
+        $maxTricks = $this->getTricksPerRound() * 3;
 
         $progression = 99 / $maxTricks * ($trick - 1);
         return floor($progression);
@@ -150,7 +150,40 @@ class Game extends \Bga\GameFramework\Table
 
     private function getPlayersData(): array
     {
-        return $this->getCollectionFromDb("SELECT `player_id` AS `id`, `player_score` AS `score` FROM `player`");
+        return $this->getCollectionFromDb("SELECT `player_id` AS `id`, `player_score` AS `score`, 
+        `eliminatedFromRound` FROM `player`");
+    }
+
+    public function getTricksPerRound(): int
+    {
+        return $this->getPlayerCount() === 3 ? 12 : 10;
+    }
+
+    public function eliminateFromRound(int $playerId, bool $eliminated): void
+    {
+        $eliminated = $eliminated ? 1 : 0;
+        $this->DbQuery("UPDATE `player` SET `eliminatedFromRound`={$eliminated} WHERE `player_id`={$playerId}");
+
+        $Toys = new Toys($this);
+        $cards = $Toys->moveAllCardsInLocation("hand", "discard");
+
+        if ($eliminated) {
+            $this->bga->notify->all(
+                "eliminateFromRound",
+                clienttranslate('${player_name} is eliminated from this round'),
+                [
+                    "playerId" => $playerId,
+                    "cards" => $cards,
+                ],
+            );
+
+            $this->bga->playerStats->inc(sEliminations, 1, $playerId);
+        }
+    }
+
+    public function isEliminatedFromRound(int $playerId): bool
+    {
+        return !!$this->getUniqueValueFromDB("SELECT `eliminatedFromRound` FROM `player` WHERE `player_id`={$playerId}");
     }
 
     public function debug_goToState(int $state): void

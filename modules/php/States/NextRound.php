@@ -29,13 +29,13 @@ class NextRound extends GameState
 
     public function onEnteringState(): string
     {
-        $refundPlayerId = $this->Toys->getRefundPlayer();
+        $playerId = $this->Toys->getRefundPlayer();
 
         if (
-            $refundPlayerId &&
-            $this->Toys->countCardsInLocation("collection", $refundPlayerId) > 1
+            $playerId &&
+            $this->Toys->countCardsInLocation("collection", $playerId) > 1
         ) {
-            $this->gamestate->changeActivePlayer($refundPlayerId);
+            $this->gamestate->changeActivePlayer($playerId);
             return RefundCard::class;
         }
 
@@ -43,7 +43,10 @@ class NextRound extends GameState
         $scores = [];
 
         foreach ($players as $playerId => $player) {
-            $scores[$playerId] = $this->scoreToys($playerId) + $this->scoreMoney($playerId);
+            $scores[$playerId] = $this->scoreToys($playerId)
+                + $this->scoreMoney($playerId);
+
+            $this->game->eliminateFromRound($playerId, false);
         }
 
         $this->Toys->reshuffleCards();

@@ -30,16 +30,25 @@ class PlayerTurn extends GameState
         $this->Toys = new Toys($this->game);
     }
 
+    public function onEnteringState(array $args)
+    {
+        if ($args["_no_notify"]) {
+            return PlayerTurn::class;
+        }
+    }
+
     public function getArgs(int $activePlayerId): array
     {
         $playableCards = $this->Toys->getPlayableCards($activePlayerId);
+        $eliminatedFromRound = $this->game->isEliminatedFromRound($activePlayerId);
 
         return [
+            "_no_notify" => $eliminatedFromRound,
             "_private" => [
                 $activePlayerId => [
                     "playableCards" => $playableCards,
                 ]
-            ]
+            ],
         ];
     }
 
@@ -70,10 +79,9 @@ class PlayerTurn extends GameState
             ],
         );
 
-        $playerCount = $this->game->getPlayerCount();
-        $maxCards = $playerCount === 2 ? 4 : $playerCount;
+        $tricksPerRound = $this->game->getTricksPerRound();
 
-        if ($this->Toys->countCardsInLocation("board") === $maxCards) {
+        if ($this->game->trickCounter->get() % $tricksPerRound === 0) {
             return ResolveTrick::class;
         }
 

@@ -52,6 +52,11 @@ class NextTrick extends GameState
         }
 
         foreach ($players as $playerId => $player) {
+            if ($this->game->moneyCounter->get($playerId) <= 100) {
+                $this->game->eliminateFromRound($playerId, true);
+                continue;
+            }
+
             $cards = $this->Toys->pickCardsForLocation(
                 2,
                 "personalDeck_{$playerId}",
