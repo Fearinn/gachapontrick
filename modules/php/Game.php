@@ -150,8 +150,13 @@ class Game extends \Bga\GameFramework\Table
 
     private function getPlayersData(): array
     {
-        return $this->getCollectionFromDb("SELECT `player_id` AS `id`, `player_score` AS `score`, 
+        $players = $this->getCollectionFromDb("SELECT `player_id` AS `id`, `player_score` AS `score`, 
         `eliminatedFromRound` FROM `player`");
+
+        return array_map(function ($player) {
+            $player["eliminatedFromRound"] = (int) $player["eliminatedFromRound"];
+            return $player;
+        }, $players);
     }
 
     public function getTricksPerRound(): int
