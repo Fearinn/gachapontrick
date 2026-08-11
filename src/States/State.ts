@@ -88,19 +88,49 @@ export class State<T = Record<string, any>> {
 
     this.bga.gameui.disablePlayerPanel(playerId);
 
-    await discard.addCards(cards, {
-      fromElement:
-        playerId === this.bga.players.getCurrentPlayerId()
-          ? this.bga.playerPanels.getElement(playerId)
-          : null,
-    }, true);
+    await discard.addCards(
+      cards,
+      {
+        fromElement:
+          playerId === this.bga.players.getCurrentPlayerId()
+            ? this.bga.playerPanels.getElement(playerId)
+            : null,
+      },
+      true,
+    );
   }
 
-  public async notif_scoreToys(notif: { points: number }): Promise<void> {
+  public async notif_scoreToys(): Promise<void> {
     await this.bga.gameui.wait(1000);
   }
 
-  public async notif_scoreMoney(notif: { points: number }): Promise<void> {
+  public async notif_scoreMoney(): Promise<void> {
     await this.bga.gameui.wait(1000);
+  }
+
+  public async notif_setPlayerCounter(args: {
+    playerId: number;
+    name: "money";
+    inc: number;
+  }) {
+    const { playerId, name, inc } = args;
+
+    if (name === "money" && inc < 0) {
+      const { animation } = this.game.managers;
+      const panelElement = this.bga.playerPanels.getElement(playerId);
+
+      panelElement.insertAdjacentHTML(
+        "beforeend",
+        `<div id="gch_coin" class="gch_coin"></div>`,
+      );
+
+      await animation.slideFloatingElement(
+        document.getElementById("gch_coin"),
+        panelElement,
+        document.getElementById("gch_machine"),
+      );
+
+      this.bga.sounds.play("coin");
+    }
   }
 }

@@ -217,4 +217,9 @@ class Game extends \Bga\GameFramework\Table
         $NextRound->scoreMoney($playerId);
         $NextRound->scoreToys($playerId);
     }
+
+    public function debug_spendMoney(int $playerId): void
+    {
+        $this->moneyCounter->inc($playerId, -100);
+    }
 }

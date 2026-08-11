@@ -5,12 +5,16 @@
 
 .gch_toy {
   .bga-cards_card-side {
-    border: 2px solid black;
+    border: 2px solid #111;
   }
 }
 
+.gch_deck .gch_toy {
+  background-color: #111;
+}
+
 .gch_toyIcon {
-  border: 1px solid black;
+  border: 1px solid #111;
   border-radius: 6px;
   height: calc(var(--toyHeight) * 0.5);
   width: calc(var(--toyWidth) * 0.5);

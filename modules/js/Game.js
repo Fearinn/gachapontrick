@@ -147,11 +147,21 @@ class State {
                 : null,
         }, true);
     }
-    async notif_scoreToys(notif) {
+    async notif_scoreToys() {
         await this.bga.gameui.wait(1000);
     }
-    async notif_scoreMoney(notif) {
+    async notif_scoreMoney() {
         await this.bga.gameui.wait(1000);
+    }
+    async notif_setPlayerCounter(args) {
+        const { playerId, name, inc } = args;
+        if (name === "money" && inc < 0) {
+            const { animation } = this.game.managers;
+            const panelElement = this.bga.playerPanels.getElement(playerId);
+            panelElement.insertAdjacentHTML("beforeend", `<div id="gch_coin" class="gch_coin"></div>`);
+            await animation.slideFloatingElement(document.getElementById("gch_coin"), panelElement, document.getElementById("gch_machine"));
+            this.bga.sounds.play("coin");
+        }
     }
 }
 
@@ -380,14 +390,14 @@ class Game {
         <div id="gch_main" class="gch_main">
           <div id="gch_boards" class="gch_boards"></div>
           <div id="gch_decks" class="gch_decks">
-            <div id="gch_box" class="gch_box"></div>
+            <div id="gch_machine" class="gch_machine"></div>
             <div id="gch_deck" class="gch_deck"></div>
             <div id="gch_discard" class="gch_discard"></div>
           </div>
         </div>
         <div id="gch_collections" class="gch_collections"></div>
       </div>`);
-        this.bga.gameui.addTooltip("gch_box", _("gachapon machine"), "");
+        this.bga.gameui.addTooltip("gch_machine", _("gachapon machine"), "");
         this.bga.gameui.addTooltip("gch_deck", _("draw pile"), "");
         this.bga.gameui.addTooltip("gch_discard", _("discard pile"), "");
         const { players, round, playerCount, personalDeckCounts } = this.gamedatas;

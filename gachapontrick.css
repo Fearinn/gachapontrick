@@ -5,11 +5,15 @@
 }
 
 .gch_toy .bga-cards_card-side {
-  border: 2px solid black;
+  border: 2px solid #111;
+}
+
+.gch_deck .gch_toy {
+  background-color: #111;
 }
 
 .gch_toyIcon {
-  border: 1px solid black;
+  border: 1px solid #111;
   border-radius: 6px;
   height: calc(var(--toyHeight) * 0.5);
   width: calc(var(--toyWidth) * 0.5);
@@ -105,7 +109,7 @@ h4 {
   gap: 16px;
 }
 
-.gch_box {
+.gch_machine {
   background-image: url("img/box.jpg");
   background-size: cover;
   box-shadow: 0 0 12px 2px black;
@@ -156,4 +160,12 @@ h4 {
   left: 50%;
   transform: translate(-50%, -50%);
   text-shadow: 0 0 1px black, 0 0 2px black, 0 0 3px black;
+}
+
+.gch_coin {
+  background-color: gold;
+  border-radius: 50%;
+  box-shadow: 2px 2px 8px black;
+  height: 30px;
+  width: 30px;
 }

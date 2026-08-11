@@ -38,7 +38,7 @@ export class Game {
         <div id="gch_main" class="gch_main">
           <div id="gch_boards" class="gch_boards"></div>
           <div id="gch_decks" class="gch_decks">
-            <div id="gch_box" class="gch_box"></div>
+            <div id="gch_machine" class="gch_machine"></div>
             <div id="gch_deck" class="gch_deck"></div>
             <div id="gch_discard" class="gch_discard"></div>
           </div>
@@ -47,7 +47,7 @@ export class Game {
       </div>`,
     );
 
-    this.bga.gameui.addTooltip("gch_box", _("gachapon machine"), "");
+    this.bga.gameui.addTooltip("gch_machine", _("gachapon machine"), "");
     this.bga.gameui.addTooltip("gch_deck", _("draw pile"), "");
     this.bga.gameui.addTooltip("gch_discard", _("discard pile"), "");
 
