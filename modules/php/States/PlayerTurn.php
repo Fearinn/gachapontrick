@@ -30,13 +30,14 @@ class PlayerTurn extends GameState
         $this->Toys = new Toys($this->game);
     }
 
-    public function onEnteringState(array $args)
+    public function onEnteringState(int $activePlayerId, array $args)
     {
         if ($args["_no_notify"]) {
             if ($args["isOnlyAlive"]) {
                 return BuyFromHand::class;
             }
 
+            $this->game->setPlayedTrick($activePlayerId, true);
             $this->game->activeNextPlayer();
             return PlayerTurn::class;
         }
@@ -74,6 +75,7 @@ class PlayerTurn extends GameState
             throw new VisibleSystemException(ErrorMessage . "(code 2)");
         }
 
+        $this->game->setPlayedTrick($activePlayerId, true);
         $card = $this->Toys->moveCard($cardId, "board", $activePlayerId);
 
         $this->bga->notify->all(
@@ -86,10 +88,7 @@ class PlayerTurn extends GameState
             ],
         );
 
-        $playerCount = $this->game->getPlayerCount();
-        $cardsPerTrick = $playerCount === 2 ? 4 : $playerCount;
-
-        if ($this->Toys->countCardsInLocation("board") === $cardsPerTrick) {
+        if ($this->game->hasEveryonePlayedTrick()) {
             return ResolveTrick::class;
         }
 

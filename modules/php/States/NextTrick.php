@@ -35,6 +35,7 @@ class NextTrick extends GameState
 
         foreach ($players as $playerId => $player) {
             $this->game->giveExtraTime($playerId);
+            $this->game->setPlayedTrick($playerId, false);
         }
 
         $cards = $this->Toys->moveAllCardsInLocation("board", "discard");

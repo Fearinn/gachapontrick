@@ -151,10 +151,11 @@ class Game extends \Bga\GameFramework\Table
     private function getPlayersData(): array
     {
         $players = $this->getCollectionFromDb("SELECT `player_id` AS `id`, `player_score` AS `score`, 
-        `eliminatedFromRound` FROM `player`");
+        `eliminatedFromRound`, `playedTrick` FROM `player`");
 
         return array_map(function ($player) {
             $player["eliminatedFromRound"] = (int) $player["eliminatedFromRound"];
+            $player["playedTrick"] = (int) $player["playedTrick"];
             return $player;
         }, $players);
     }
@@ -188,7 +189,9 @@ class Game extends \Bga\GameFramework\Table
 
     public function isEliminatedFromRound(int $playerId): bool
     {
-        return !!$this->getUniqueValueFromDB("SELECT `eliminatedFromRound` FROM `player` WHERE `player_id`={$playerId}");
+        $sql = "SELECT `eliminatedFromRound` FROM `player` WHERE `player_id`={$playerId}";
+        $eliminatedFromRound = (int) $this->getUniqueValueFromDB($sql);
+        return !!$eliminatedFromRound;
     }
 
     public function isOnlyAlive(int $playerId): bool
@@ -198,6 +201,27 @@ class Game extends \Bga\GameFramework\Table
 
         return array_all($players, function ($player, $pId) {
             return $this->isEliminatedFromRound($pId);
+        });
+    }
+
+    public function hasPlayedTrick(int $playerId): bool
+    {
+        $sql = "SELECT `playedTrick` FROM `player` WHERE `player_id`={$playerId}";
+        $playedTrick = (int) $this->getUniqueValueFromDB($sql);
+        return !!$playedTrick;
+    }
+
+    public function setPlayedTrick(int $playerId, bool $played): void
+    {
+        $played = $played ? 1 : 0;
+        $this->DbQuery("UPDATE `player` SET `playedTrick`={$played} WHERE `player_id`={$playerId}");
+    }
+
+    public function hasEveryonePlayedTrick(): bool {
+        $players = $this->loadPlayersBasicInfos();
+
+        return array_all($players, function ($player, $playerId) {
+            return $this->hasPlayedTrick($playerId);
         });
     }
 
