@@ -37,7 +37,7 @@ class PlayerTurn extends GameState
                 return BuyFromHand::class;
             }
 
-            $this->game->setPlayedTrick($activePlayerId, true);
+            $this->game->incPlayedTrick($activePlayerId);
             $this->game->activeNextPlayer();
             return PlayerTurn::class;
         }
@@ -75,7 +75,7 @@ class PlayerTurn extends GameState
             throw new VisibleSystemException(ErrorMessage . "(code 2)");
         }
 
-        $this->game->setPlayedTrick($activePlayerId, true);
+        $this->game->incPlayedTrick($activePlayerId);
         $card = $this->Toys->moveCard($cardId, "board", $activePlayerId);
 
         $this->bga->notify->all(

@@ -208,22 +208,33 @@ class Game extends \Bga\GameFramework\Table
     {
         $sql = "SELECT `playedTrick` FROM `player` WHERE `player_id`={$playerId}";
         $playedTrick = (int) $this->getUniqueValueFromDB($sql);
-        return !!$playedTrick;
+
+        if ($this->getPlayerCount() === 2) {
+            return $playedTrick === 2;
+        }
+
+        return $playedTrick > 0;
     }
 
-    public function setPlayedTrick(int $playerId, bool $played): void
+    public function hasEveryonePlayedTrick(): bool
     {
-        $played = $played ? 1 : 0;
-        $this->DbQuery("UPDATE `player` SET `playedTrick`={$played} WHERE `player_id`={$playerId}");
-    }
-
-    public function hasEveryonePlayedTrick(): bool {
         $players = $this->loadPlayersBasicInfos();
 
         return array_all($players, function ($player, $playerId) {
             return $this->hasPlayedTrick($playerId);
         });
     }
+
+    public function resetPlayedTrick(int $playerId): void
+    {
+        $this->DbQuery("UPDATE `player` SET `playedTrick`=0 WHERE `player_id`={$playerId}");
+    }
+
+    public function incPlayedTrick(int $playerId): void
+    {
+        $this->DbQuery("UPDATE `player` SET `playedTrick`=`playedTrick`+1 WHERE `player_id`={$playerId}");
+    }
+
 
     public function debug_goToState(int $state): void
     {

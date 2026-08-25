@@ -35,7 +35,7 @@ class NextTrick extends GameState
 
         foreach ($players as $playerId => $player) {
             $this->game->giveExtraTime($playerId);
-            $this->game->setPlayedTrick($playerId, false);
+            $this->game->resetPlayedTrick($playerId);
         }
 
         $cards = $this->Toys->moveAllCardsInLocation("board", "discard");
@@ -48,10 +48,9 @@ class NextTrick extends GameState
             ]
         );
 
-        if (
-            $this->game->trickCounter->get() %
-            $this->game->getTricksPerRound() === 0
-        ) {
+        $trickCount = $this->game->trickCounter->get();
+
+        if ($trickCount % $this->game->getTricksPerRound() === 0) {
             return NextRound::class;
         }
 
