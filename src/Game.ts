@@ -13,6 +13,10 @@ import { State } from "./States/State";
 
 export class Game {
   public readonly bga: Bga<GachaPlayer, GachaGamedatas>;
+  private _registeredCustomTooltips: Record<string, string>;
+  private _attachedCustomTooltips: Record<string, string>;
+  private _isLoadingLogsComplete: boolean;
+
   public gamedatas: GachaGamedatas;
   public managers: Managers;
   public stocks: Stocks;
@@ -20,9 +24,23 @@ export class Game {
 
   constructor(bga: Bga<GachaPlayer, GachaGamedatas>) {
     this.bga = bga;
+    this._registeredCustomTooltips = {};
+    this._attachedCustomTooltips = {};
+    this._isLoadingLogsComplete = false;
   }
 
   public setup(gamedatas: GachaGamedatas) {
+    const originalSetLoader = this.bga.gameui.setLoader.bind(this.bga.gameui);
+
+    this.bga.gameui.setLoader = (imgProgress, logProgress) => {
+      originalSetLoader(imgProgress, logProgress);
+
+      if (!this._isLoadingLogsComplete && logProgress >= 100) {
+        this._isLoadingLogsComplete = true;
+        this.onLoadingLogsComplete();
+      }
+    };
+
     this.gamedatas = gamedatas;
     this.stocks = {};
 
@@ -253,10 +271,16 @@ export class Game {
   ): { log: string; args: Record<string, any> } {
     try {
       Object.keys(args).forEach((key) => {
-        if (key === "cardIcon" && args.card) {
+        if (key === "cardName" && args.card) {
           const { type_arg: toyId } = args.card as ToyCard;
+
           const backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_${toyId}.jpg`)})`;
-          args.cardIcon = `<div class="gch_toyIcon gch_cardIcon gch_card" style="background-image: ${backgroundImage};"></div>`;
+          const tooltip = `<div class="gch_toyIcon gch_card" style="background-image: ${backgroundImage};"></div>`;
+
+          const uid = crypto.randomUUID();
+          args.cardName = `<span id="gch_${uid}" class="gch_tooltipAnchor">${_(args.cardName)}<span>`;
+
+          this.registerCustomTooltip(`gch_${uid}`, tooltip);
         }
       });
     } catch (error) {
@@ -264,6 +288,26 @@ export class Game {
     }
 
     return { log, args };
+  }
+
+  public onLoadingLogsComplete(): void {
+    this.attachRegisteredTooltips();
+  }
+
+  private registerCustomTooltip(id: string, html: string) {
+    this._registeredCustomTooltips[id] = html;
+    return id;
+  }
+
+  public attachRegisteredTooltips() {
+    for (const id in this._registeredCustomTooltips) {
+      let tooltip = this._registeredCustomTooltips[id];
+
+      this.bga.gameui.addTooltipHtml(id, tooltip, 1000);
+      this._attachedCustomTooltips[id] = tooltip;
+    }
+
+    this._registeredCustomTooltips = {};
   }
 }
 

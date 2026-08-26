@@ -78,11 +78,11 @@ class BuyCards extends GameState
 
         $this->bga->notify->all(
             "buyCard",
-            clienttranslate('${player_name} buys a card ${cardIcon}'),
+            clienttranslate('${player_name} buys a ${cardName}'),
             [
                 "playerId" => $activePlayerId,
                 "card" => $card,
-                "cardIcon" => "",
+                "cardName" => clienttranslate('card'),
             ]
         );
 
@@ -100,11 +100,11 @@ class BuyCards extends GameState
 
         $this->bga->notify->all(
             "drawCard",
-            clienttranslate('${player_name} buys the top card of the pile ${cardIcon}'),
+            clienttranslate('${player_name} buys the top card of the pile '),
             [
                 "playerId" => $activePlayerId,
                 "card" => $card,
-                "cardIcon" => "",
+                "cardName" => clienttranslate('card'),
             ]
         );
 

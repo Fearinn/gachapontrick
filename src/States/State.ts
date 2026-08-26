@@ -11,7 +11,9 @@ export class State<T = Record<string, any>> {
     this.bga = this.game.bga;
   }
 
-  protected onEnteringState(args: T, isCurrentPlayerActive: boolean): void {}
+  protected onEnteringState(args: T, isCurrentPlayerActive: boolean): void {
+    this.game.attachRegisteredTooltips();
+  }
 
   protected onPlayerActivationChange(
     args: T,

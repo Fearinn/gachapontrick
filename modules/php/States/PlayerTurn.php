@@ -80,11 +80,11 @@ class PlayerTurn extends GameState
 
         $this->bga->notify->all(
             "playCard",
-            clienttranslate('${player_name} plays a card ${cardIcon}'),
+            clienttranslate('${player_name} plays a ${cardName}'),
             [
                 "playerId" => $activePlayerId,
                 "card" => $card,
-                "cardIcon" => "",
+                "cardName" => clienttranslate('card'),
             ],
         );
 

@@ -15,10 +15,9 @@
 
 .gch_toyIcon {
   border: 1px solid #111;
-  border-radius: 6px;
-  height: calc(var(--toyHeight) * 0.5);
-  width: calc(var(--toyWidth) * 0.5);
-  margin: 4px auto 0 auto;
+  border-radius: 12px;
+  height: var(--toyHeight);
+  width: var(--toyWidth);
 }
 
 .gch_boards {

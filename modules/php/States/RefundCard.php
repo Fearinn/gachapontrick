@@ -42,11 +42,11 @@ class RefundCard extends GameState
 
         $this->bga->notify->all(
             "refundCard",
-            clienttranslate('${player_name} refunds a card ${cardIcon}'),
+            clienttranslate('${player_name} refunds a ${cardName}'),
             [
                 "playerId" => $activePlayerId,
                 "card" => $card,
-                "cardIcon" => "",
+                "cardName" => clienttranslate('card'),
             ]
         );
 

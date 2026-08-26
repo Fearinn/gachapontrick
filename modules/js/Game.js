@@ -96,7 +96,9 @@ class State {
         this.game = game;
         this.bga = this.game.bga;
     }
-    onEnteringState(args, isCurrentPlayerActive) { }
+    onEnteringState(args, isCurrentPlayerActive) {
+        this.game.attachRegisteredTooltips();
+    }
     onPlayerActivationChange(args, isCurrentPlayerActive) { }
     onLeavingState(args, isCurrentPlayerActive) {
         this.game.disableAllStocks();
@@ -382,8 +384,19 @@ class BuyFromHand extends State {
 class Game {
     constructor(bga) {
         this.bga = bga;
+        this._registeredCustomTooltips = {};
+        this._attachedCustomTooltips = {};
+        this._isLoadingLogsComplete = false;
     }
     setup(gamedatas) {
+        const originalSetLoader = this.bga.gameui.setLoader.bind(this.bga.gameui);
+        this.bga.gameui.setLoader = (imgProgress, logProgress) => {
+            originalSetLoader(imgProgress, logProgress);
+            if (!this._isLoadingLogsComplete && logProgress >= 100) {
+                this._isLoadingLogsComplete = true;
+                this.onLoadingLogsComplete();
+            }
+        };
         this.gamedatas = gamedatas;
         this.stocks = {};
         this.bga.gameArea.getElement().insertAdjacentHTML("beforeend", `<div id="gch_gameArea" class="gch_gameArea">
@@ -551,10 +564,13 @@ class Game {
     bgaFormatText(log, args) {
         try {
             Object.keys(args).forEach((key) => {
-                if (key === "cardIcon" && args.card) {
+                if (key === "cardName" && args.card) {
                     const { type_arg: toyId } = args.card;
                     const backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_${toyId}.jpg`)})`;
-                    args.cardIcon = `<div class="gch_toyIcon gch_cardIcon gch_card" style="background-image: ${backgroundImage};"></div>`;
+                    const tooltip = `<div class="gch_toyIcon gch_card" style="background-image: ${backgroundImage};"></div>`;
+                    const uid = crypto.randomUUID();
+                    args.cardName = `<span id="gch_${uid}" class="gch_tooltipAnchor">${_(args.cardName)}<span>`;
+                    this.registerCustomTooltip(`gch_${uid}`, tooltip);
                 }
             });
         }
@@ -562,6 +578,21 @@ class Game {
             console.error(error);
         }
         return { log, args };
+    }
+    onLoadingLogsComplete() {
+        this.attachRegisteredTooltips();
+    }
+    registerCustomTooltip(id, html) {
+        this._registeredCustomTooltips[id] = html;
+        return id;
+    }
+    attachRegisteredTooltips() {
+        for (const id in this._registeredCustomTooltips) {
+            let tooltip = this._registeredCustomTooltips[id];
+            this.bga.gameui.addTooltipHtml(id, tooltip, 1000);
+            this._attachedCustomTooltips[id] = tooltip;
+        }
+        this._registeredCustomTooltips = {};
     }
 }
 
