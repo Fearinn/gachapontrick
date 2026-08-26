@@ -27,9 +27,15 @@ export class PlayerTurn extends State {
         return;
       }
 
-      this.bga.statusBar.addActionButton(_("confirm"), () => {
-        this.bga.actions.performAction("actPlayCard", { cardId: card.id });
-      });
+      this.bga.statusBar.addActionButton(
+        _("confirm"),
+        () => {
+          this.bga.actions.performAction("actPlayCard", { cardId: card.id });
+        },
+        {
+          autoclick: true,
+        },
+      );
     };
   }
 

@@ -194,6 +194,8 @@ class BuyCards extends State {
                 this.game.unselectAllStocks([board]);
                 this.bga.statusBar.addActionButton(_("buy"), () => {
                     this.bga.actions.performAction("actBuyCard", { cardId: card.id });
+                }, {
+                    autoclick: true,
                 });
             };
         });
@@ -256,6 +258,8 @@ class PlayerTurn extends State {
             }
             this.bga.statusBar.addActionButton(_("confirm"), () => {
                 this.bga.actions.performAction("actPlayCard", { cardId: card.id });
+            }, {
+                autoclick: true,
             });
         };
     }
@@ -348,6 +352,8 @@ class BuyFromHand extends State {
             this.game.unselectAllStocks([hand]);
             this.bga.statusBar.addActionButton(_("buy"), () => {
                 this.bga.actions.performAction("actBuyCard", { cardId: card.id });
+            }, {
+                autoclick: true,
             });
         };
         if (canDrawCard) {

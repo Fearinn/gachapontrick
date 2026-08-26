@@ -30,9 +30,15 @@ export class BuyFromHand extends State {
 
       this.game.unselectAllStocks([hand]);
 
-      this.bga.statusBar.addActionButton(_("buy"), () => {
-        this.bga.actions.performAction("actBuyCard", { cardId: card.id });
-      });
+      this.bga.statusBar.addActionButton(
+        _("buy"),
+        () => {
+          this.bga.actions.performAction("actBuyCard", { cardId: card.id });
+        },
+        {
+          autoclick: true,
+        },
+      );
     };
 
     if (canDrawCard) {
