@@ -95,7 +95,17 @@ export class Toys extends Cards {
             autoPlace: ({ location, location_arg }) => {
               return location === "collection" && location_arg === playerId;
             },
-            sort: BgaCards.sort("type"),
+            sort: (a, b) => {
+              if (a.type === "refund") {
+                return 1;
+              }
+
+              if (b.type === "refund") {
+                return -1;
+              }
+              
+              return a.type.localeCompare(b.type);
+            },
           },
         ),
       };
