@@ -56,6 +56,10 @@ class NextRound extends GameState
             return EndScore::class;
         }
 
+        foreach ($players as $playerId => $player) {
+            $this->game->moneyCounter->set($playerId, count($players) === 2 ? 8000 : 5000);
+        }
+
         $this->game->roundCounter->inc(
             1,
             new NotificationMessage(clienttranslate('A new round (${value}/3) starts'))
