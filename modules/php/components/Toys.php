@@ -41,7 +41,7 @@ class Toys extends Cards
             $this->pickCardsForLocation($cardNbr, "deck", "hand", $playerId);
 
             if ($playerCount === 2) {
-                $this->pickCardsForLocation(10, "deck", "personalDeck_{$playerId}", $playerId);
+                $this->pickCardsForLocation(10, "deck", "personalDeck_{$playerId}");
                 $this->deck->shuffle("personalDeck_{$playerId}");
             }
         }
@@ -177,12 +177,8 @@ class Toys extends Cards
         $this->deck->shuffle("deck");
 
         foreach ($players as $playerId => $player) {
-            $cards = $this->pickCardsForLocation(
-                count($players) === 3 ? 12 : 10,
-                "deck",
-                "hand",
-                $playerId
-            );
+            $handCount = count($players) === 3 ? 12 : 10;
+            $cards = $this->pickCardsForLocation($handCount, "deck", "hand", $playerId);
 
             $this->bga->notify->player(
                 $playerId,
@@ -192,6 +188,11 @@ class Toys extends Cards
                     "cards" => $cards,
                 ]
             );
+
+            if (count($players) === 2) {
+                $this->pickCardsForLocation(10, "deck", "personalDeck_{$playerId}");
+                $this->deck->shuffle("personalDeck_{$playerId}");
+            }
         }
 
         $this->moveRefund("deck");
