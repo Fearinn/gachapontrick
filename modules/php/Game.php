@@ -89,8 +89,8 @@ class Game extends \Bga\GameFramework\Table
 
     public function upgradeTableDb($fromVersion): void
     {
-        if ($fromVersion <= 2608300117) {
-            $sql = "ALTER TABLE DBPREFIX_toys ADD `trickOrder` tinyint unsigned NOT NULL DEFAULT 0";
+        if ($fromVersion <= 2608300221) {
+            $sql = "ALTER TABLE DBPREFIX_toy ADD `trickOrder` tinyint unsigned DEFAULT 0 NOT NULL";
             $this->applyDbUpgradeToAllDB($sql);
         }
     }
