@@ -87,7 +87,13 @@ class Game extends \Bga\GameFramework\Table
         return floor($progression);
     }
 
-    public function upgradeTableDb($from_version) {}
+    public function upgradeTableDb($fromVersion): void
+    {
+        if ($fromVersion <= 2608300117) {
+            $sql = "ALTER TABLE DBPREFIX_toys ADD `trickOrder` tinyint unsigned NOT NULL DEFAULT 0";
+            $this->applyDbUpgradeToAllDB($sql);
+        }
+    }
 
     protected function getAllDatas(int $currentPlayerId): array
     {

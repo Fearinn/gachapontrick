@@ -280,8 +280,12 @@ class PlayerTurn extends State {
         super.restoreButtons(args);
     }
     async notif_playCard(notif) {
-        const { card } = notif;
-        await this.game.managers.toys.placeCard(card);
+        const { playerId, card } = notif;
+        const { toys } = this.game.stocks;
+        const { board } = toys.byPlayer[playerId];
+        await board.addCard(card, {
+            fromElement: this.bga.playerPanels.getElement(playerId),
+        });
     }
 }
 

@@ -14,6 +14,9 @@ class Toys extends Cards
     public function __construct(Game $game)
     {
         parent::__construct($game, $game->toyCards, "toy");
+        $this->cardFields .= ", `trickOrder`";
+
+
         $this->TOYS = $this->game->TOYS;
         $this->REFUND = $this->game->REFUND;
     }
@@ -59,6 +62,13 @@ class Toys extends Cards
         $this->deck->shuffle("deck");
     }
 
+    #[Override]
+    protected function castCard(?array &$card): void
+    {
+        parent::castCard($card);
+        $card["trickOrder"] = isset($card["trickOrder"]) ? (int) $card["trickOrder"] : null;
+    }
+
     public function getTOY(array $card): array
     {
         $toyId = (int) $card["type_arg"];
@@ -86,6 +96,25 @@ class Toys extends Cards
         }
 
         return array_values($cards);
+    }
+
+    public function playCard(int $playerId, int $cardId): void
+    {
+        $card = $this->moveCard($cardId, "board", $playerId);
+        $trickOrder = $this->countCardsInLocation("board");
+
+        $sql = "UPDATE `{$this->dbTable}` SET `trickOrder`={$trickOrder} WHERE `card_id`={$cardId}";
+        $this->game->DbQuery($sql);
+
+        $this->bga->notify->all(
+            "playCard",
+            clienttranslate('${player_name} plays a ${cardName}'),
+            [
+                "playerId" => $playerId,
+                "card" => $card,
+                "cardName" => clienttranslate('card'),
+            ],
+        );
     }
 
     public function getPlayedSuits(): array

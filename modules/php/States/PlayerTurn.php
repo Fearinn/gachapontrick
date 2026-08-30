@@ -76,17 +76,7 @@ class PlayerTurn extends GameState
         }
 
         $this->game->incPlayedTrick($activePlayerId);
-        $card = $this->Toys->moveCard($cardId, "board", $activePlayerId);
-
-        $this->bga->notify->all(
-            "playCard",
-            clienttranslate('${player_name} plays a ${cardName}'),
-            [
-                "playerId" => $activePlayerId,
-                "card" => $card,
-                "cardName" => clienttranslate('card'),
-            ],
-        );
+        $this->Toys->playCard($activePlayerId, $cardId);
 
         if ($this->game->hasEveryonePlayedTrick()) {
             return ResolveTrick::class;

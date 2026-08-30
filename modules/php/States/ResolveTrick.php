@@ -6,6 +6,7 @@ namespace Bga\Games\GachaponTrick\States;
 
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
+use Bga\GameFramework\UserException;
 use Bga\Games\GachaponTrick\components\Toys;
 use Bga\Games\GachaponTrick\Game;
 
@@ -43,7 +44,7 @@ class ResolveTrick extends GameState
 
         $this->bga->playerStats->inc(sTricksWon, 1, $playerId);
         $this->gamestate->changeActivePlayer($playerId);
-        
+
         return BuyCards::class;
     }
 
@@ -67,10 +68,14 @@ class ResolveTrick extends GameState
     private function getTrickWinnerId(): int
     {
         $mostPlayedSuits = $this->getMostPlayedSuits();
-        $board = $this->Toys->getCardsInLocation("board");
+        $cards = $this->Toys->getCardsInLocation("board");
+
+        usort($cards, function ($a, $b) {
+            return $a["trickOrder"] <=> $b["trickOrder"];
+        });
 
         $suitCards = array_filter(
-            $board,
+            $cards,
             function ($card) use ($mostPlayedSuits) {
                 $TOY = $this->Toys->getTOY($card);
                 $suit = (int) $TOY["suit"];
