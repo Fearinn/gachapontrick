@@ -86,6 +86,9 @@ class NextTrick extends GameState
             );
         }
 
+        $playerId = $this->game->globals->get(gTrickLeader, reset($players));
+        $this->gamestate->changeActivePlayer($playerId);
+
         $this->bga->notify->all(
             "message",
             clienttranslate('A new trick starts'),

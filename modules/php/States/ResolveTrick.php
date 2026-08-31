@@ -42,6 +42,7 @@ class ResolveTrick extends GameState
         );
 
         $this->bga->playerStats->inc(sTricksWon, 1, $playerId);
+        $this->gamestate->changeActivePlayer($playerId);
 
         if ($this->game->getPlayerCount() === 2) {
             $prevLeaderId = $this->game->globals->get(gTrickLeader, $playerId);
@@ -49,8 +50,6 @@ class ResolveTrick extends GameState
         }
 
         $this->bga->globals->set(gTrickLeader, $playerId);
-        $this->gamestate->changeActivePlayer($playerId);
-
         return BuyCards::class;
     }
 
