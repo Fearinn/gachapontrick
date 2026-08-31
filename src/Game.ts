@@ -47,11 +47,11 @@ export class Game {
     this.bga.gameArea.getElement().insertAdjacentHTML(
       "beforeend",
       `<div id="gch_gameArea" class="gch_gameArea">
-        <div id="gch_roundWrap" class="gch_roundWrap">
+        <h2 id="gch_roundWrap" class="gch_roundWrap">
           ${this.bga.gameui.format_string(_("Round ${round}/3"), {
             round: `<span id="gch_roundCounter"></span>`,
           })}
-        </div>
+        </h2>
         <div id="gch_hand" class="gch_hand"></div>
         <div id="gch_main" class="gch_main">
           <div id="gch_boards" class="gch_boards"></div>

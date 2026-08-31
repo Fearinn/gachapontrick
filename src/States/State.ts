@@ -74,11 +74,26 @@ export class State<T = Record<string, any>> {
     await this.bga.gameui.wait(1000);
   }
 
-  public async notif_newHand(notif: { cards: ToyCard[] }): Promise<void> {
-    const { cards } = notif;
-    const { hand, deck } = this.game.stocks.toys;
+  public async notif_newHand(notif: {
+    cards: ToyCard[];
+    deckCount: number;
+    personalDeckCount: number;
+  }): Promise<void> {
+    const { cards, deckCount, personalDeckCount } = notif;
+    const { hand, deck, byPlayer } = this.game.stocks.toys;
 
-    await hand.addCards(cards, { fromStock: deck });
+    await deck.setCardNumber(deckCount);
+    
+    await hand.addCards(cards, {
+      fromElement: document.getElementById("gch_deck"),
+    });
+
+    if (personalDeckCount > 0) {
+      this.game.keysToNumbers(byPlayer).forEach((playerId) => {
+        const { personalDeck } = this.game.counters[playerId];
+        personalDeck.setValue(personalDeckCount);
+      });
+    }
   }
 
   public async notif_eliminateFromRound(notif: {
