@@ -6,7 +6,6 @@ namespace Bga\Games\GachaponTrick\States;
 
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
-use Bga\GameFramework\UserException;
 use Bga\Games\GachaponTrick\components\Toys;
 use Bga\Games\GachaponTrick\Game;
 
@@ -43,6 +42,13 @@ class ResolveTrick extends GameState
         );
 
         $this->bga->playerStats->inc(sTricksWon, 1, $playerId);
+
+        if ($this->game->getPlayerCount() === 2) {
+            $prevLeaderId = $this->game->globals->get(gTrickLeader, $playerId);
+            $playerId = $this->game->getPlayerAfter($prevLeaderId);
+        }
+
+        $this->bga->globals->set(gTrickLeader, $playerId);
         $this->gamestate->changeActivePlayer($playerId);
 
         return BuyCards::class;

@@ -147,24 +147,17 @@ class NextRound extends GameState
 
     public function defineNewLeader(array $scores): void
     {
-        if ($this->game->getPlayerCount() === 2) {
-            $prevPlayerId = $this->bga->globals->get(gRoundLeader);
-            $playerId = $this->game->getPlayerAfter($prevPlayerId);
-        } else {
-            $maxScore = max($scores);
-            $leaders = [];
+        $maxScore = max($scores);
+        $leaders = [];
 
-            foreach ($scores as $playerId => $score) {
-                if ($score === $maxScore) {
-                    $leaders[] = $playerId;
-                }
+        foreach ($scores as $playerId => $score) {
+            if ($score === $maxScore) {
+                $leaders[] = $playerId;
             }
-
-            shuffle($leaders);
-            $playerId = reset($leaders);
         }
 
-        $this->bga->globals->set(gRoundLeader, $playerId);
+        shuffle($leaders);
+        $playerId = reset($leaders);
 
         $this->bga->notify->all(
             "message",
@@ -174,6 +167,7 @@ class NextRound extends GameState
             ]
         );
 
+        $this->game->globals->set(gTrickLeader, $playerId);
         $this->gamestate->changeActivePlayer($playerId);
     }
 }
