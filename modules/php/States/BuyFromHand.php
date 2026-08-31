@@ -22,8 +22,8 @@ class BuyFromHand extends GameState
             $game,
             id: 16,
             type: StateType::ACTIVE_PLAYER,
-            description: clienttranslate('${actplayer} may buy cards from his hand'),
-            descriptionMyTurn: clienttranslate('${you} may buy cards from your hand'),
+            description: clienttranslate('${actplayer} may buy cards from his hand or the pile'),
+            descriptionMyTurn: clienttranslate('${you} may buy cards from your hand or the pile'),
         );
 
         $this->Toys = new Toys($this->game);
@@ -44,6 +44,7 @@ class BuyFromHand extends GameState
         return [
             "buyableCards" => $buyableCards,
             "canDrawCard" => $canDrawCard,
+            "mustBuy" => false,
             "_no_notify" => !$buyableCards && !$canDrawCard,
         ];
     }

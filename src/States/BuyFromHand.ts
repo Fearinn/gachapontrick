@@ -66,6 +66,14 @@ export class BuyFromHand extends State {
 
   protected restoreButtons(args: Args): void {
     super.restoreButtons(args);
+
+    this.bga.statusBar.addActionButton(
+      _("pass"),
+      () => {
+        this.bga.actions.performAction("actFinish");
+      },
+      { color: "secondary" },
+    );
   }
 }
 
