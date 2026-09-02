@@ -60,10 +60,8 @@ class NextRound extends GameState
             $this->game->moneyCounter->set($playerId, count($players) === 2 ? 8000 : 5000);
         }
 
-        $this->game->roundCounter->inc(
-            1,
-            new NotificationMessage(clienttranslate('A new round (${value}/3) starts'))
-        );
+        $this->game->trickCounter->set(1);
+        $this->game->roundCounter->inc(1, new NotificationMessage(clienttranslate('A new round (${value}/3) starts')));
 
         return PlayerTurn::class;
     }

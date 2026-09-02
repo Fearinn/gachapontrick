@@ -30,7 +30,6 @@ class ResolveTrick extends GameState
 
     public function onEnteringState(): string
     {
-        $this->game->trickCounter->inc(1);
         $playerId = $this->getTrickWinnerId();
 
         $this->bga->notify->all(

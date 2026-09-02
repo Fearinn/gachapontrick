@@ -52,7 +52,7 @@ class Game extends \Bga\GameFramework\Table
         $this->toyCards = $this->bga->deckFactory->createDeck("toy");
         $this->moneyCounter = $this->bga->counterFactory->createPlayerCounter("money", strict: true);
         $this->roundCounter = $this->bga->counterFactory->createTableCounter("round", min: 1, max: 3);
-        $this->trickCounter = $this->bga->counterFactory->createTableCounter("trick", min: 1, max: 36);
+        $this->trickCounter = $this->bga->counterFactory->createTableCounter("trick", min: 1, max: 12);
 
         $this->notify->addDecorator(function (string $message, array $args): array {
             if (isset($args["playerId"])) {
