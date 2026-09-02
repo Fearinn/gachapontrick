@@ -172,6 +172,7 @@ export class Game {
       zoom: new BgaZoom.Manager({
         element: document.getElementById("gch_gameArea"),
         localStorageZoomKey: "bga-zoom_gachapontrick",
+        defaultZoom: window.innerWidth <= 400 ? 0.5 : 1,
       }),
     };
 
