@@ -40,10 +40,7 @@ class BuyCards extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $playerCount = $this->game->getPlayerCount();
-
-        $maxCards = $playerCount === 2 ? 4 : $playerCount;
-        $mustBuy = $this->Toys->countCardsInLocation("board") === $maxCards;
+        $mustBuy = $this->game->globals->get(gMustBuy, true);
 
         $buyableCards = $this->Toys->getBuyableCards($activePlayerId);
         $canDrawCard = !$mustBuy && $this->game->moneyCounter->get($activePlayerId) >= 500
@@ -74,6 +71,7 @@ class BuyCards extends GameState
         $TOY = $this->Toys->getTOY($card);
         $value = (int) $TOY["value"];
 
+        $this->game->globals->set(gMustBuy, false);
         $this->game->moneyCounter->inc($activePlayerId, -$value);
         $this->bga->playerStats->inc(sMoneySpent, $value, $activePlayerId);
 
@@ -97,9 +95,9 @@ class BuyCards extends GameState
             throw new VisibleSystemException(ErrorMessage . "(code 4)");
         }
 
-        $value = 500;
-        $this->game->moneyCounter->inc($activePlayerId, -$value);
-        $this->bga->playerStats->inc(sMoneySpent, $value, $activePlayerId);
+        $this->game->moneyCounter->inc($activePlayerId, -500);
+        $this->bga->playerStats->inc(sMoneySpent, 500, $activePlayerId);
+        $this->game->globals->set(gMustBuy, false);
 
         $card = $this->Toys->pickCardForLocation("deck", "collection", $activePlayerId);
 

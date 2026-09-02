@@ -29,6 +29,7 @@ use Bga\Games\GachaponTrick\States\PlayerTurn;
 
 define("ErrorMessage", "Unexpected error. Please open a bug report ");
 define("gTrickLeader", "gTrickLeader");
+define("gMustBuy", "gMustBuy");
 define("sTricksWon", "sTricksWon");
 define("sMoneySpent", "sMoneySpent");
 define("sEliminations", "sEliminations");
@@ -150,6 +151,7 @@ class Game extends \Bga\GameFramework\Table
 
         $playerId = $this->activeNextPlayer();
         $this->globals->set(gTrickLeader, $playerId);
+        $this->globals->set(gMustBuy, true);
 
         return PlayerTurn::class;
     }
