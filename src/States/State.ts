@@ -149,7 +149,7 @@ export class State<T = Record<string, any>> {
         document.getElementById("gch_machine"),
       );
 
-      coinElement.remove();
+      coinElement?.remove();
       this.bga.sounds.play("coin");
     }
   }

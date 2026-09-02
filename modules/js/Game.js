@@ -180,7 +180,7 @@ class State {
             panelElement.insertAdjacentHTML("beforeend", `<div id="gch_coin" class="gch_coin"></div>`);
             const coinElement = document.getElementById("gch_coin");
             await animation.slideFloatingElement(coinElement, panelElement, document.getElementById("gch_machine"));
-            coinElement.remove();
+            coinElement?.remove();
             this.bga.sounds.play("coin");
         }
     }
