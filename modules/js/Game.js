@@ -178,7 +178,9 @@ class State {
             const { animation } = this.game.managers;
             const panelElement = this.bga.playerPanels.getElement(playerId);
             panelElement.insertAdjacentHTML("beforeend", `<div id="gch_coin" class="gch_coin"></div>`);
-            await animation.slideFloatingElement(document.getElementById("gch_coin"), panelElement, document.getElementById("gch_machine"));
+            const coinElement = document.getElementById("gch_coin");
+            await animation.slideFloatingElement(coinElement, panelElement, document.getElementById("gch_machine"));
+            coinElement.remove();
             this.bga.sounds.play("coin");
         }
     }

@@ -83,7 +83,7 @@ export class State<T = Record<string, any>> {
     const { hand, deck, byPlayer } = this.game.stocks.toys;
 
     await deck.setCardNumber(deckCount);
-    
+
     await hand.addCards(cards, {
       fromElement: document.getElementById("gch_deck"),
     });
@@ -141,12 +141,15 @@ export class State<T = Record<string, any>> {
         `<div id="gch_coin" class="gch_coin"></div>`,
       );
 
+      const coinElement = document.getElementById("gch_coin");
+
       await animation.slideFloatingElement(
-        document.getElementById("gch_coin"),
+        coinElement,
         panelElement,
         document.getElementById("gch_machine"),
       );
 
+      coinElement.remove();
       this.bga.sounds.play("coin");
     }
   }
