@@ -39,7 +39,8 @@ class BuyFromHand extends GameState
     public function getArgs(int $activePlayerId): array
     {
         $buyableCards = $this->Toys->getBuyableCards($activePlayerId, "hand");
-        $canDrawCard = $this->game->moneyCounter->get($activePlayerId) >= 500;
+        $canDrawCard = $this->game->moneyCounter->get($activePlayerId) >= 500
+            && $this->Toys->countCardsInLocation("deck") > 0;
 
         return [
             "buyableCards" => $buyableCards,

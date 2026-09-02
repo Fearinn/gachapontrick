@@ -46,7 +46,8 @@ class BuyCards extends GameState
         $mustBuy = $this->Toys->countCardsInLocation("board") === $maxCards;
 
         $buyableCards = $this->Toys->getBuyableCards($activePlayerId);
-        $canDrawCard = !$mustBuy && $this->game->moneyCounter->get($activePlayerId) >= 500;
+        $canDrawCard = !$mustBuy && $this->game->moneyCounter->get($activePlayerId) >= 500
+            && $this->Toys->countCardsInLocation("deck") > 0;
 
         return [
             "mustBuy" => $mustBuy,
@@ -92,6 +93,10 @@ class BuyCards extends GameState
     #[PossibleAction]
     public function actDrawCard(int $activePlayerId, array $args): string
     {
+        if (!$args["canDrawCard"]) {
+            throw new VisibleSystemException(ErrorMessage . "(code 4)");
+        }
+
         $value = 500;
         $this->game->moneyCounter->inc($activePlayerId, -$value);
         $this->bga->playerStats->inc(sMoneySpent, $value, $activePlayerId);
