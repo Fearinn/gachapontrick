@@ -76,7 +76,7 @@ class ResolveTrick extends GameState
         $cards = $this->Toys->getCardsInLocation("board");
 
         usort($cards, function ($a, $b) {
-            return $a["trickOrder"] <=> $b["trickOrder"];
+            return $b["trickOrder"] <=> $a["trickOrder"];
         });
 
         $suitCards = array_filter(
@@ -94,13 +94,14 @@ class ResolveTrick extends GameState
         foreach ($suitCards as $card) {
             $playerId = (int) $card["location_arg"];
 
+            if (!$this->Toys->getBuyableCards($playerId)) {
+                continue;
+            }
+
             $TOY = $this->Toys->getTOY($card);
             $value = (int) $TOY["value"];
 
-            if (
-                $value >= $maxValue &&
-                $this->Toys->getBuyableCards($playerId)
-            ) {
+            if ($value > $maxValue) {
                 $winnerId = $playerId;
                 $maxValue = $value;
             }
