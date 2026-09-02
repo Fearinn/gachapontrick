@@ -73,7 +73,7 @@ class NextTrick extends GameState
 
             $this->bga->notify->all(
                 "drawPersonal",
-                clienttranslate('${player_name} draw ${nbr} card(s) from his personal pile'),
+                clienttranslate('${player_name} draws ${nbr} card(s) from his personal pile'),
                 [
                     "playerId" => $playerId,
                     "nbr" => count($cards),
