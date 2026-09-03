@@ -48,7 +48,7 @@ class NextTrick extends GameState
             ]
         );
 
-        if ($this->game->trickCounter->get() % $this->game->getTricksPerRound() === 0) {
+        if ($this->game->trickCounter->get() % $this->game->getMaxTricks() === 0) {
             return NextRound::class;
         }
 

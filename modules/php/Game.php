@@ -82,7 +82,7 @@ class Game extends \Bga\GameFramework\Table
     public function getGameProgression()
     {
         $trick = $this->trickCounter->get();
-        $maxTricks = $this->getTricksPerRound() * 3;
+        $maxTricks = $this->getMaxTricks() * 3;
 
         $progression = 99 / $maxTricks * ($trick - 1);
         return floor($progression);
@@ -93,6 +93,17 @@ class Game extends \Bga\GameFramework\Table
         if ($fromVersion <= 2608300221) {
             $sql = "ALTER TABLE DBPREFIX_toy ADD `trickOrder` tinyint unsigned DEFAULT 0 NOT NULL";
             $this->applyDbUpgradeToAllDB($sql);
+        }
+
+        if ($fromVersion <= 2609021730) {
+            $trick = $this->trickCounter->get();
+            $maxTricks = $this->getMaxTricks();
+
+            if ($trick > $maxTricks) {
+                $trick = $trick % $maxTricks;
+            }
+
+            $this->trickCounter->set($trick);
         }
     }
 
@@ -168,7 +179,7 @@ class Game extends \Bga\GameFramework\Table
         }, $players);
     }
 
-    public function getTricksPerRound(): int
+    public function getMaxTricks(): int
     {
         return $this->getPlayerCount() === 3 ? 12 : 10;
     }
