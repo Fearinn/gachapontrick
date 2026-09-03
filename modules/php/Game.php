@@ -179,6 +179,12 @@ class Game extends \Bga\GameFramework\Table
         }, $players);
     }
 
+    public function isPlayerZombie(int $playerId): bool
+    {
+        $isZombie = (int) $this->getUniqueValueFromDB("SELECT `player_zombie` FROM `player` WHERE `player_id`={$playerId}");
+        return !!$isZombie;
+    }
+
     public function getMaxTricks(): int
     {
         return $this->getPlayerCount() === 3 ? 12 : 10;
@@ -227,11 +233,6 @@ class Game extends \Bga\GameFramework\Table
     {
         $sql = "SELECT `playedTrick` FROM `player` WHERE `player_id`={$playerId}";
         $playedTrick = (int) $this->getUniqueValueFromDB($sql);
-
-        if ($this->getPlayerCount() === 2) {
-            return $playedTrick === 2;
-        }
-
         return $playedTrick > 0;
     }
 
@@ -240,7 +241,9 @@ class Game extends \Bga\GameFramework\Table
         $players = $this->loadPlayersBasicInfos();
 
         return array_all($players, function ($player, $playerId) {
-            return $this->hasPlayedTrick($playerId);
+            return $this->hasPlayedTrick($playerId) ||
+                $this->isEliminatedFromRound($playerId) ||
+                $this->isPlayerZombie($playerId);
         });
     }
 
