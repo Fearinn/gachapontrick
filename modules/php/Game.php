@@ -181,7 +181,7 @@ class Game extends \Bga\GameFramework\Table
         $Toys = new Toys($this);
         $cards = $Toys->moveAllCardsInLocation("hand", "discard", $playerId);
 
-        if ($eliminated) {
+        if ($eliminated && !$this->isEliminatedFromRound($playerId)) {
             $this->bga->notify->all(
                 "eliminateFromRound",
                 clienttranslate('${player_name} is eliminated from this round'),
