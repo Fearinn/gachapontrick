@@ -233,6 +233,11 @@ class Game extends \Bga\GameFramework\Table
     {
         $sql = "SELECT `playedTrick` FROM `player` WHERE `player_id`={$playerId}";
         $playedTrick = (int) $this->getUniqueValueFromDB($sql);
+
+        if ($this->getPlayerCount() === 2) {
+            return $playedTrick === 2;
+        }
+
         return $playedTrick > 0;
     }
 
