@@ -195,6 +195,13 @@ class Toys extends Cards
             $this->moveAllCardsInLocation("board", "deck"),
         );
 
+        foreach ($players as $playerId => $player) {
+            $cards = array_merge(
+                $cards,
+                $this->moveAllCardsInLocation("personalDeck_{$playerId}", "deck")
+            );
+        }
+
         $this->bga->notify->all(
             "reshuffleCards",
             "",
@@ -205,7 +212,6 @@ class Toys extends Cards
 
         $this->deck->shuffle("deck");
         $playerCount = count($players);
-
 
         foreach ($players as $playerId => $player) {
             $handCount = $playerCount === 3 ? 12 : 10;
