@@ -30,11 +30,9 @@ class NextRound extends GameState
     public function onEnteringState(): string
     {
         $playerId = $this->Toys->getRefundPlayer();
+        $cardNbr = $this->Toys->countCardsInLocation("collection", $playerId);
 
-        if (
-            $playerId &&
-            $this->Toys->countCardsInLocation("collection", $playerId) > 1
-        ) {
+        if ($playerId && $cardNbr > 1) {
             $this->gamestate->changeActivePlayer($playerId);
             return RefundCard::class;
         }

@@ -32,6 +32,15 @@ class ResolveTrick extends GameState
     {
         $playerId = $this->getTrickWinnerId();
 
+        if ($playerId === null) {
+            $this->bga->notify->all(
+                "message",
+                clienttranslate("Nobody could buy any card"),
+            );
+
+            return NextRound::class;
+        }
+
         $this->bga->notify->all(
             "resolveTrick",
             clienttranslate('${player_name} wins the trick'),
@@ -69,7 +78,7 @@ class ResolveTrick extends GameState
         return $mostPlayedSuits;
     }
 
-    private function getTrickWinnerId(): int
+    private function getTrickWinnerId(): ?int
     {
         $mostPlayedSuits = $this->getMostPlayedSuits();
         $cards = $this->Toys->getCardsInLocation("board");
