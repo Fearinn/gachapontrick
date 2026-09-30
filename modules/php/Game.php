@@ -81,8 +81,11 @@ class Game extends \Bga\GameFramework\Table
 
     public function getGameProgression()
     {
-        $trick = $this->trickCounter->get();
-        $maxTricks = $this->getMaxTricks() * 3;
+        $maxTricksPerRound = $this->getMaxTricks();
+        $maxTricks = $maxTricksPerRound * 3;
+
+        $trick = ($this->roundCounter->get() - 1) * $maxTricksPerRound
+            + $this->trickCounter->get();
 
         $progression = 99 / $maxTricks * ($trick - 1);
         return floor($progression);
