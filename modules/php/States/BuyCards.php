@@ -83,6 +83,7 @@ class BuyCards extends GameState
                 "card" => $card,
                 "colorLabel" => $TOY["colorLabel"],
                 "value" => $value,
+                "preserve" => ["card"],
             ]
         );
 
@@ -116,6 +117,7 @@ class BuyCards extends GameState
                 "card" => $card,
                 "colorLabel" => $ITEM["colorLabel"],
                 "value" => $ITEM["value"],
+                "preserve" => ["card"],
             ]
         );
 

@@ -51,6 +51,10 @@ export class Game {
           ${this.bga.gameui.format_string(_("Round ${round}/3"), {
             round: `<span id="gch_roundCounter"></span>`,
           })}
+          &nbsp;&middot;&nbsp;
+          ${this.bga.gameui.format_string(_("Trick ${trick}"), {
+            trick: `<span id="gch_trickCounter"></span>`,
+          })}
         </h2>
         <div id="gch_hand" class="gch_hand"></div>
         <div id="gch_main" class="gch_main">
@@ -69,7 +73,8 @@ export class Game {
     this.bga.gameui.addTooltip("gch_deck", _("draw pile"), "");
     this.bga.gameui.addTooltip("gch_discard", _("discard pile"), "");
 
-    const { players, round, playerCount, personalDeckCounts } = this.gamedatas;
+    const { players, round, trick, playerCount, personalDeckCounts } =
+      this.gamedatas;
 
     const roundCounter = new ebg.counter();
     roundCounter.create("gch_roundCounter", {
@@ -77,8 +82,15 @@ export class Game {
       tableCounter: "round",
     });
 
+    const trickCounter = new ebg.counter();
+    trickCounter.create("gch_trickCounter", {
+      value: trick,
+      tableCounter: "trick",
+    });
+
     this.counters = {
       round: roundCounter,
+      trick: trickCounter,
     };
 
     this.keysToNumbers(players).forEach((playerId) => {
@@ -318,6 +330,7 @@ export class Game {
 
 export interface GachaGamedatas extends Gamedatas<GachaPlayer>, ToyDatas {
   round: 1 | 2 | 3;
+  trick: number;
   playerCount: number;
 }
 
@@ -333,6 +346,7 @@ export interface Managers extends CardManagers {
 
 export interface Counters {
   round: Counter;
+  trick: Counter;
   [playerId: number]: {
     money: Counter;
     personalDeck?: Counter;

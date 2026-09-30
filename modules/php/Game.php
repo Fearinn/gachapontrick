@@ -118,6 +118,7 @@ class Game extends \Bga\GameFramework\Table
 
         $this->moneyCounter->fillResult($gamedatas, "money");
         $this->roundCounter->fillResult($gamedatas, "round");
+        $this->trickCounter->fillResult($gamedatas, "trick");
 
         $gamedatas = array_merge(
             $gamedatas,

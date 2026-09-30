@@ -116,6 +116,7 @@ class Toys extends Cards
                 "card" => $card,
                 "colorLabel" => $TOY["colorLabel"],
                 "value" => $value,
+                "preserve" => ["card"],
             ],
         );
     }
@@ -174,6 +175,7 @@ class Toys extends Cards
             "",
             [
                 "card" => $refundCard,
+                "preserve" => ["card"],
             ]
         );
     }
@@ -188,6 +190,7 @@ class Toys extends Cards
             "",
             [
                 "card" => $refundCard,
+                "preserve" => ["card"],
             ]
         );
 

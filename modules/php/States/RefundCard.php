@@ -50,6 +50,7 @@ class RefundCard extends GameState
                 "card" => $card,
                 "colorLabel" => $TOY["colorLabel"],
                 "value" => $value,
+                "preserve" => ["card"],
             ]
         );
 
