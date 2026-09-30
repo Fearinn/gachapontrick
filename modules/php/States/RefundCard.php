@@ -39,19 +39,20 @@ class RefundCard extends GameState
 
         $this->Toys->discardRefund();
         $card = $this->Toys->moveCard($cardId, "discard");
+        $TOY = $this->Toys->getTOY($card);
+        $value = (int) $TOY["value"];
 
         $this->bga->notify->all(
             "refundCard",
-            clienttranslate('${player_name} refunds a ${cardName}'),
+            clienttranslate('${player_name} refunds a ${colorLabel} ${value}'),
             [
                 "playerId" => $activePlayerId,
                 "card" => $card,
-                "cardName" => clienttranslate('card'),
+                "colorLabel" => $TOY["colorLabel"],
+                "value" => $value,
             ]
         );
 
-        $TOY = $this->Toys->getTOY($card);
-        $value = (int) $TOY["value"];
         $this->game->moneyCounter->inc($activePlayerId, $value);
 
         return NextRound::class;

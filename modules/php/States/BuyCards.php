@@ -77,11 +77,12 @@ class BuyCards extends GameState
 
         $this->bga->notify->all(
             "buyCard",
-            clienttranslate('${player_name} buys a ${cardName}'),
+            clienttranslate('${player_name} buys a ${colorLabel} ${value}'),
             [
                 "playerId" => $activePlayerId,
                 "card" => $card,
-                "cardName" => clienttranslate('card'),
+                "colorLabel" => $TOY["colorLabel"],
+                "value" => $value,
             ]
         );
 
@@ -100,14 +101,21 @@ class BuyCards extends GameState
         $this->game->globals->set(gMustBuy, false);
 
         $card = $this->Toys->pickCardForLocation("deck", "collection", $activePlayerId);
+        $toyId = (int) $card["type_arg"];
+        $ITEM = $this->game->ITEMS[$toyId];
+
+        $message = $card["type"] === "refund"
+            ? clienttranslate('${player_name} buys the Refund card from the pile')
+            : clienttranslate('${player_name} buys the top ${colorLabel} ${value} of the pile');
 
         $this->bga->notify->all(
             "drawCard",
-            clienttranslate('${player_name} buys the top card of the pile '),
+            $message,
             [
                 "playerId" => $activePlayerId,
                 "card" => $card,
-                "cardName" => clienttranslate('card'),
+                "colorLabel" => $ITEM["colorLabel"],
+                "value" => $ITEM["value"],
             ]
         );
 

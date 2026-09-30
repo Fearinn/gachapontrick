@@ -105,14 +105,17 @@ class Toys extends Cards
 
         $sql = "UPDATE `{$this->dbTable}` SET `trickOrder`={$trickOrder} WHERE `card_id`={$cardId}";
         $this->game->DbQuery($sql);
+        $TOY = $this->getTOY($card);
+        $value = (int) $TOY["value"];
 
         $this->bga->notify->all(
             "playCard",
-            clienttranslate('${player_name} plays a ${cardName}'),
+            clienttranslate('${player_name} plays a ${colorLabel} ${value}'),
             [
                 "playerId" => $playerId,
                 "card" => $card,
-                "cardName" => clienttranslate('card'),
+                "colorLabel" => $TOY["colorLabel"],
+                "value" => $value,
             ],
         );
     }

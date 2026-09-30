@@ -272,16 +272,20 @@ export class Game {
   ): { log: string; args: Record<string, any> } {
     try {
       Object.keys(args).forEach((key) => {
-        if (key === "cardName" && args.card) {
+        if (key === "value" && args.card) {
           const { type_arg: toyId } = args.card as ToyCard;
 
           const backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_${toyId}.jpg`)})`;
           const tooltip = `<div class="gch_toyIcon gch_card" style="background-image: ${backgroundImage};"></div>`;
 
           const uid = crypto.randomUUID();
-          args.cardName = `<span id="gch_${uid}" class="gch_tooltipAnchor">${_(args.cardName)}<span>`;
+          args.value = `<span id="gch_${uid}" class="gch_tooltipAnchor">¥${args.value}</span>`;
 
           this.registerCustomTooltip(`gch_${uid}`, tooltip);
+        }
+
+        if (key === "colorLabel") {
+          args.colorLabel = `<span class="gch_colorLog" style="color: ${args.colorLabel};">${_(args.colorLabel)}</span>`;
         }
       });
     } catch (error) {
