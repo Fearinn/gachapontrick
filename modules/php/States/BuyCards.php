@@ -107,7 +107,7 @@ class BuyCards extends GameState
 
         $message = $card["type"] === "refund"
             ? clienttranslate('${player_name} buys the Refund card from the pile')
-            : clienttranslate('${player_name} buys the top ${colorLabel} ${value} of the pile');
+            : clienttranslate('${player_name} buys a ${colorLabel} ${value} from the pile');
 
         $this->bga->notify->all(
             "drawCard",
