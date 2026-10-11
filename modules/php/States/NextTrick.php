@@ -54,7 +54,7 @@ class NextTrick extends GameState
 
         foreach ($players as $playerId => $player) {
             if ($this->game->moneyCounter->get($playerId) <= 100) {
-                $this->game->eliminateFromRound($playerId, true);
+                $this->game->eliminateFromRound($playerId);
                 continue;
             }
 

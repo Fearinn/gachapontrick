@@ -166,6 +166,10 @@ class State {
                 : null,
         }, true);
     }
+    async notif_reintegrateToRound(notif) {
+        const { playerId } = notif;
+        this.bga.gameui.enablePlayerPanel(playerId);
+    }
     async notif_scoreToys() {
         await this.bga.gameui.wait(1000);
     }

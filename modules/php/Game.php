@@ -194,26 +194,44 @@ class Game extends \Bga\GameFramework\Table
         return $this->getPlayerCount() === 3 ? 12 : 10;
     }
 
-    public function eliminateFromRound(int $playerId, bool $eliminated): void
+    public function eliminateFromRound(int $playerId): void
     {
-        $eliminated = $eliminated ? 1 : 0;
-        $this->DbQuery("UPDATE `player` SET `eliminatedFromRound`={$eliminated} WHERE `player_id`={$playerId}");
+        if ($this->isEliminatedFromRound($playerId)) {
+            return;
+        }
+
+        $this->DbQuery("UPDATE `player` SET `eliminatedFromRound`=1 WHERE `player_id`={$playerId}");
 
         $Toys = new Toys($this);
         $cards = $Toys->moveAllCardsInLocation("hand", "discard", $playerId);
 
-        if ($eliminated && !$this->isEliminatedFromRound($playerId)) {
-            $this->bga->notify->all(
-                "eliminateFromRound",
-                clienttranslate('${player_name} is eliminated from this round'),
-                [
-                    "playerId" => $playerId,
-                    "cards" => $cards,
-                ],
-            );
+        $this->bga->notify->all(
+            "eliminateFromRound",
+            clienttranslate('${player_name} is eliminated from this round'),
+            [
+                "playerId" => $playerId,
+                "cards" => $cards,
+            ],
+        );
 
-            $this->bga->playerStats->inc(sEliminations, 1, $playerId);
+        $this->bga->playerStats->inc(sEliminations, 1, $playerId);
+    }
+
+    public function reintegrateToRound(int $playerId): void
+    {
+        if (!$this->isEliminatedFromRound($playerId)) {
+            return;
         }
+
+        $this->DbQuery("UPDATE `player` SET `eliminatedFromRound`=0 WHERE `player_id`={$playerId}");
+
+        $this->bga->notify->all(
+            "reintegrateToRound",
+            "",
+            [
+                "playerId" => $playerId,
+            ]
+        );
     }
 
     public function isEliminatedFromRound(int $playerId): bool

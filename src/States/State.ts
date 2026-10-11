@@ -117,6 +117,13 @@ export class State<T = Record<string, any>> {
     );
   }
 
+  public async notif_reintegrateToRound(notif: {
+    playerId: number;
+  }): Promise<void> {
+    const { playerId } = notif;
+    this.bga.gameui.enablePlayerPanel(playerId);
+  }
+
   public async notif_scoreToys(): Promise<void> {
     await this.bga.gameui.wait(1000);
   }

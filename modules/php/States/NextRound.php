@@ -42,7 +42,7 @@ class NextRound extends GameState
 
         foreach ($players as $playerId => $player) {
             $scores[$playerId] = $this->scoreToys($playerId) + $this->scoreMoney($playerId);
-            $this->game->eliminateFromRound($playerId, false);
+            $this->game->reintegrateToRound($playerId);
         }
 
         if ($this->game->roundCounter->get() === 3) {
