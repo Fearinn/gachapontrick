@@ -41,18 +41,16 @@ class NextRound extends GameState
         $scores = [];
 
         foreach ($players as $playerId => $player) {
-            $scores[$playerId] = $this->scoreToys($playerId)
-                + $this->scoreMoney($playerId);
-
+            $scores[$playerId] = $this->scoreToys($playerId) + $this->scoreMoney($playerId);
             $this->game->eliminateFromRound($playerId, false);
         }
-
-        $this->Toys->reshuffleCards();
-        $this->defineNewLeader($scores);
 
         if ($this->game->roundCounter->get() === 3) {
             return EndScore::class;
         }
+
+        $this->Toys->reshuffleCards();
+        $this->defineNewLeader($scores);
 
         foreach ($players as $playerId => $player) {
             $this->game->moneyCounter->set($playerId, count($players) === 2 ? 8000 : 5000);
