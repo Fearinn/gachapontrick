@@ -12,6 +12,7 @@ class Cards {
 class Toys extends Cards {
     constructor(game) {
         super(game);
+        this.TOYS = this.game.gamedatas.TOYS;
     }
     build() {
         const { players, deckCount } = this.game.gamedatas;
@@ -32,7 +33,15 @@ class Toys extends Cards {
                 element.classList.add("gch_card");
             },
             setupFrontDiv: ({ type_arg: toyId }, element) => {
+                if (!toyId) {
+                    return;
+                }
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_${toyId}.jpg`)})`;
+                const { colorLabel, value } = this.TOYS[toyId];
+                this.bga.gameui.addTooltip(element.id, this.bga.gameui.format_string(_("${colorLabel} ¥${value}"), {
+                    colorLabel: _(colorLabel),
+                    value: value.toString(),
+                }), "");
             },
             setupBackDiv: ({}, element) => {
                 element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_0.jpg`)})`;

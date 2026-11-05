@@ -269,6 +269,7 @@ class Toys extends Cards
             "hand" => $this->getHand($currentPlayerId),
             "deckCount" => $this->countCardsInLocation("deck"),
             "personalDeckCounts" => $this->getPersonalDeckCounts(),
+            "TOYS" => $this->TOYS,
         ];
     }
 }

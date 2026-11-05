@@ -9,8 +9,11 @@ import {
 } from "../../../bga-cards";
 
 export class Toys extends Cards {
+  protected readonly TOYS: ToyDatas["TOYS"];
+
   constructor(game: Game) {
     super(game);
+    this.TOYS = this.game.gamedatas.TOYS;
   }
 
   private build(): void {
@@ -33,7 +36,22 @@ export class Toys extends Cards {
         element.classList.add("gch_card");
       },
       setupFrontDiv: ({ type_arg: toyId }, element) => {
+        if (!toyId) {
+          return;
+        }
+
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_${toyId}.jpg`)})`;
+
+        const { colorLabel, value } = this.TOYS[toyId];
+
+        this.bga.gameui.addTooltip(
+          element.id,
+          this.bga.gameui.format_string(_("${colorLabel} ¥${value}"), {
+            colorLabel: _(colorLabel),
+            value: value.toString(),
+          }),
+          "",
+        );
       },
       setupBackDiv: ({}, element) => {
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_0.jpg`)})`;
@@ -103,7 +121,7 @@ export class Toys extends Cards {
               if (b.type === "refund") {
                 return -1;
               }
-              
+
               return a.type.localeCompare(b.type);
             },
           },
@@ -144,6 +162,8 @@ export interface TOY {
     | "statue"
     | "frog"
     | "refund";
+  colorLabel: string;
+  value: number;
 }
 
 export interface ToyDatas {
@@ -151,6 +171,7 @@ export interface ToyDatas {
   hand: ToyCard[];
   deckCount: number;
   personalDeckCounts: Record<number, number>;
+  TOYS: Record<number, TOY>;
 }
 
 export interface ToyManager extends CardManager<ToyCard> {}
