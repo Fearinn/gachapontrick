@@ -84,16 +84,17 @@ class NextTrick extends GameState
             );
         }
 
+        $this->game->trickCounter->inc(1);
+        $this->game->globals->set(gMustBuy, true);
+
         $this->bga->notify->all(
             "message",
             clienttranslate('A new trick starts'),
         );
 
-        $this->game->trickCounter->inc(1);
-        $this->game->globals->set(gMustBuy, true);
-
         $playerId = $this->game->globals->get(gTrickLeader, reset($players));
         $this->gamestate->changeActivePlayer($playerId);
+
         return PlayerTurn::class;
     }
 }

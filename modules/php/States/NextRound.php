@@ -29,6 +29,12 @@ class NextRound extends GameState
 
     public function onEnteringState(): string
     {
+        $players = $this->game->loadPlayersBasicInfos();
+
+        foreach ($players as $playerId => $player) {
+            $this->game->resetPlayedTrick($playerId);
+        }
+
         $playerId = $this->Toys->getRefundPlayer();
         $cardNbr = $this->Toys->countCardsInLocation("collection", $playerId);
 
@@ -37,7 +43,6 @@ class NextRound extends GameState
             return RefundCard::class;
         }
 
-        $players = $this->game->loadPlayersBasicInfos();
         $scores = [];
 
         foreach ($players as $playerId => $player) {
@@ -56,6 +61,7 @@ class NextRound extends GameState
             $this->game->moneyCounter->set($playerId, count($players) === 2 ? 8000 : 5000);
         }
 
+        $this->game->globals->set(gMustBuy, true);
         $this->game->trickCounter->set(1);
         $this->game->roundCounter->inc(1, new NotificationMessage(clienttranslate('A new round (${value}/3) starts')));
 
