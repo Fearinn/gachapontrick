@@ -42,6 +42,11 @@ export class Toys extends Cards {
 
         element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`toys/toy_${toyId}.jpg`)})`;
 
+        if (toyId === 50) {
+          this.bga.gameui.addTooltip(element.id, _("Refund card"), "");
+          return;
+        }
+
         const { colorLabel, value } = this.TOYS[toyId];
 
         this.bga.gameui.addTooltip(
